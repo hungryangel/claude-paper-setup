@@ -50,13 +50,15 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### Method B — download it yourself
 
-1. Grab `paper-setup-v2.0.1.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
+1. Grab `paper-setup-v2.0.2.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
 2. Unzip it and put the `paper-setup` folder here.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
 3. Reopen Claude Code and say "Set up my paper writing environment."
 
 A first setup takes 25–40 minutes; if you already have a manuscript, about 5.
+
+When the installs finish, the wizard shows you **what is actually there** as one table — item, version, state (installed / connected / skipped / failed) — and the same table is written to `paper-setup-log.md` in your project folder. Anything missing or not connected comes with its one next step.
 
 ## What's new in v2
 
@@ -65,6 +67,7 @@ A first setup takes 25–40 minutes; if you already have a manuscript, about 5.
 - **Reviewer responses** — comments become a point-by-point response table.
 - **Citation checks** — existence, metadata, and page numbers are cross-checked, and anything unconfirmed stays `[unverified]`.
 - **Confidentiality gate** — a manuscript under review is flagged in the first two sentences and outside lookups stop.
+- **Install receipt** — each install is reported as it runs, and when they finish you get the list, the versions and the state in one table, saved to the log. A first setup is less likely to hide a gap until later.
 
 ## Rest easy — and the limits
 

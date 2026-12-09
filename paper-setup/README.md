@@ -22,7 +22,7 @@ names above are the tools it works with.
 
 | Stage | What the skill does |
 | --- | --- |
-| Setup | Detects the OS, installs Zotero, creates the paper folder and the project rules file, proves it works with five checks |
+| Setup | Detects the OS, reports every install as it runs, creates the paper folder and the project rules file, then prints an install receipt (item, version, state) before proving it works with five checks |
 | Question | Research-gap search, FINER scoring, early reviewer attacks, a frozen protocol file |
 | Literature | Database-specific search strings, 20-minute reading routine, theme clustering instead of paper-by-paper summaries |
 | Drafting | IMRAD skeleton with claims per section, evidence-constrained writing, register matching for your language |
@@ -103,7 +103,7 @@ paper-setup/
 ├── THIRD_PARTY.md                    third-party tools and their licences
 ├── LICENSE                           MIT
 └── references/
-    ├── setup-wizard.md               per-OS install commands, paper-wiki licence gate, smoke tests, troubleshooting
+    ├── setup-wizard.md               per-OS install commands, paper-wiki licence gate, install receipt, smoke tests, troubleshooting
     ├── languages.md                  EN/KO/JA/ZH register, section names, phrase templates
     ├── prompts.md                    the five-stage copy-paste prompt library
     ├── journal-formatting.md         venue profile, style map, declarations, files

@@ -13,7 +13,7 @@ description: >-
   Independent skill by its author; not affiliated with, endorsed by or supported by Anthropic or any
   publisher. Text-only: it ships no scripts and runs nothing on installation.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.1
+version: 2.0.2
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -500,6 +500,45 @@ the user approved.** A gate passed earlier in the session does not cover a downl
 since: if the version, the commit or the contents differ, stop and ask again. No consent, no install;
 the log records `skipped (no consent)` and the rest continues.
 
+**Say each item out loud as it happens, one line at a time.** The user reads your messages, not the
+terminal: a silent install looks like a hang, and a summary written at the end cannot be checked
+against what actually ran. Count the plan before the first install — every item of this step that
+applies to this setup — and keep that number fixed:
+
+```text
+[1/6] Zotero — downloading …
+[1/6] Zotero — installed 7.0.11; sign-in is yours to do
+[2/6] Zotero ↔ agent bridge — installing zotero-mcp-server …
+[2/6] Zotero ↔ agent bridge — registered; needs the Settings toggle
+[3/6] paper-wiki — skipped (Q5 answer: commercial)
+[4/6] arXiv — skipped (not requested)
+[5/6] hwp-mcp — failed (npm 404 on hwp-mcp@latest)
+[5/6] hwp-mcp — next: install Node 20+, then `claude mcp add hwp-mcp -- npx -y hwp-mcp@latest`
+```
+
+Format: `[i/N] <item> — <state>`, in the instruction language — EN `done` / `installing` /
+`skipped (reason)` / `failed (cause)`, KO `완료` / `진행 중` / `건너뜀 (사유)` / `실패 (원인)`,
+JA `完了` / `実行中` / `スキップ (理由)` / `失敗 (原因)`, ZH `完成` / `进行中` / `跳过（原因）` /
+`失败（原因）`. Rules:
+
+- **N is counted before the first install and does not shrink.** A failed or skipped item keeps its
+  number; renumbering to close the gap hides the item the user most needs to see.
+- **At most two lines per item** — one when it starts (`downloading`, `installing`, `waiting for your
+  sign-in`), one when it ends (`installed 7.0.11`, `registered; needs the Settings toggle`,
+  `skipped (reason)`, `failed (cause)`). Nothing is announced before it has started.
+- **A skip names its reason in the same line** — `skipped (no consent)`, `skipped (Q5 answer:
+  commercial)`, `skipped (not requested)`, `skipped (no git)`. **A failure names its cause** —
+  `failed (npm 404)`, `failed (Zotero: permission denied)` — and its one next step goes on the line
+  under it, not in a paragraph three messages later.
+- **`installed` is printed only after the command returned, with the version it printed.** No version
+  read, no `installed`: the line says what the command said, `failed (command not found)` included.
+- **A sign-in is a waiting state, not a done state.** `installed 7.0.11; sign-in is yours to do` closes
+  that item; `connected` waits for the sign-in and a query that answered. The password, the 2FA code
+  and the terms stay the user's, always.
+- **These are progress lines, not the receipt.** They are said as the work happens; Step 3b then reads
+  the machine back and prints what is actually there. When the two disagree, the receipt is right and
+  the difference is reported, not quietly reconciled.
+
 The agent installs free apps through the OS package manager (`brew`, `winget`) and starts them. The
 user signs in. That split is absolute:
 
@@ -587,6 +626,84 @@ Instruction language: {{ }} · Manuscript language: {{ }}
 ```
 
 Then initialise git and commit, so the user can always go back.
+
+## Step 3b — The install receipt
+
+The workspace existing is not the same as the setup working, and neither is the same as the user
+knowing what got installed. Immediately after Step 3 — before Step 4 — read the machine back and show
+the user a table of what is actually there. Step 4 proves the workspace behaves; this step proves what
+is on the machine, in which version, and what is not.
+
+Run the read-only commands in `references/setup-wizard.md` §5b for the detected OS only. They print and
+change nothing: a version, a path, the agent's MCP list. Read every value from the command's own
+output — never from the pre-install plan, never from the version you expect.
+
+```bash
+python3 --version; git --version                    # py -3 --version on Windows
+claude mcp list                                     # what the agent has registered
+defaults read /Applications/Zotero.app/Contents/Info CFBundleShortVersionString   # macOS
+"$HOME/paper-wiki/.venv/bin/paperwiki" doctor       # only if paper-wiki was installed
+```
+
+Then print one table, in the instruction language, with a row for every item that was on the plan —
+installed, skipped and failed alike:
+
+| # | Item | What it should be | What is here | State |
+| --- | --- | --- | --- | --- |
+| 1 | Python | 3.10+ | 3.12.6 | installed |
+| 2 | Git | present | 2.43.0 | installed |
+| 3 | Zotero app | present | 7.0.11 | installed |
+| 4 | Zotero ↔ agent bridge | in `claude mcp list`, answers a query | registered, no answer | failed (no answer) |
+| 5 | paper-wiki | Q5 = No → vault ok | vault ok, skill installed | installed |
+| 6 | arXiv | requested → registered | — | skipped (not requested) |
+| 7 | hwp-mcp | requested → registered | — | failed (npm 404) |
+
+**Four states, and only four:**
+
+| State | Means | Not this |
+| --- | --- | --- |
+| `installed` (설치됨) | The thing is on the machine and a command that ran now printed its version | Planned, downloaded but not run, or "should be fine" |
+| `connected` (연결됨) | Registered with the agent **and** one real query came back with real data | `claude mcp add` printing "added" |
+| `skipped (reason)` (건너뜀) | Not installed, with one of the reasons this setup produces: no consent, licence (Q5 commercial), not requested, unsupported OS or missing prerequisite | A blank row, or a "later" |
+| `failed (cause)` (실패) | Attempted and did not work, cause in one clause | A retry that was never run |
+
+Rules the table keeps:
+
+- **No version read, no `installed`.** If the command was not run or printed nothing, the state is
+  `failed (no version)` or the row is `skipped (not run)` — the receipt is a reading of the machine,
+  not a copy of the plan.
+- **`connected` needs an answer, not a registration.** A listed MCP server can still be dead. One
+  question has to come back with real data — three titles, three arXiv IDs, a `paperwiki doctor` line
+  that says `ok`. Installed but not registered is `installed` with `connect: claude mcp add …` in the
+  last column; the state is never rounded up.
+- **Skipped and failed rows stay in the table.** A receipt that lists only successes tells the user
+  nothing about the tool they think they have. The Q5 licence answer appears here too, in the row it
+  decided.
+- **Anything not `installed` or `connected` gets one next step, beside it** — not a paragraph, not a
+  document link on its own:
+
+| Row | The one next step |
+| --- | --- |
+| Zotero app missing | `brew install --cask zotero` / `winget install --id Zotero.Zotero -e`, after the §0-1 gate |
+| Zotero there, bridge not registered | Zotero → Settings → Advanced → allow other applications, restart, then `claude mcp add zotero -- zotero-mcp` |
+| Bridge registered, no answer | Check the local API toggle again, restart Zotero, ask the same question once |
+| `claude` not on PATH | Open Claude Code from its own app, then `claude mcp list` in that terminal |
+| `paperwiki doctor` not `ok` | Read its failing line; `paperwiki setup --vault <path> --skill` if the vault is unset |
+| Python below 3.10 | Say what is lost (paper-wiki off, the rest works); do not install Python unasked |
+
+- **The same table goes into `paper-setup-log.md`**, verbatim under `## Install receipt — <date>`, with
+  the commands and their printed lines in one code block under it. The chat table and the log table are
+  the same table; a log that is tidier than the chat is a second, wrong account.
+- **A later Step 4 check can correct the receipt.** If the library or arXiv query fails after its row
+  said `connected`, change the row to `failed (no answer)` and say which row changed and why. A receipt
+  is a reading; a wrong reading is corrected and reported, never left standing.
+- **One line before the table**: how many were installed, how many connected, how many skipped, how
+  many failed. That line is what the user remembers.
+- **Re-runnable on request** ("what do I have installed?"). It is read-only, so it costs nothing, and
+  it is the first thing to run when a later session behaves differently. Append it as a new dated
+  block; do not overwrite the earlier one.
+
+Then Step 4.
 
 ## Step 4 — Prove it works
 
@@ -867,13 +984,16 @@ Patterns to recognise in your own draft — these are examples of what to catch,
 - A lookup that found nothing is not a fake citation; a DOI prefix is not a registration verdict; a
   metadata match without the text read is not `verified`; a sentence from the draft is not a search
   query; an edit that was not approved did not happen.
+- A version, a path or a `connected` comes from a command that ran in this session; the receipt prints
+  skipped and failed rows as plainly as installed ones, and a row nothing was read for is not
+  `installed`.
 - AI is a tool, not an author, and the user signs for every sentence.
 
 ## Definition of done
 
-A one-screen summary, also saved to `paper-setup-log.md`: folder path, what is connected and what is
-not, which optional tools were skipped and why (including the `paper-wiki` licence answer), three
-things to do today, the three principles (evidence first / the human decides / record and reproduce),
-and the licence warning. Copy this SKILL.md and `THIRD_PARTY.md` into the project folder as
+A one-screen summary, also saved to `paper-setup-log.md`: folder path, the Step 3b receipt table with
+its rows unchanged (item, version, state), what is connected and what is not, which optional tools
+were skipped and why (including the `paper-wiki` licence answer), three things to do today, the three
+principles (evidence first / the human decides / record and reproduce), and the licence warning. Copy this SKILL.md and `THIRD_PARTY.md` into the project folder as
 `00_setup-guide.md` and `THIRD_PARTY.md` so the setup is reproducible later and shareable with a
 labmate.

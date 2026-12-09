@@ -50,13 +50,15 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### 방법 B — 직접 내려받기
 
-1. [최신 릴리스](https://github.com/hungryangel/claude-paper-setup/releases/latest)에서 `paper-setup-v2.0.1.zip`을 받습니다.
+1. [최신 릴리스](https://github.com/hungryangel/claude-paper-setup/releases/latest)에서 `paper-setup-v2.0.2.zip`을 받습니다.
 2. 압축을 풀어 `paper-setup` 폴더를 아래 위치에 넣습니다.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
 3. Claude Code를 다시 열고 "내 논문 작성 환경 세팅해 줘"라고 말합니다.
 
 처음 세팅은 25~40분, 이미 쓴 원고가 있으면 5분쯤 걸립니다.
+
+설치가 끝나면 마법사가 **무엇이 실제로 설치됐는지** 표로 보여 줍니다 — 항목·버전·상태(설치됨 / 연결됨 / 건너뜀 / 실패)를 한 표로 확인하고, 같은 표가 작업 폴더의 `paper-setup-log.md`에 그대로 남습니다. 빠졌거나 연결되지 않은 항목은 바로 다음 한 수도 함께 알려 줍니다.
 
 ## v2에서 달라진 것
 
@@ -65,6 +67,7 @@ https://github.com/hungryangel/claude-paper-setup
 - **심사위원 답변** — 코멘트를 항목별 대응표로 정리합니다.
 - **인용 검증** — 존재·메타데이터·쪽수를 대조하고, 확인 못 한 것은 `[unverified]`로 남깁니다.
 - **기밀 게이트** — 심사 중 원고는 첫 두 문장으로 먼저 알리고 외부 조회를 멈춥니다.
+- **설치 확인** — 설치하는 동안 항목마다 진행 상황을 한 줄씩 알리고, 끝나면 설치 목록·버전·상태 표를 보여 주고 로그에 남깁니다. 첫 세팅에서 빠진 것을 나중에야 알게 되는 일을 줄입니다.
 
 ## 안심하세요 — 그리고 한계
 

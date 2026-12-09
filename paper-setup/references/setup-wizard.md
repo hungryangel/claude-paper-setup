@@ -51,6 +51,8 @@ Then ask, in the user's language: "Install this? It pins version X, writes Y, an
   new one is verified.
 - No consent, no install. The rest of the setup continues and the log records `skipped (no consent)`.
 - Record in `paper-setup-log.md`: name, source, version pinned, what changed, date, and the user's yes.
+- Report each item as it runs — `[i/N] <item> — <state>` — and take the §5b receipt when the last one
+  ends (SKILL.md Step 2 and Step 3b).
 
 ## 1. Zotero + Google Drive
 
@@ -251,6 +253,97 @@ A commercial deliverable appears halfway through: stop using the wiki for that w
 approved notes to plain Markdown in `02_notes/`, remove the wiki folder if the user agrees, and write
 the date and reason in `paper-setup-log.md`. The notes survive; only the wiki's automation goes.
 
+## 5b. Install receipt — what is actually on the machine
+
+Take this after the last install and before §6. Every command is read-only: it prints a version, a
+path or the agent's registration and changes nothing. Run the block for the detected OS only, one line
+at a time; a failing line does not stop the rest.
+
+```bash
+# macOS / Linux
+python3 --version
+git --version
+node --version 2>/dev/null || echo "node: missing"
+claude --version 2>/dev/null || echo "claude: not on PATH"
+claude mcp list
+defaults read /Applications/Zotero.app/Contents/Info CFBundleShortVersionString 2>/dev/null \
+  || echo "zotero: app not found"
+"$HOME/paper-wiki/.venv/bin/paperwiki" doctor 2>/dev/null || echo "paper-wiki: not installed"
+uv tool list 2>/dev/null
+```
+
+```powershell
+# Windows
+python --version; py -3 --version
+git --version
+node --version
+claude --version
+claude mcp list
+(Get-Item "$env:ProgramFiles\Zotero\zotero.exe").VersionInfo.ProductVersion
+& "$env:USERPROFILE\paper-wiki\.venv\Scripts\paperwiki.exe" doctor
+uv tool list
+```
+
+What each line answers, and what a passing answer looks like:
+
+| Command | Reads | Pass looks like |
+| --- | --- | --- |
+| `python3 --version` / `py -3 --version` | interpreter version | `Python 3.10.0` or higher |
+| `git --version` | git present | `git version 2.x` |
+| `node --version` | Node, for hwp-mcp | `v20.` or higher, or `node: missing` |
+| `claude --version`, `claude mcp list` | the agent and the servers registered in its config | one line per server added in §2–§5 |
+| Zotero version read | the app is installed | a version such as `7.0.11` |
+| `paperwiki doctor` | paper-wiki vault and skill | vault `ok`, skill `installed` |
+| `uv tool list` | uv-installed tools | `zotero-mcp-server`, `arxiv-mcp-server` when installed |
+
+`claude mcp list` proves registration only. A listed server can still be dead, so `connected` needs one
+question answered with real data — the §6 smoke test for that tool, or one short query here (three
+titles, three arXiv IDs).
+
+### 5b-1. The table, in four states
+
+One row per item that was on the plan, in the instruction language:
+
+| # | Item | What is here | State |
+| --- | --- | --- | --- |
+| 1 | Python | 3.12.6 | installed |
+| 2 | Git | 2.43.0 | installed |
+| 3 | Zotero app | 7.0.11 | installed |
+| 4 | Zotero ↔ agent bridge | registered, no answer | failed (no answer) |
+| 5 | paper-wiki | vault ok, skill installed | installed |
+| 6 | arXiv | — | skipped (not requested) |
+| 7 | hwp-mcp | — | failed (npm 404) |
+
+| State | English | 한국어 | 日本語 | 中文 |
+| --- | --- | --- | --- | --- |
+| installed | `installed` | 설치됨 | 導入済み | 已安装 |
+| connected | `connected` | 연결됨 | 接続済み | 已连接 |
+| skipped (reason) | `skipped (no consent)` | 건너뜀 (동의 없음) | スキップ（同意なし） | 跳过（未同意） |
+| failed (cause) | `failed (npm 404)` | 실패 (npm 404) | 失敗（npm 404） | 失败（npm 404） |
+
+A row that is installed but not registered stays `installed`; its note carries `connect: claude mcp
+add …`. Skipped and failed rows stay in the table — they are the part the user re-reads.
+
+### 5b-2. What goes into paper-setup-log.md
+
+The same table, unchanged, under a dated heading, followed by the command lines and their printed
+output — the log is evidence, so it carries what the terminal said rather than a tidier retelling:
+
+    ## Install receipt — 2026-12-09
+
+    (the table above, same rows, same order, same states)
+
+    Commands run — one block, pasted output included:
+
+        $ python3 --version
+        Python 3.12.6
+        $ claude mcp list
+        zotero: ~/../zotero-mcp - ✓ Connected
+
+A second receipt is a new dated heading; the earlier one stays. A correction to a row is a dated line
+under the table (`updated 18:40 — bridge → failed (no answer)`), not an edit that erases what was
+recorded.
+
 ## 6. Smoke tests
 
 | # | Ask | Pass |
@@ -263,6 +356,9 @@ the date and reason in `paper-setup-log.md`. The notes survive; only the wiki's 
 
 Report failures by name. "Installed, but the arXiv search does not answer — the rest works" is a
 correct report.
+
+These five prove behaviour, not installation: the table in §5b is taken first, and a check that fails
+here after its row said `connected` corrects that row.
 
 ## 7. Troubleshooting
 
@@ -283,6 +379,8 @@ correct report.
 | `hwpx-plugin` install fails | uv missing | `brew install uv` / `winget install -e --id astral-sh.uv` |
 | Hangul file opens broken | Open-source engine limits | Work on a copy, verify in Hangul Office |
 | arXiv times out | Rate limit | Wait a minute, narrow the query |
+| `claude mcp list` shows nothing after `claude mcp add` | The command ran in another shell or wrote another config scope | `claude mcp add -s user …`, reopen the session, `claude mcp list` again |
+| Zotero version prints nothing | App installed elsewhere, or the path differs | `ls /Applications \| grep -i zotero`; Windows: `Get-ChildItem "$env:ProgramFiles" -Filter Zotero` |
 | Token or usage limit reached | Subscription quota | Stop for the day, split long tasks |
 
 ## 8. Safety rules, restated

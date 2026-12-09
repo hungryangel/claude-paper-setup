@@ -1,5 +1,12 @@
 # 변경 기록
 
+## v2.0.2 — 2026-12-09
+
+- **Per-item progress lines** (Step 2): each install announces `[i/N] <item> — <state>` when it starts and when it ends, and a skipped or failed item carries its reason on the same line.
+- **Install receipt** (new Step 3b): immediately after the workspace is created, read-only checks (`python3 --version`, `git --version`, the Zotero app version, `claude mcp list`, `paperwiki doctor`) are printed as one table — item, what it should be, what is here, state (`installed` · `connected` · `skipped (reason)` · `failed (cause)`) — and the same table goes into `paper-setup-log.md` under a dated heading. Anything not installed or connected gets its one next step beside it.
+- `references/setup-wizard.md` §5b: per-OS receipt commands, the four states in four languages, the log template, and two troubleshooting rows.
+- Deliberately unchanged: the confidentiality gate and its two fixed sentences, `[unverified]` and `not checked`, the pre-install gate, the four languages, the `paper-wiki` licence gate, and the §8 declarations block.
+
 ## v2.0.1 — 2026-12-09
 
 - Reviewer-response stage now opens with the confidentiality gate and the two fixed sentences, in four languages.
