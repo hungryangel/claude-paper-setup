@@ -1,100 +1,90 @@
-# 🪄 Set Up Your AI Paper-Writing Assistant in 20 Minutes
+# 🪄 paper-setup
 
 **English** · [한국어](README.md)
 
-Writing your first paper?
-If the endless software installs and English menus made you want to give up before you even started, you're in the right place!
+**A setup wizard that gets your AI paper-writing environment running in 20 minutes — for Claude Code**
 
-This **skill** is not a tool that asks AI to *write your paper for you*.
-It's a guide that turns your own computer into a **personal research assistant that works from the papers you've actually read and steps in only where you get stuck.** 🤖✨
+Copy one link into Claude Code and it sets up your paper folder, your working rules, and the Zotero connection for you. From the literature review through drafting, journal formatting, reviewer responses, and citation checks, it runs as one flow — and anything it couldn't confirm stays marked `[unverified]`.
 
-> 🆕 **v2.0.0** — Now speaks Korean, English, Japanese, and Chinese, and bundles journal submission formatting, reviewer responses, and citation verification into one package.
+`Claude Code Pro or higher` · `한국어 / English / 日本語 / 中文` · [Install](#install-20-minutes) · [Changelog](CHANGELOG.md)
+
+[![release](https://img.shields.io/github/v/release/hungryangel/claude-paper-setup?label=release)](https://github.com/hungryangel/claude-paper-setup/releases) [![license](https://img.shields.io/github/license/hungryangel/claude-paper-setup)](LICENSE)
+
+> [!NOTE]
+> This is a free tool built by one person. It is not affiliated with Anthropic, and the files the AI reads are sent to the model provider. If your manuscript is under review, it tells you that up front and lets you decide whether to share the original.
 
 ![paper-setup install and usage flow](assets/paper-setup-flow.en.png)
 
----
+## Why paper-setup
 
-## 🎯 Just 2 things to check before you start
+A normal AI chat forgets the paper you read yesterday, doesn't check its numbers, and ends the moment you close the tab. paper-setup is built to stay with one paper until it's done.
 
-1. **A paid Claude Code subscription (Pro or higher)** — it won't work on a free account.
-2. **An internet connection and 2GB of free disk space** — enough room for a few hundred photos.
+| | A normal AI chat | paper-setup |
+| --- | --- | --- |
+| **Memory** | Starts from a blank page every session | Your paper folder, working rules, and bibliography carry over to the next session |
+| **Numbers and citations** | Plausible-sounding sentences | Three-step check — existence → metadata → page number — with `[unverified]` when it can't confirm |
+| **Submission** | Formatting each journal by hand | Journal formatting and a reviewer response table in the same flow |
+| **Confidentiality** | Paste first, think later | A manuscript under review is flagged in its first two sentences, and outside lookups stop |
+| **Language** | Mostly English instructions | Korean, English, Japanese, and Chinese under the same rules |
 
-> 💡 You don't need to install anything like Zotero beforehand. The skill checks your computer first, tells you exactly what it plans to change before installing, and only proceeds once you agree.
+## What's inside
 
----
+- **SKILL.md** — the wizard itself. A few questions, then it builds your folder structure and working rules.
+- **references/setup-wizard.md** — the order of the setup conversation and what to ask back.
+- **references/languages.md** — conventions and tone for each of the four languages.
+- **references/journal-formatting.md** — a per-journal submission checklist.
+- **references/citation-verification.md** — the three-step citation check.
+- **references/response-to-reviewers.md** — reviewer replies and a point-by-point change table.
+- **references/prompts.md** — ready-to-paste prompts for each stage.
 
-## 🚀 Two easiest ways to get started
+## Install (20 minutes)
 
-### Method A. Copy the link and go ⭐ *(recommended)*
+### Method A — one link
 
-Copy both lines below, paste them into the **Claude Code** chat, and hit Enter!
+Open Claude Code and paste this in.
 
-```text
+```
+이 저장소의 paper-setup 폴더를 ~/.claude/skills/paper-setup 으로 복사하고, SKILL.md를 읽고 내 논문 작성 환경을 세팅해 줘
 https://github.com/hungryangel/claude-paper-setup
-Copy the paper-setup folder from this repository to ~/.claude/skills/paper-setup, read SKILL.md, and set up my paper writing environment
 ```
 
-> 💡 If it asks whether it may create files or run commands along the way, click **Allow**. Logins, passwords, and admin passwords are yours to type in.
->
-> 💡 On Windows, change the path in the second line to `%USERPROFILE%\.claude\skills\paper-setup`.
+### Method B — download it yourself
 
-### Method B. Drop the folder in yourself *(if the link won't open)*
+1. Grab `paper-setup-v2.0.1.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
+2. Unzip it and put the `paper-setup` folder here.
+   - macOS · Linux: `~/.claude/skills/paper-setup`
+   - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
+3. Reopen Claude Code and say "Set up my paper writing environment."
 
-1. Click **`Code` → `Download ZIP`** at the top right of this page and unzip it.
-2. Move the **`paper-setup` folder** inside it to the location below.
-   - macOS: `~/.claude/skills/paper-setup`
-   - Windows: `C:\Users\<your-name>\.claude\skills\paper-setup`
-3. Open **Claude Code** again and say:
+A first setup takes 25–40 minutes; if you already have a manuscript, about 5.
 
-```text
-Set up my paper writing environment
+## What's new in v2
+
+- **Four languages** — no more Korean-only guidance while you write in English.
+- **Journal formatting** — you no longer have to match each journal's style by hand.
+- **Reviewer responses** — comments become a point-by-point response table.
+- **Citation checks** — existence, metadata, and page numbers are cross-checked, and anything unconfirmed stays `[unverified]`.
+- **Confidentiality gate** — a manuscript under review is flagged in the first two sentences and outside lookups stop.
+
+## Rest easy — and the limits
+
+> [!NOTE]
+> This tool won't write your paper for you. It doesn't produce sentences it can't support, and it doesn't hide a citation it couldn't verify — it marks it. That's the rule it works by.
+
+- **It runs on your computer** — the files live in `~/.claude/skills/paper-setup`, and there are no executables.
+- **Your manuscript stays in your folder** — your working folder and bibliography stay on your machine or in your own Google Drive.
+- **The files the AI reads, though** — are sent to the model provider. A manuscript under review is told this first, and you decide whether to share the original.
+- **Non-commercial** — `paper-wiki` is free for non-commercial research and study only.
+
+## Repository layout
+
+```
+paper-setup/          the skill itself (SKILL.md + 6 references)
+assets/               flow diagram images
+legacy/               the v1 wizard (for reference)
+CHANGELOG.md          what changed in each version
 ```
 
----
+## License
 
-Once you start, the skill **figures out your operating system (macOS or Windows) on its own**, asks only **a few short questions** (your field, the language of your paper, where to save things), and quietly sets up everything else. ⏱️ *(About 25–40 minutes for a first setup, or 5 minutes if you already have a manuscript)*
-
----
-
-## 🧰 What's new in v2
-
-- 🌏 **Four languages** — give instructions in Korean, English, Japanese, or Chinese. The instruction language and the paper language are separate choices, so you can work in Korean while writing an English SCI manuscript.
-- 📐 **Journal-ready formatting** — reference style, declarations, anonymization, and cover letters, all sorted out in one pass.
-- ✉️ **Reviewer responses** — it walks through each comment and drafts a reply plus a point-by-point response table.
-- 🔍 **Three-step citation check** — does the citation exist? → do the DOI and metadata match? → do the quote and page number match the original? Retracted papers are flagged too.
-- 📚 **Automatic reference manager (Zotero) setup** — guided from installation to library connection. *(You handle the login!)*
-- 📁 **A tidy paper folder** — `01_papers`, `02_notes`, `03_draft`, `04_figures`, `05_refs`, plus the rules the AI should follow, all in one go.
-- 📋 **An install report you can read** — if something didn't work, it doesn't hide it; it writes it in `paper-setup-log.md`.
-
----
-
-## 💡 Your research helper, ready right after setup
-
-- 📖 **The 20-minute paper-reading routine** — drop in one PDF and pull out just the core idea and the reviewer-relevant points
-- ❓ **Research question (RQ) and hypothesis check** — is your question still too vague, or have you mixed it up with a hypothesis?
-- 🗺️ **Prior-work map** — not a plain summary, but a hunt for the Research Gap in existing work
-- ✉️ **Reviewer comment responses** — polite, logical drafts for even the toughest revision requests
-
----
-
-## 🛡️ Rest easy (safety and limits)
-
-- 🔐 **It never asks for passwords or personal details** — logins, terms of service, and computer admin passwords are always typed in by you.
-- 💳 **Nothing is charged or signed up behind your back** — when a paid tool is needed, it shows you a comparison table only, and you make the call.
-- ✍️ **The AI won't write the paper for you** — it doesn't invent citations, page numbers, sample sizes, or p-values; unconfirmed citations stay as `[unverified]`, unsupported sentences as `[needs evidence]`. Files the AI reads are sent to the model provider, and for a manuscript under review it tells you this at the start and lets you decide whether to share the original.
-- 🧾 **Declarations are left blank** — all nine fields (conflict of interest, author approval, originality, duplicate submission, concurrent submission elsewhere, ethics approval, funding, data availability, and AI use) stay as `[USER TO CONFIRM]` so you can confirm each one yourself.
-- ⚠️ **Commercial use caution** — among the optional tools, `paper-wiki` is free for non-commercial research and study only.
-- 🏷️ **This is a personal project, unaffiliated with Anthropic.** It is not an official product of the same name.
-
----
-
-## 📦 What's in this repository
-
-- **`paper-setup/`** — the skill itself: `SKILL.md` + 6 files under `references/` + license documents. No executables, only Markdown.
-  - More detail: [`paper-setup/README.md`](./paper-setup/README.md)
-- **`legacy/`** — the v1 setup wizard (a single `.md` file). If you prefer the old way, it still works.
-- **`CHANGELOG.md`** — what changed in each version.
-
----
-
-*MIT licensed · free · change it however you like.*
+MIT. Change it for yourself, use it at work — just remember that you're responsible for what this tool helps you produce.
