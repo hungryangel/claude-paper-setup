@@ -1,92 +1,94 @@
-# 🪄 논문 작성 AI 비서, 20분 만에 세팅하기
+# paper-setup — 논문 작성 환경 + 인용 검증 스킬 (AI 에이전트용)
 
-논문을 처음 쓰시나요?  
-복잡한 프로그램 설치와 영어 메뉴 때문에 시작도 전에 막막하셨다면 잘 오셨어요!
+AI 에이전트(Claude Code, Codex, Cursor, VS Code) 안에 **근거 중심의 논문 작성 환경**을 세우고, 연구 질문부터 문헌 검토·초안·투고 규격·심사위원 답변·인용 검증까지 끝까지 끌고 가는 무료 스킬입니다. MIT 라이선스, 무료.
 
-이 **설치 마법사**는 AI에게 논문을 *대신 써 달라고* 하는 도구가 아니에요.  
-**내가 읽은 논문을 바탕으로, 막히는 부분만 똑똑하게 도와주는 개인 연구 비서**를 내 컴퓨터에 만들어 주는 안내서입니다. 🤖✨
+> **In short (English)** — `paper-setup` is a free, MIT-licensed skill for AI agents. It sets up an evidence-first paper-writing workspace (Zotero-connected, paper folder and project rules), runs the writing stages in English · 한국어 · 日本語 · 中文, and handles the last mile: journal submission formatting, point-by-point reviewer responses and a three-pass citation check. Plain Markdown, no scripts. Requires an agent on a paid plan (Claude Code Pro or above, or an equivalent).
 
 ---
 
-## 🎯 시작하기 전에 딱 2가지만 확인해요
+## 무엇을 하는가
 
-1. **Claude Code 유료 구독 (Pro 이상)** — 무료 계정에서는 동작하지 않아요.
-2. **인터넷 연결 & 컴퓨터 여유 공간 2GB 이상** — 사진 몇 백 장 들어갈 정도면 충분해요.
+1. **환경을 세운다** — 컴퓨터 상태를 읽고 Zotero를 설치·연결하고, 논문 폴더(`01_papers` … `05_refs`)와 "라이브러리에 있는 문헌만 인용하라"는 프로젝트 규칙 파일을 만듭니다. 설치는 동의를 받은 뒤에만 진행하고, 무엇을 어디에 쓸지 먼저 한 줄로 알려 줍니다.
+2. **글쓰기 단계를 굴린다** — 질문 → 문헌 → 데이터 → 초안 → 검증. 각 단계마다 사용자 자료 밖으로 나가지 않게 묶는 복사·붙여넣기 프롬프트가 있고, 지시 언어와 원고 언어를 따로 고를 수 있습니다.
+3. **마지막 구간을 맡는다** — 투고 규격(저널 프로필·참고문헌 스타일·선언문·익명화·커버레터), 심사위원 코멘트에 대한 항목별 답변과 수정 대응표, DOI 레지스트리와 디스크의 PDF를 대조하는 인용 3단 검증(존재 → DOI·메타데이터 → 인용문·페이지)과 철회 논문 확인.
 
-> 💡 어려운 프로그램들은 마법사가 알아서 확인하고 설치해 주니, 미리 이것저것 깔지 않으셔도 괜찮아요!
+AI가 논문을 대신 써 주지는 않습니다. 인용·페이지·표본 수·p값을 지어내지 않고, 확인 못 한 인용은 `[unverified]`, 근거 없는 문장은 `[needs evidence]`로 남깁니다.
 
----
+## 설치
 
-## 🚀 따라하기 (가장 쉬운 2가지 방법)
+이 저장소의 `paper-setup/` 폴더가 스킬 폴더 그 자체입니다(`SKILL.md`가 폴더 맨 위에 있음). 실행 파일은 없고 Markdown과 라이선스 문서뿐이므로, 폴더를 에이전트가 스킬을 읽는 위치에 복사하면 끝입니다.
 
-### 방법 A. 링크만 복사해서 바로 시작하기 ⭐ *(추천)*
-파일을 따로 내려받을 필요 없이, 아래 두 줄을 통째로 복사해서 **Claude Code** 채팅창에 붙여넣고 엔터만 누르세요!
+**Claude Code — 개인 스킬(`~/.claude/skills/`, 모든 프로젝트에서 사용)**
 
-```text
-https://raw.githubusercontent.com/hungryangel/claude-paper-setup/main/claude-paper-setup-wizard.md
-이 파일 읽고 내 컴퓨터에 논문 작성 환경 설치 마법사 시작해줘
+```bash
+git clone https://github.com/hungryangel/claude-paper-setup.git
+mkdir -p ~/.claude/skills
+cp -R claude-paper-setup/paper-setup ~/.claude/skills/paper-setup
 ```
 
-> 💡 이 저장소 주소(`https://github.com/hungryangel/claude-paper-setup`)만 복사해서 똑같이 말해도 됩니다.
+Windows(PowerShell):
 
-### 방법 B. 파일 내려받아 끌어다 놓기 *(링크가 안 열릴 때)*
-1. **[`claude-paper-setup-wizard.md` 마법사 파일 열기](./claude-paper-setup-wizard.md)** → 오른쪽 위 **다운로드(⤓)** 버튼으로 저장
-2. **Claude Code** 채팅창에 파일을 **끌어다 놓기(드래그 앤 드롭)**
-3. 아래 문장을 입력하고 엔터!
-
-```text
-이 파일 읽고 내 컴퓨터에 논문 작성 환경 설치 마법사 시작해줘
+```powershell
+git clone https://github.com/hungryangel/claude-paper-setup.git
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse "claude-paper-setup\paper-setup" "$env:USERPROFILE\.claude\skills\paper-setup"
 ```
 
----
+`~/.claude/skills/paper-setup/SKILL.md`가 생겼는지 확인하고 Claude Code를 새로 켜면 준비 끝입니다. 그 저장소에서만 쓰려면 `.claude/skills/paper-setup/`에 두면 됩니다.
 
-시작하면 마법사가 **컴퓨터 종류(맥/윈도우)를 알아서 확인**하고,  
-**짧은 질문 6가지**(전공, 문서 형식, 저장 위치 등)만 여쭤본 뒤 나머지를 착착 세팅해 드릴 거예요. ⏱️ *(약 20~40분 소요)*
+**다른 에이전트(Codex, Cursor, VS Code)** — 같은 Markdown 묶음이라, 그 에이전트가 스킬을 읽는 위치에 같은 폴더를 두거나 `paper-setup/SKILL.md`를 읽히면 됩니다.
 
----
+Zotero·`zotero-mcp`·`paper-wiki` 같은 도구는 사용자가 직접 미리 깔 필요가 없습니다. 스킬이 컴퓨터 상태를 확인하고, 설치 전에 원본·버전·바뀌는 내용을 알린 뒤 동의를 받아 설치합니다. 로그인과 관리자 암호는 사용자가 직접 합니다.
 
-## 🧰 마법사가 자동으로 해 주는 것들
+## 사용
 
-- 💻 **내 컴퓨터 맞춤 자동 진단** — 맥북인지 윈도우인지 몰라도 알아서 맞춰서 진행해요.
-- 📚 **참고문헌 관리(Zotero) & 구글 드라이브 자동 설치** — 일일이 검색해서 깔지 않아도 됩니다. *(로그인과 비밀번호 입력만 직접 하시면 돼요!)*
-- 📁 **깔끔한 논문 전용 폴더 생성** — `01_papers`(논문), `02_notes`(메모), `03_draft`(초안), `04_figures`(그림), `05_refs`(참고문헌) 폴더와 AI 작업 규칙을 한 번에 정리해 줘요.
-- 🧩 **필요한 보조 기능만 쏙쏙 연결** — 논문 검색, 한글(HWP) 문서 작업, 참고문헌 정리 중 내 연구에 맞는 기능만 골라서 켜 드려요.
-- 📋 **설치 결과표 남기기** — 혹시 중간에 안 된 게 있어도 숨기지 않고 `paper-setup-log.md` 파일에 알기 쉽게 적어 둬요.
+설치 뒤 에이전트에게 이렇게 말하면 됩니다.
 
----
+```text
+Use the paper-setup skill. Set up my paper writing environment. My field is <전공>.
+```
 
-## 💡 설치 후 바로 써먹을 수 있는 연구 도우미
+```text
+Use the paper-setup skill. My manuscript is already written — format it for <journal> and check every citation.
+```
 
-마법사 안에는 설치뿐만 아니라 **논문 쓸 때 바로 쓰는 프롬프트 부록**도 함께 들어 있어요.
+원고가 이미 있으면 세팅 질문을 건너뛰고 요청한 작업(투고 규격, 심사위원 답변, 인용 검증)으로 바로 갑니다.
 
-- 📖 **논문 읽기 20분 루틴** — PDF 한 편을 올리고 핵심 아이디어와 심사 포인트만 쏙 뽑아 읽기
-- ❓ **연구 질문(RQ) & 가설 점검** — 내 질문이 막연하지 않은지, 가설과 헷갈리지 않았는지 체크
-- 🗺️ **선행연구 지도 그리기** — 단순 요약이 아니라 기존 연구의 빈틈(Research Gap) 찾기
-- ✉️ **심사위원 코멘트 답변** — 까다로운 수정 요청에 영어로 정중하고 논리적인 답변 초안 잡기
+## 지원 언어
 
----
+**English · 한국어 · 日本語 · 中文** — 지시 언어와 논문 언어는 따로 고릅니다. 한국어로 진행하면서 영어 SCI/SSCI 원고를 쓰는 조합도 됩니다.
 
-## 🛡️ 안심하세요 (안전과 한계)
+## 걸리는 시간
 
-- 🔐 **비밀번호·개인정보를 절대 묻지 않아요** — 로그인, 약관 동의, 컴퓨터 관리자 암호는 꼭 본인만 직접 입력합니다.
-- 💳 **몰래 결제되거나 유료 가입되지 않아요** — 유료 도구가 필요할 땐 비교표로만 안내하고 결정은 직접 하십니다.
-- 🔒 **내 논문과 PDF가 밖으로 새지 않아요** — 모든 자료는 내 컴퓨터 또는 내 구글 드라이브에만 남습니다.
-- ✍️ **AI가 논문을 대신 써 주진 않아요** — 초안은 내가 쓰고, AI는 구조·근거·참고문헌 검증을 돕는 파트너예요.
-- ⚠️ **상업적 이용 주의** — 선택 도구 중 `paper-wiki`는 비영리 연구·학습용으로만 무료입니다. 상업적 목적이시면 설치 질문에서 꼭 체크해 주세요! (자동으로 안전한 도구만 골라 설치합니다.)
+- 처음 세팅(Zotero 연결·폴더·규칙 파일·검증 5단계까지): **25~40분**
+- 이미 원고가 있어 투고 규격·심사 답변·인용 검증만 할 때: **5분**
 
----
+## 정직 고지
 
-## 📦 저장소 안의 파일들
+- **AI가 읽은 파일은 로컬 PDF를 포함해 호스팅 모델 제공사로 전송됩니다.** 내 컴퓨터에서만 처리되는 것이 아닙니다. 스킬은 파일을 요청하기 전에 어디로 가는지 한 줄로 먼저 알리고, 기밀·심사 중 원고에는 외부 검색·DOI 조회를 멈춘 상태로 `not checked`를 보고합니다.
+- **Anthropic과 무관한 개인 제작물입니다.** Claude Code는 이 스킬이 함께 동작하는 도구 중 하나일 뿐이고, 공식 제품·보증이 아닙니다. 에이전트 부분은 **Claude Code Pro 이상(또는 동등한 유료 플랜)** 이 필요합니다. Zotero는 무료입니다.
 
-| 파일 | 어떤 파일인가요? |
-| --- | --- |
-| [`claude-paper-setup-wizard.md`](./claude-paper-setup-wizard.md) | 🪄 Claude Code가 읽고 실행하는 설치 마법사 본문 (1,300줄+) |
-| [`THIRD_PARTY.md`](./THIRD_PARTY.md) | 🧩 함께 설치되는 외부 도구들의 출처와 라이선스 안내 |
-| [`CHANGELOG.md`](./CHANGELOG.md) | 📝 업데이트 기록 |
+## 더 보기
 
----
+- [`paper-setup/README.md`](./paper-setup/README.md) — 스킬 본문 소개, 단계별 제공 내용, 지키는 규칙과 거부하는 것
+- [`paper-setup/SKILL.md`](./paper-setup/SKILL.md) — 워크플로 본문 (여기서 시작)
+- [`paper-setup/THIRD_PARTY.md`](./paper-setup/THIRD_PARTY.md) — 함께 설치되는 외부 도구와 라이선스
+- [`CHANGELOG.md`](./CHANGELOG.md) — 변경 기록
+- [`legacy/claude-paper-setup-wizard-v1.md`](./legacy/claude-paper-setup-wizard-v1.md) — v1.0.0 마법사 원문 (v2에서 `paper-setup/`으로 대체됨, 기존 사용자용으로 보존)
 
-## 📄 라이선스
+## 파일 구조
 
-이 문서는 **MIT License**로 누구나 무료로 사용·공유할 수 있습니다.  
-함께 설치되는 외부 도구들은 각자의 라이선스를 따르며, 자세한 내용은 [`THIRD_PARTY.md`](./THIRD_PARTY.md)에서 확인하실 수 있습니다.
+```text
+claude-paper-setup/
+├── paper-setup/                 v2.0.0 스킬 (SKILL.md, README.md, THIRD_PARTY.md, LICENSE, references/ 6개)
+├── legacy/
+│   └── claude-paper-setup-wizard-v1.md
+├── README.md                    이 문서
+├── CHANGELOG.md
+├── THIRD_PARTY.md               v1 기준 문서 (v2는 paper-setup/THIRD_PARTY.md)
+└── LICENSE                      MIT
+```
+
+## 라이선스
+
+MIT — [`LICENSE`](./LICENSE), 스킬 폴더 안에도 [`paper-setup/LICENSE`](./paper-setup/LICENSE)가 있습니다. 함께 설치되는 외부 도구는 각자의 라이선스를 따릅니다. 그중 `paper-wiki`는 **PolyForm Noncommercial 1.0.0**이라 비영리 연구(학위논문·학술논문·개인 학습)에만 설치되고, 회사 보고서·컨설팅 납품·유료 강의에는 설치되지 않습니다. 스킬이 묻고, 짐작하지 않습니다.
