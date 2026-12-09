@@ -90,6 +90,22 @@ Pull the papers I read most recently from my Zotero library and put them in a co
 - The third needs a connected Zotero library. If the install receipt says `skipped` or `failed` for Zotero, take that row's one next step first.
 - All three run under the same rule: no invented evidence, and a citation that could not be confirmed stays `[unverified]`.
 
+## Using it with Claude Science (a paired workflow)
+
+Send the analysis and the figures to Anthropic's [Claude Science](https://claude.ai/science) and keep this tool for the literature, the citations and the writing. Split that way, the same number is never produced twice.
+
+| Work | Where | What stays in the folder |
+| --- | --- | --- |
+| Data analysis, statistics, figures | Claude Science (`claude.ai/science`, Pro or higher) | The figure file and the code that produced it |
+| Literature, the Zotero library | paper-setup | `01_papers/`, `02_notes/`, `05_refs/refs.bib` |
+| Three-pass citation check, drafting, journal formatting | paper-setup | `03_draft/`, `04_figures/` |
+
+1. Turn on Claude Science at `claude.ai/science`, attach the data file, and make the analysis and the figures there.
+2. Put the figure files (and the code that made them) into `04_figures/` in the paper folder — that folder is where a figure and its generating script live side by side.
+3. In paper-setup, write `03_draft/` against those figures and check every citation in three passes against the Zotero library and the PDFs on disk.
+
+To run the code on your own machine, open the Claude desktop app → Settings → Capabilities → "Let Claude Science run code on this computer". Code then runs in a virtual machine separate from your other files, and it can use the files you attach to the chat. Connect a Mac as a lab machine (Add compute) when you want Claude to read and write a folder by name, such as `04_figures/`. Data and files attached to a Claude Science chat are processed by the provider — the same notice this tool gives for any file it reads.
+
 ## What's new in v2
 
 - **Four languages** — no more Korean-only guidance while you write in English.
@@ -119,6 +135,9 @@ No. The wizard shows one command at a time and reads the result back to you; you
 
 **Can I skip Zotero?**
 Yes. Skip that item and start with the paper folder, the rules file and the literature notes; you can connect it later.
+
+**Can I use it together with Claude Science?**
+Yes, if you split the roles. Do the analysis and the figures in Claude Science (`claude.ai/science`), put the figure files into `04_figures/`, and use paper-setup for the literature, the three-pass citation check and the writing in `03_draft/`.
 
 **Does it cost anything?**
 The skill is MIT and free. You need a Claude Code Pro subscription or higher, and Zotero is free; `paper-wiki` is free for non-commercial research and study only.

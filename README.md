@@ -90,6 +90,22 @@ Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘
 - 셋째 줄은 Zotero 서재가 연결된 경우에만 씁니다. 설치 확인 표에서 Zotero가 `건너뜀`이나 `실패`라면 그 항목의 다음 한 수를 먼저 처리하면 됩니다.
 - 세 줄 모두 결과를 지어내지 말고 근거를 대라는 규칙 위에서 움직입니다. 확인하지 못한 인용은 `[unverified]`로 남습니다.
 
+## Claude Science와 함께 쓰는 법 (짝꿍 워크플로)
+
+분석과 그림은 Anthropic의 [Claude Science](https://claude.ai/science)에 맡기고, 이 도구는 문헌·인용·집필을 맡습니다. 경계를 나눠 두면 같은 숫자를 두 번 만들 일이 없습니다.
+
+| 하는 일 | 어디서 | 폴더에 남는 것 |
+| --- | --- | --- |
+| 데이터 분석·통계·그래프 | Claude Science (`claude.ai/science`, Pro 이상) | 그림 파일과 그 그림을 만든 코드 |
+| 문헌 정리·Zotero 서재 연결 | paper-setup | `01_papers/`, `02_notes/`, `05_refs/refs.bib` |
+| 인용 3단 검증·집필·투고 규격 | paper-setup | `03_draft/`, `04_figures/` |
+
+1. `claude.ai/science`에서 Claude Science를 켜고 데이터 파일을 붙여 분석과 그림을 만듭니다.
+2. 나온 그림 파일(과 그 코드)을 논문 폴더의 `04_figures/`에 넣습니다. `04_figures/`는 "그림 + 그림을 만든 스크립트"를 같이 두는 자리라 그대로 맞습니다.
+3. paper-setup 쪽에서는 `04_figures/`의 그림을 근거로 `03_draft/`를 쓰고, 인용은 Zotero 서재와 원문으로 3단 검증합니다.
+
+내 컴퓨터에서 돌리고 싶으면 Claude 데스크톱 앱의 **Settings → Capabilities → "Let Claude Science run code on this computer"**를 켜면 됩니다(코드는 내 파일과 분리된 가상 머신에서 돌고, 파일은 채팅에 붙인 것만 씁니다). 맥을 랩 머신으로 연결(Add compute)하면 이름을 붙인 폴더를 Claude가 직접 읽고 쓸 수 있어 `04_figures/`를 바로 지정할 수 있습니다. 채팅에 붙인 데이터와 파일은 모델 제공사에서 처리된다는 점은 이 도구가 다른 파일에도 드리는 것과 같은 고지입니다.
+
 ## v2에서 달라진 것
 
 - **네 개 국어** — 영어 논문을 쓰는데 안내가 한국어뿐이던 문제를 없앴습니다.
@@ -119,6 +135,9 @@ Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘
 
 **Zotero를 안 써도 되나요?**
 네. Zotero 항목을 건너뛰고 논문 폴더·작업 규칙·문헌 노트만으로 시작할 수 있고, 나중에 연결해도 됩니다.
+
+**Claude Science와 같이 쓰면 되나요?**
+네, 역할을 나누면 잘 맞습니다. 분석·그래프는 Claude Science(`claude.ai/science`)에서 하고, 결과 그림을 `04_figures/`에 넣은 뒤 paper-setup으로 문헌·인용 3단 검증·`03_draft/` 집필을 하면 됩니다.
 
 **돈이 드나요?**
 스킬은 MIT로 무료입니다. Claude Code Pro 이상 구독과 Zotero(무료)가 필요하고, `paper-wiki`는 비상업 연구·학습에만 무료입니다.

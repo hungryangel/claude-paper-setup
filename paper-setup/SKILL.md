@@ -752,6 +752,38 @@ Rules this block keeps:
 - **Step 4 still runs.** The five checks that prove the workspace behaves come after these lines;
   they are the user's next move, not a replacement for the checks.
 
+### Offer Claude Science for the data and the figures
+
+Most users do not know `claude.ai/science` exists, so the offer is made here rather than waited for.
+When the project has data to analyse — an experimental, clinical, social-science or engineering field,
+results already in `results/`, or a mention of statistics, surveys or measurements — add one short
+paragraph in the instruction language, after the first questions and before Step 4:
+
+> 데이터 분석이나 그래프가 필요하면 `claude.ai/science`의 Claude Science에서 하시면 됩니다.
+> Claude 데스크톱 앱에서 Settings → Capabilities → "Let Claude Science run code on this computer"를
+> 켜면 내 컴퓨터에서 코드가 돌고, 맥을 랩 머신으로 연결(Add compute)하면 이름을 붙인 폴더를 직접
+> 읽고 쓸 수 있어 방금 만든 `04_figures/`를 바로 지정할 수 있습니다. 그림 파일은 채팅으로 받아
+> `04_figures/`에 넣어도 됩니다. 그림이 나오면 여기서는 그 그림을 근거로 `03_draft/`를 쓰고,
+> 인용은 Zotero와 원문으로 3단 검증합니다. 이 도구는 Claude Science 없이도 그대로 동작합니다.
+
+Rules this offer keeps:
+
+- **Offer, never require.** No install, no sign-up, no command of yours: one paragraph, and the user
+  decides. The paragraph says in one clause that the setup works without Claude Science, and nothing
+  later assumes it was taken up.
+- **Name the boundary.** Claude Science does the analysis and the figures; this skill does the
+  literature, the citation check and the draft. `04_figures/` holds a figure and the script that made
+  it, so the two stay traceable, and the draft stays in `03_draft/`.
+- **Say where the data goes.** Files attached to a Claude Science chat are processed by the model
+  provider, and code run on the user's own computer runs in a virtual machine separate from their
+  other files. That sentence belongs in the same paragraph — the same notice this skill gives for any
+  file it reads — not in a link.
+- **Name the settings path, not a slogan.** `Settings → Capabilities → "Let Claude Science run code on
+  this computer"`, `claude.ai/science`, `Add compute` — the words the product itself uses, so the user
+  can find them.
+- **Only when it fits.** A purely theoretical or archival project gets no offer, and the offer is made
+  once — not again in Step 4 or in a later stage.
+
 Then Step 4.
 
 ## Step 4 — Prove it works
