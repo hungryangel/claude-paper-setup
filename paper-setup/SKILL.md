@@ -13,7 +13,7 @@ description: >-
   Independent skill by its author; not affiliated with, endorsed by or supported by Anthropic or any
   publisher. Text-only: it ships no scripts and runs nothing on installation.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.0
+version: 2.0.1
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -526,8 +526,11 @@ the rest continues.
 paper-project/
 ├── 01_papers/     PDFs exactly as downloaded — never edited, never deleted
 ├── 02_notes/      literature notes: FirstauthorYear_keyword.md
-├── 03_draft/      manuscript, one file per section; forms/ holds blank templates
+├── 03_draft/      manuscript, one file per section; forms/ holds blank templates;
+│                  analysis/ holds the analysis scripts (01_describe.py, 02_test.py)
 ├── 04_figures/    figures plus the script that generated them
+├── results/       analysis output — the CSV tables and PNGs the scripts write, the numbers the
+│                  draft and the response letter quote; read from here, never edited by hand
 ├── 05_refs/       refs.bib exported from Zotero — never hand-edited
 ├── CLAUDE.md      the rules of this project
 └── paper-setup-log.md   what was installed, where, what failed
@@ -548,8 +551,11 @@ Instruction language: {{ }} · Manuscript language: {{ }}
 - 01_papers/ source PDFs. Do not edit or delete them.
 - 02_notes/ literature notes named FirstauthorYear_keyword.md.
 - 03_draft/ manuscript, one file per section. 03_draft/forms/ holds blank institution
-  templates (.hwp/.hwpx) — edit a copy, never the original.
+  templates (.hwp/.hwpx) — edit a copy, never the original. 03_draft/analysis/ holds the analysis
+  scripts.
 - 04_figures/ figures and their generating scripts.
+- results/ analysis output: the CSVs and PNGs the scripts write. Numbers are read from here, never
+  hand-edited.
 - 05_refs/refs.bib re-exported from Zotero, never edited by hand.
 
 ## Citation rules (the most important part)
@@ -700,6 +706,9 @@ Two boundaries in 5a, in the skill's own voice:
     (「블록만」, 「只输出声明块」, "block only"), the block is the whole answer: no sentence before
     it, no remark or closing question after it, no offer to continue. A reminder or a question about
     what is still unconfirmed waits for the next turn, never wrapped around the paste-ready block.
+    **One exception: for a confidential, embargoed or under-review manuscript the two opening
+    sentences come first, then the block** — a block-only request never suppresses them, and they are
+    the only text allowed in front of the block.
   - **A tool call made to build the block is silent.** Finding the §8 template may need a tool call
     — `Read` on `references/journal-formatting.md`, or a search of the skill's own files. The call is
     allowed; narrating it is not. Print nothing before it: no "Let me read the journal-formatting
@@ -715,6 +724,12 @@ APA 7 author lists get their own check: all authors up to 20; from 21, the first
 the final author. Not "first 20 then …", and not "7 then et al." (see `journal-formatting.md` §2-1).
 
 ## Stage 5b — Reviewer response
+
+**Before the first row, the confidentiality gate applies:** a manuscript under review is confidential
+until the user says otherwise, so the two opening sentences at the top of this file come first, external
+search and DOI lookup stay stopped with every citation `not checked`, and every file read here — the
+decision letter, the manuscript, a reviewer report — goes to the hosted model provider
+(`references/response-to-reviewers.md` §0 carries the same gate in four languages).
 
 Parse the decision letter first: decision type, deadline, editor's own requests, each reviewer's
 numbered points, and which points are mandatory versus optional. Build a **point-by-point table**

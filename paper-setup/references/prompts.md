@@ -133,6 +133,10 @@ Write the analysis in Python (pandas + statsmodels) following the approved plan.
 - one line at the end on how to run it
 ```
 
+`03_draft/analysis/` and `results/` are both folders in the SKILL.md Step 3 tree: the scripts live
+under `03_draft/`, their CSV and PNG output stays at the project root. The prompt is left plain
+because it is pasted into the agent; the folders it names are defined in Step 3.
+
 **3-3. Tables and figures**
 
 ```text

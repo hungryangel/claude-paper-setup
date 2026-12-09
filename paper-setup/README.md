@@ -9,8 +9,8 @@ names above are the tools it works with.
 ## What it does — three things, plainly
 
 1. **Sets up the workspace.** It reads the computer's state, installs Zotero, connects the Zotero
-   library to the agent, creates the paper folder (`01_papers` … `05_refs`) and writes the project
-   rules file that makes the agent cite only from that library.
+   library to the agent, creates the paper folder (`01_papers` … `04_figures`, `results/`, `05_refs`)
+   and writes the project rules file that makes the agent cite only from that library.
 2. **Runs the writing stages.** Question, literature, data, draft, then verification — each with the
    copy-paste prompt that keeps the agent inside the user's own sources, in English, Korean, Japanese
    or Chinese while the manuscript is written in whichever of them the venue needs.

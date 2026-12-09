@@ -1,5 +1,12 @@
 # 변경 기록
 
+## v2.0.1 — 2026-12-09
+
+- Reviewer-response stage now opens with the confidentiality gate and the two fixed sentences, in four languages.
+- Rule order fixed: for a confidential manuscript the two sentences come before a block-only reply.
+- Citation and journal checklists mark DOI items `not checked` with a reason when no lookup ran.
+- `results/` added to the project folder tree and to the package README.
+
 ## v2.0.0 — 2026-12-09
 
 - 단일 무료 스킬 `paper-setup/`으로 재구성(이름 `paper-setup`, 버전 2.0.0). 설치 마법사 한 파일에서 SKILL.md + references 6개 구조로 바뀌었습니다.

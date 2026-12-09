@@ -180,7 +180,10 @@ Data availability — [USER TO CONFIRM]
 - **Block only means the block is the whole reply.** When the user asks for the block alone
   (「블록만」, 「只输出声明块」, "block only"), output the field names and markers and end there: no
   sentence before the block, no remark or offer after it, no closing question. What is still
-  unconfirmed is raised on the next turn — never wrapped around the paste-ready block.
+  unconfirmed is raised on the next turn — never wrapped around the paste-ready block. **One
+  exception: for a confidential, embargoed or under-review manuscript the two opening sentences come
+  first, then the block** — a block-only request never suppresses them, and they are the only text
+  allowed in front of the block.
 - **A tool call made to build the block is silent.** If the template has to be read first — `Read` on
   this file, §8 — call the tool with nothing printed before it: no "Let me read …", no
   「찾아보겠습니다」, no 「확인하겠습니다」, no 「調べます」, no 「我查一下」. Print nothing after it
@@ -294,7 +297,9 @@ consideration at another journal now, (3) all co-authors approved this version."
 - [ ] Venue profile filled, no `[confirm]` left
 - [ ] Word counts measured by the venue's counting rule (abstract, body, references separately)
 - [ ] Every in-text citation has a reference entry and vice versa
-- [ ] Every reference verified (DOI resolves, metadata matches) — see `citation-verification.md`
+- [ ] Every reference verified (DOI resolves, metadata matches) — see `citation-verification.md`;
+      in a confidential, embargoed or under-review job this item is `not checked` with its reason
+      instead, because no lookup ran
 - [ ] Figures: resolution, fonts ≥ 8 pt, colour-blind safe, greyscale readable
 - [ ] Tables: editable text, units in headers, decimal places consistent, footnotes defined
 - [ ] Abbreviations defined at first use, and only once

@@ -332,7 +332,8 @@ After the content is verified, check the form:
 - [ ] No state was written before its observation: un-attempted entries are `not checked`, errored requests `lookup failed`, only a completed query that matched nothing is `not found`
 - [ ] No search query contained a sentence, claim or number from the manuscript
 - [ ] Every edit, deletion and rewrite in the draft was approved by the author, and is in the change report
-- [ ] Every DOI resolved; mismatches fixed with the user's approval
+- [ ] Every DOI resolved; mismatches fixed with the user's approval — in a confidential, embargoed
+      or under-review job no DOI was queried, so this item is `not checked` plus the reason (§5-1)
 - [ ] Retraction sweep clear for the load-bearing citations
 - [ ] No `[unverified]` marker left in the submitted file (or each one explained in the cover letter)
 - [ ] Quote and page checks done for every citation that carries a number or a claim
