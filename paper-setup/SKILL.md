@@ -13,7 +13,7 @@ description: >-
   Independent skill by its author; not affiliated with, endorsed by or supported by Anthropic or any
   publisher. Text-only: it ships no scripts and runs nothing on installation.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.2
+version: 2.0.3
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -509,7 +509,7 @@ applies to this setup — and keep that number fixed:
 [1/6] Zotero — downloading …
 [1/6] Zotero — installed 7.0.11; sign-in is yours to do
 [2/6] Zotero ↔ agent bridge — installing zotero-mcp-server …
-[2/6] Zotero ↔ agent bridge — registered; needs the Settings toggle
+[2/6] Zotero ↔ agent bridge — registered (ZOTERO_LOCAL=true); needs the Settings toggle
 [3/6] paper-wiki — skipped (Q5 answer: commercial)
 [4/6] arXiv — skipped (not requested)
 [5/6] hwp-mcp — failed (npm 404 on hwp-mcp@latest)
@@ -524,8 +524,8 @@ JA `完了` / `実行中` / `スキップ (理由)` / `失敗 (原因)`, ZH `完
 - **N is counted before the first install and does not shrink.** A failed or skipped item keeps its
   number; renumbering to close the gap hides the item the user most needs to see.
 - **At most two lines per item** — one when it starts (`downloading`, `installing`, `waiting for your
-  sign-in`), one when it ends (`installed 7.0.11`, `registered; needs the Settings toggle`,
-  `skipped (reason)`, `failed (cause)`). Nothing is announced before it has started.
+  sign-in`), one when it ends (`installed 7.0.11`, `registered (ZOTERO_LOCAL=true); needs the Settings
+  toggle`, `skipped (reason)`, `failed (cause)`). Nothing is announced before it has started.
 - **A skip names its reason in the same line** — `skipped (no consent)`, `skipped (Q5 answer:
   commercial)`, `skipped (not requested)`, `skipped (no git)`. **A failure names its cause** —
   `failed (npm 404)`, `failed (Zotero: permission denied)` — and its one next step goes on the line
@@ -548,9 +548,11 @@ user signs in. That split is absolute:
   `paperwiki setup --vault <path> --skill`, `paperwiki doctor`. On **2) Yes** or **3) Not sure** it is
   not installed and the log says why. Commands, vault choice and the verification table are in
   `references/setup-wizard.md` §5a.
-- Zotero ↔ agent bridge: `uv tool install zotero-mcp-server`, then `claude mcp add zotero -- zotero-mcp`,
-  after the user enables **Zotero → Settings → Advanced → Allow other applications on this computer
-  to communicate with Zotero**.
+- Zotero ↔ agent bridge: `uv tool install zotero-mcp-server`, then
+  `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp`, after the user enables **Zotero →
+  Settings → Advanced → Allow other applications on this computer to communicate with Zotero**. The
+  `-e ZOTERO_LOCAL=true` is part of the command, not an extra: the server's default is `false`, so
+  without it it looks for web credentials and a local-only library answers with nothing.
 - arXiv: `uv tool install arxiv-mcp-server` + `claude mcp add arxiv -- arxiv-mcp-server`.
 - Hangul: `npx -y hwp-mcp@latest` (Node 20+), or the `hwpx-plugin` on Python 3.10+.
 
@@ -641,9 +643,17 @@ output — never from the pre-install plan, never from the version you expect.
 ```bash
 python3 --version; git --version                    # py -3 --version on Windows
 claude mcp list                                     # what the agent has registered
+zotero-cli --json get recent --limit 1               # only if the Zotero bridge was installed
 defaults read /Applications/Zotero.app/Contents/Info CFBundleShortVersionString   # macOS
 "$HOME/paper-wiki/.venv/bin/paperwiki" doctor       # only if paper-wiki was installed
 ```
+
+**Zotero is read, not assumed.** With a shell, `zotero-cli --json get recent --limit 1` is the first
+check, and its `"ok": true` is read access to the active library — it counts even when the library is
+empty. `zotero-cli config` only prints the resolved settings and is not a connection check; a
+SQLite-backed read can also answer with Zotero closed, so it proves the library file is readable, not
+that the local API answered. Without a shell, call `zotero_get_collections` or `zotero_list_libraries`
+once and read its `ok` field — an empty list is the same pass.
 
 Then print one table, in the instruction language, with a row for every item that was on the plan —
 installed, skipped and failed alike:
@@ -653,17 +663,18 @@ installed, skipped and failed alike:
 | 1 | Python | 3.10+ | 3.12.6 | installed |
 | 2 | Git | present | 2.43.0 | installed |
 | 3 | Zotero app | present | 7.0.11 | installed |
-| 4 | Zotero ↔ agent bridge | in `claude mcp list`, answers a query | registered, no answer | failed (no answer) |
+| 4 | Zotero ↔ agent bridge | a read of the library answers `ok: true` | `ok: true`, 0 items | connected (empty library) |
 | 5 | paper-wiki | Q5 = No → vault ok | vault ok, skill installed | installed |
 | 6 | arXiv | requested → registered | — | skipped (not requested) |
 | 7 | hwp-mcp | requested → registered | — | failed (npm 404) |
 
-**Four states, and only four:**
+**Five states, and only five:**
 
 | State | Means | Not this |
 | --- | --- | --- |
 | `installed` (설치됨) | The thing is on the machine and a command that ran now printed its version | Planned, downloaded but not run, or "should be fine" |
 | `connected` (연결됨) | Registered with the agent **and** one real query came back with real data | `claude mcp add` printing "added" |
+| `connected (empty library)` (연결됨, 빈 서재) | `zotero-cli --json get recent --limit 1` printed `ok: true` and returned 0 items — read access works, there is just nothing in it yet | A failure. An empty library is a pass, and its row says so |
 | `skipped (reason)` (건너뜀) | Not installed, with one of the reasons this setup produces: no consent, licence (Q5 commercial), not requested, unsupported OS or missing prerequisite | A blank row, or a "later" |
 | `failed (cause)` (실패) | Attempted and did not work, cause in one clause | A retry that was never run |
 
@@ -674,8 +685,10 @@ Rules the table keeps:
   not a copy of the plan.
 - **`connected` needs an answer, not a registration.** A listed MCP server can still be dead. One
   question has to come back with real data — three titles, three arXiv IDs, a `paperwiki doctor` line
-  that says `ok`. Installed but not registered is `installed` with `connect: claude mcp add …` in the
-  last column; the state is never rounded up.
+  that says `ok`. For Zotero, `zotero-cli --json get recent --limit 1` printing `ok: true` is that
+  answer, and an empty list makes the row `connected (empty library)` — never `failed`, and never
+  plain `connected` as if titles had come back. Installed but not registered is `installed` with
+  `connect: claude mcp add …` in the last column; the state is never rounded up.
 - **Skipped and failed rows stay in the table.** A receipt that lists only successes tells the user
   nothing about the tool they think they have. The Q5 licence answer appears here too, in the row it
   decided.
@@ -685,8 +698,10 @@ Rules the table keeps:
 | Row | The one next step |
 | --- | --- |
 | Zotero app missing | `brew install --cask zotero` / `winget install --id Zotero.Zotero -e`, after the §0-1 gate |
-| Zotero there, bridge not registered | Zotero → Settings → Advanced → allow other applications, restart, then `claude mcp add zotero -- zotero-mcp` |
-| Bridge registered, no answer | Check the local API toggle again, restart Zotero, ask the same question once |
+| Zotero there, bridge not registered | Start Zotero → Settings → Advanced → allow other applications → restart, then `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` |
+| Bridge registered without the environment variable | `claude mcp remove zotero`, then `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` |
+| Bridge registered, no answer | Check the local API toggle again, restart Zotero, then `zotero-cli --json get recent --limit 1` and read its `ok` field; without a shell, call `zotero_get_collections` once |
+| `zotero-cli` not found but the server installed | `uv tool install zotero-mcp-server` again — the CLI and the server ship in the same package |
 | `claude` not on PATH | Open Claude Code from its own app, then `claude mcp list` in that terminal |
 | `paperwiki doctor` not `ok` | Read its failing line; `paperwiki setup --vault <path> --skill` if the vault is unset |
 | Python below 3.10 | Say what is lost (paper-wiki off, the rest works); do not install Python unasked |
@@ -697,11 +712,15 @@ Rules the table keeps:
 - **A later Step 4 check can correct the receipt.** If the library or arXiv query fails after its row
   said `connected`, change the row to `failed (no answer)` and say which row changed and why. A receipt
   is a reading; a wrong reading is corrected and reported, never left standing.
-- **One line before the table**: how many were installed, how many connected, how many skipped, how
-  many failed. That line is what the user remembers.
+- **One line before the table**: how many were installed, how many connected (an empty Zotero
+  library named as such), how many skipped, how many failed. That line is what the user remembers.
 - **Re-runnable on request** ("what do I have installed?"). It is read-only, so it costs nothing, and
   it is the first thing to run when a later session behaves differently. Append it as a new dated
   block; do not overwrite the earlier one.
+- **One limit this release did not cross.** The Zotero procedure here follows the upstream
+  `zotero-mcp` documentation; no live Zotero library was measured while writing it. So the receipt
+  reports the command's own output, and a `connected` row is written only from an `ok: true` that was
+  actually seen — never from the plan, never from expectation.
 
 Then Step 4.
 

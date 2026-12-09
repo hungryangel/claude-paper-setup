@@ -1,5 +1,14 @@
 # 변경 기록
 
+## v2.0.3 — 2026-12-09
+
+- **Zotero 등록에 환경변수 추가**: `claude mcp add zotero -- zotero-mcp` → `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` (SKILL.md Step 2, `references/setup-wizard.md` §2). 업스트림 기본값이 `false`라 `-e` 없이는 웹 자격증명을 찾고, 로컬 전용 서재는 아무것도 답하지 않습니다.
+- **연결 확인을 명령으로**: 셸이 있으면 `zotero-cli --json get recent --limit 1`의 `"ok": true`를 1차 확인으로, MCP만 가능하면 `zotero_get_collections`·`zotero_list_libraries`로 확인합니다. `zotero-cli config`는 설정 표시일 뿐 연결 확인이 아니고, SQLite 기반 읽기는 Zotero가 꺼져 있어도 성공할 수 있다는 점도 적었습니다.
+- **빈 서재 상태 신설**: 상태가 4종에서 5종으로 — `connected (empty library)`(`ok: true`이나 0건)가 실패가 아니라 통과임을 표·상태 정의·다음 단계에 반영했습니다. 빈 서재를 `failed`로 기록하지 않습니다.
+- `references/setup-wizard.md` §5b: 확인 명령에 `zotero-cli` 추가, 다섯 상태의 네 국어 표기, 문제 해결 표에 env 누락·빈 서재 행 추가.
+- 영향 범위: Zotero 연결 절차와 설치 확인(Step 2·Step 3b·§2·§5b·§7)에 한정. 기밀 게이트, `[unverified]`, §0-1 사전 승인, `paper-wiki` 게이트, §8 선언문, 네 국어 규칙은 그대로입니다.
+- 남은 한계: 업스트림 `zotero-mcp` 문서 기준으로 고쳤고, 실제 Zotero 라이브 서재로는 아직 실측하지 않았습니다. 그래서 확인 표는 명령이 실제 출력한 `ok: true`만 `connected`로 적습니다.
+
 ## v2.0.2 — 2026-12-09
 
 - **Per-item progress lines** (Step 2): each install announces `[i/N] <item> — <state>` when it starts and when it ends, and a skipped or failed item carries its reason on the same line.

@@ -81,7 +81,7 @@ shows the account). Password and 2FA input are the user's, always.
 ## 2. Zotero → agent bridge (the part that makes the library usable)
 
 ```bash
-uv tool install zotero-mcp-server     # installs the `zotero-mcp` command
+uv tool install zotero-mcp-server     # installs the `zotero-mcp` command and `zotero-cli`
 # if uv is missing:
 #   macOS:   brew install uv
 #   Windows: winget install -e --id astral-sh.uv
@@ -91,16 +91,29 @@ Enable the local API: **Zotero → Settings → Advanced → Allow other applica
 communicate with Zotero**. Then register with the agent:
 
 ```bash
-claude mcp add zotero -- zotero-mcp
+claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp
 ```
+
+`-e ZOTERO_LOCAL=true` belongs in the command: the server defaults to `false`, so without it it looks
+for web credentials and a local-only library returns nothing.
 
 Prefer the skill form over the MCP server when the agent supports it — `zotero-mcp install-skill`
 costs about 98 tokens of context against roughly 7,700 for the whole server.
 
-Verify by asking a question that needs the library: *"Find three papers in my Zotero library about
-<topic> and give me title, year and DOI."* Zero results usually means an empty library or an
-unspecified collection, not a broken bridge. For writing access (tags, notes), Zotero 10 or later is
-needed.
+Check read access with a command before asking a question:
+
+```bash
+zotero-cli --json get recent --limit 1
+```
+
+`"ok": true` means the active library can be read, and it does so even for an empty library — 0 items
+is `connected (empty library)`, not a failure. `zotero-cli config` only prints the resolved settings
+and is not a connection check; a SQLite-backed read can also succeed with Zotero closed, so it shows
+the library file is readable rather than that the local API answered. A shell-less MCP client calls
+`zotero_get_collections` or `zotero_list_libraries` instead. Then ask *"Find three papers in my
+Zotero library about <topic> and give me title, year and DOI."* Zero results in a library that is not
+empty usually means an unspecified collection, not a broken bridge. For writing access (tags, notes),
+Zotero 10 or later is needed.
 
 ## 3. arXiv (STEM)
 
@@ -266,6 +279,7 @@ git --version
 node --version 2>/dev/null || echo "node: missing"
 claude --version 2>/dev/null || echo "claude: not on PATH"
 claude mcp list
+zotero-cli --json get recent --limit 1 2>/dev/null || echo "zotero-cli: not installed"
 defaults read /Applications/Zotero.app/Contents/Info CFBundleShortVersionString 2>/dev/null \
   || echo "zotero: app not found"
 "$HOME/paper-wiki/.venv/bin/paperwiki" doctor 2>/dev/null || echo "paper-wiki: not installed"
@@ -279,6 +293,7 @@ git --version
 node --version
 claude --version
 claude mcp list
+zotero-cli --json get recent --limit 1
 (Get-Item "$env:ProgramFiles\Zotero\zotero.exe").VersionInfo.ProductVersion
 & "$env:USERPROFILE\paper-wiki\.venv\Scripts\paperwiki.exe" doctor
 uv tool list
@@ -292,15 +307,20 @@ What each line answers, and what a passing answer looks like:
 | `git --version` | git present | `git version 2.x` |
 | `node --version` | Node, for hwp-mcp | `v20.` or higher, or `node: missing` |
 | `claude --version`, `claude mcp list` | the agent and the servers registered in its config | one line per server added in §2–§5 |
+| `zotero-cli --json get recent --limit 1` | read access to the Zotero library | `"ok": true`; 0 items is `connected (empty library)`, not a failure |
 | Zotero version read | the app is installed | a version such as `7.0.11` |
 | `paperwiki doctor` | paper-wiki vault and skill | vault `ok`, skill `installed` |
 | `uv tool list` | uv-installed tools | `zotero-mcp-server`, `arxiv-mcp-server` when installed |
 
 `claude mcp list` proves registration only. A listed server can still be dead, so `connected` needs one
-question answered with real data — the §6 smoke test for that tool, or one short query here (three
-titles, three arXiv IDs).
+answer with real data — the §6 smoke test for that tool, or one short query here (three titles, three
+arXiv IDs). For Zotero that answer is `zotero-cli --json get recent --limit 1` printing `"ok": true`:
+it is read access to the active library, and it holds even when the library is empty. `zotero-cli
+config` only displays settings and is not a connection check; a SQLite-backed read can succeed with
+Zotero closed, so it shows the library file is readable, not that the local API answered. A shell-less
+MCP client calls `zotero_get_collections` or `zotero_list_libraries` instead.
 
-### 5b-1. The table, in four states
+### 5b-1. The table, in five states
 
 One row per item that was on the plan, in the instruction language:
 
@@ -309,7 +329,7 @@ One row per item that was on the plan, in the instruction language:
 | 1 | Python | 3.12.6 | installed |
 | 2 | Git | 2.43.0 | installed |
 | 3 | Zotero app | 7.0.11 | installed |
-| 4 | Zotero ↔ agent bridge | registered, no answer | failed (no answer) |
+| 4 | Zotero ↔ agent bridge | `ok: true`, 0 items | connected (empty library) |
 | 5 | paper-wiki | vault ok, skill installed | installed |
 | 6 | arXiv | — | skipped (not requested) |
 | 7 | hwp-mcp | — | failed (npm 404) |
@@ -318,6 +338,7 @@ One row per item that was on the plan, in the instruction language:
 | --- | --- | --- | --- | --- |
 | installed | `installed` | 설치됨 | 導入済み | 已安装 |
 | connected | `connected` | 연결됨 | 接続済み | 已连接 |
+| connected (empty library) | `ok: true`, 0 items | 연결됨 (빈 서재) | 接続済み（ライブラリは空） | 已连接（书库为空） |
 | skipped (reason) | `skipped (no consent)` | 건너뜀 (동의 없음) | スキップ（同意なし） | 跳过（未同意） |
 | failed (cause) | `failed (npm 404)` | 실패 (npm 404) | 失敗（npm 404） | 失败（npm 404） |
 
@@ -368,7 +389,8 @@ here after its row said `connected` corrects that row.
 | `paperwiki: command not found` | Not on PATH in a venv | Call it by full path, or `source .venv/bin/activate` |
 | `install.ps1` blocked by policy | PowerShell execution policy | `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -NoLaunch` |
 | Zotero "not connected" | Local API off | Settings → Advanced → allow communication, restart Zotero |
-| Library search returns 0 | Empty library or wrong collection | Check the library, name the collection in the question |
+| Zotero listed but its tools answer nothing | Registered without `ZOTERO_LOCAL=true`, so it looks for web credentials | `claude mcp remove zotero`, then `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` |
+| Library search returns 0 | Empty library, or wrong collection, or the local API off | `zotero-cli --json get recent --limit 1`: `ok: true` with 0 items is an empty library, not a broken bridge; otherwise name the collection in the question |
 | `zotero-mcp` command missing | Old package name installed | `pip uninstall zotero-mcp`, then `uv tool install zotero-mcp-server` |
 | Drive folder missing after sign-in | Sign-in window closed, sync not chosen | Re-open from the menu bar, choose stream or mirror |
 | `open -a Zotero` fails | App name differs | `open -a /Applications/Zotero.app` |
