@@ -13,7 +13,7 @@ description: >-
   Independent skill by its author; not affiliated with, endorsed by or supported by Anthropic or any
   publisher. Text-only: it ships no scripts and runs nothing on installation.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.3
+version: 2.0.4
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -721,6 +721,36 @@ Rules the table keeps:
   `zotero-mcp` documentation; no live Zotero library was measured while writing it. So the receipt
   reports the command's own output, and a `connected` row is written only from an `ok: true` that was
   actually seen — never from the plan, never from expectation.
+
+### After the receipt — the first two or three questions
+
+The receipt says what is installed; it does not say what to type next, and this is where a new user
+stops. Before Step 4, hand the user **two or three opening requests built from the field and the
+document format they gave in Step 1**, in the instruction language, each on one line and ready to
+paste. Adapt the wording to the field (`Q1`) and the format (`Q2`), and offer only what the receipt
+says can run:
+
+| Purpose | Offer it when | The line (KO / EN) |
+| --- | --- | --- |
+| Literature and gap | always | `01_papers 폴더의 PDF 3편 읽고 연구 공백(Gap)이랑 RQ 후보 정리해 줘` / `Read the three PDFs in 01_papers and pull out the research gap and three candidate RQs.` |
+| Citation check | always | `내가 쓴 문단에 붙인 인용 5개, 원문 기준으로 3단 검증해 줘` / `Take the five citations in this paragraph I wrote and run the three-pass check against the original sources.` |
+| Zotero comparison | the Zotero row is `connected` or `connected (empty library)` | `Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘` / `Pull the papers I read most recently from my Zotero library and put them in a comparison table.` |
+
+Rules this block keeps:
+
+- **Only what the receipt allows.** When the Zotero row is `skipped` or `failed`, the third line is
+  not offered: say in one clause that it waits on that row's next step, and offer the other two. A
+  question that needs a tool the receipt marked `skipped` teaches the user to distrust the receipt.
+- **Two or three, not a menu.** Field-dependent wording beats a longer list: a statistical or
+  experimental field gets one request about the data in `results/`, a humanities field one about the
+  argument in a chapter, in place of the Zotero line when Zotero is not connected.
+- **A request, not a promise.** These lines start a stage; they do not claim the stage comes back
+  complete. The evidence rules still hold: no invented citation, `[unverified]` where a check could
+  not run, and any external search needs the user's approval first.
+- **Say what to change.** One clause naming the one thing to edit — a file name, a folder, a topic —
+  so the line is the user's own by the time it is pasted.
+- **Step 4 still runs.** The five checks that prove the workspace behaves come after these lines;
+  they are the user's next move, not a replacement for the checks.
 
 Then Step 4.
 

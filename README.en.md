@@ -15,6 +15,12 @@ Copy one link into Claude Code and it sets up your paper folder, your working ru
 
 ![paper-setup install and usage flow](assets/paper-setup-flow.en.png)
 
+## Who this is for
+
+- **A new graduate student or researcher whose desk is already buried in papers** — the PDFs have piled up and there is no obvious place to start. It builds the paper folder and the literature-note structure first, so you can open with "read these three PDFs and pull out the research gap."
+- **Anyone who worries an AI will invent a citation** — every citation you attach to a draft is checked in three passes (exists → metadata → page), and anything it cannot confirm stays `[unverified]`. Not inventing is the rule it works by.
+- **Someone who wants the folders and the reference list tidy without writing any code** — paste one link; it creates the Zotero library connection, the paper folder and the project rules for you.
+
 ## Why paper-setup
 
 A normal AI chat forgets the paper you read yesterday, doesn't check its numbers, and ends the moment you close the tab. paper-setup is built to stay with one paper until it's done.
@@ -39,6 +45,16 @@ A normal AI chat forgets the paper you read yesterday, doesn't check its numbers
 
 ## Install (20 minutes)
 
+### What you need — Python is optional
+
+| What | If it is missing |
+| --- | --- |
+| Claude Code Pro or higher | This is what the tool runs on |
+| Zotero (free) | The library connection is skipped and everything else carries on |
+| Python 3.10+ — **optional** | Only `paper-wiki` (the citation wiki), statistics and charts, and `hwpx-plugin` (an optional Hangul tool) are lost. **Literature work, folder creation, the Zotero connection and the three-pass citation check all run without Python** |
+
+The Zotero bridge (`zotero-mcp-server`) is installed with `uv`, and `uv` downloads a Python of its own when the system has none. Python 3.10+ is only for the optional tools above; when it is missing, the wizard marks those rows `skipped` and continues with the rest.
+
 ### Method A — one link
 
 Open Claude Code and paste this in.
@@ -50,7 +66,7 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### Method B — download it yourself
 
-1. Grab `paper-setup-v2.0.3.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
+1. Grab `paper-setup-v2.0.4.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
 2. Unzip it and put the `paper-setup` folder here.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
@@ -59,6 +75,20 @@ https://github.com/hungryangel/claude-paper-setup
 A first setup takes 25–40 minutes; if you already have a manuscript, about 5.
 
 When the installs finish, the wizard shows you **what is actually there** as one table — item, version, state (installed / connected / skipped / failed) — and the same table is written to `paper-setup-log.md` in your project folder. Anything missing or not connected comes with its one next step.
+
+## Your first three questions
+
+When the setup ends, paste one of these three lines. Change only the file name or the folder.
+
+```text
+Read the three PDFs in 01_papers and pull out the research gap and three candidate RQs
+Take the five citations in this paragraph I wrote and run the three-pass check against the original sources
+Pull the papers I read most recently from my Zotero library and put them in a comparison table
+```
+
+- The first opens on papers you have not read yet; the second checks the citations in something you already wrote.
+- The third needs a connected Zotero library. If the install receipt says `skipped` or `failed` for Zotero, take that row's one next step first.
+- All three run under the same rule: no invented evidence, and a citation that could not be confirmed stays `[unverified]`.
 
 ## What's new in v2
 
@@ -78,6 +108,20 @@ When the installs finish, the wizard shows you **what is actually there** as one
 - **Your manuscript stays in your folder** — your working folder and bibliography stay on your machine or in your own Google Drive.
 - **The files the AI reads, though** — are sent to the model provider. A manuscript under review is told this first, and you decide whether to share the original.
 - **Non-commercial** — `paper-wiki` is free for non-commercial research and study only.
+
+## FAQ
+
+**Do I need Python?**
+No. Literature work, the paper folder, the Zotero connection and the three-pass citation check run without it. Python 3.10+ is only for the optional tools — `paper-wiki`, statistics and charts, `hwpx-plugin` — and when it is missing those rows say `skipped` while everything else continues.
+
+**Do I need to know how to code?**
+No. The wizard shows one command at a time and reads the result back to you; you copy and paste.
+
+**Can I skip Zotero?**
+Yes. Skip that item and start with the paper folder, the rules file and the literature notes; you can connect it later.
+
+**Does it cost anything?**
+The skill is MIT and free. You need a Claude Code Pro subscription or higher, and Zotero is free; `paper-wiki` is free for non-commercial research and study only.
 
 ## Repository layout
 

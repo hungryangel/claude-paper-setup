@@ -1,5 +1,13 @@
 # 변경 기록
 
+## v2.0.4 — 2026-12-09
+
+- **README(한국어·English) — "Python 없이도 문헌연구·인용 검증 바로 가능" 안내**: 설치 안내에 `준비물` 표를 넣고, `Python 3.10+`는 선택 도구(`paper-wiki` 인용 위키·통계/차트·`hwpx-plugin`)에만 필요하며 문헌 정리·폴더 생성·Zotero 연결·인용 3단 검증만 쓸 때는 Python 없이도 핵심 기능이 그대로 동작한다고 명시했습니다. Zotero 연결 도구(`zotero-mcp-server`)는 `uv`로 설치하고 `uv`가 필요한 Python을 스스로 받아 온다는 점도 한 줄 적었습니다. FAQ에도 같은 답을 넣었습니다.
+- **README — 상황별 타겟 3종**: ① 선행연구 정리가 막막한 신입 대학원생·연구자 ② AI가 가짜 인용을 지어낼까 걱정되는 분 ③ 코딩 없이 폴더·참고문헌부터 깔끔하게 세팅하려는 분을 상단(`이런 분께 딱 맞습니다`)에 배치했습니다.
+- **README — 설치 후 첫 마디 3종**: "이 PDF 3편 읽고 연구 공백과 RQ 후보", "내가 쓴 문단의 인용 5개 3단 검증", "Zotero 최근 읽은 논문 표로 비교"를 한국어·영문으로 넣고, 셋째 줄은 Zotero가 연결된 경우에만 쓴다고 적었습니다.
+- **SKILL.md Step 3b 뒤 — 첫 질문 블록**: 설치 확인 표를 보여 준 직후, Step 1에서 받은 전공·문서 형식에 맞춰 첫 질문 2~3개를 제안합니다. 영수증이 `skipped`·`failed`로 적은 도구를 쓰는 질문은 내지 않고 그 항목의 다음 한 수를 한 절로 안내합니다.
+- 영향 범위: `paper-setup/SKILL.md`의 Step 3b 뒤 블록과 frontmatter 버전, 루트 `README.md`·`README.en.md`·`CHANGELOG.md`. 기밀 게이트 두 문장, `[unverified]`, §0-1 사전 승인, `paper-wiki` 라이선스 게이트, §8 선언문, 네 국어 규칙, Zotero 5상태 영수증은 그대로입니다.
+
 ## v2.0.3 — 2026-12-09
 
 - **Zotero 등록에 환경변수 추가**: `claude mcp add zotero -- zotero-mcp` → `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` (SKILL.md Step 2, `references/setup-wizard.md` §2). 업스트림 기본값이 `false`라 `-e` 없이는 웹 자격증명을 찾고, 로컬 전용 서재는 아무것도 답하지 않습니다.
