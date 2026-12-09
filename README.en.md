@@ -10,7 +10,7 @@ It's a guide that turns your own computer into a **personal research assistant t
 
 > 🆕 **v2.0.0** — Now speaks Korean, English, Japanese, and Chinese, and bundles journal submission formatting, reviewer responses, and citation verification into one package.
 
-![paper-setup install and usage flow](assets/paper-setup-flow.png)
+![paper-setup install and usage flow](assets/paper-setup-flow.en.png)
 
 ---
 
