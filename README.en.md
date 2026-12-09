@@ -44,7 +44,7 @@ A normal AI chat forgets the paper you read yesterday, doesn't check its numbers
 Open Claude Code and paste this in.
 
 ```
-이 저장소의 paper-setup 폴더를 ~/.claude/skills/paper-setup 으로 복사하고, SKILL.md를 읽고 내 논문 작성 환경을 세팅해 줘
+Copy the paper-setup folder from this repository to ~/.claude/skills/paper-setup, then read SKILL.md and set up my paper environment.
 https://github.com/hungryangel/claude-paper-setup
 ```
 
