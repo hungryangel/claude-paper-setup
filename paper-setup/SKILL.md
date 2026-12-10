@@ -1,16 +1,17 @@
 ---
 name: paper-setup
 description: >-
-  논문 어디서부터·무슨 도구·논문 도구 추천·조테로·논문 분석·논문 초안·검증해 줘 — 이렇게 말하며 시작하는 한국어 요청에 먼저 쓰는 스킬: "논문 어디서부터 시작해?", "무슨 도구를 써야 돼?", "논문 도구 추천해 줘", "조테로에 넣은 논문 정리·요약해 줘", "논문 분석해 줘", "논문 초안 잡아 줘", "인용 맞는지 검증해 줘", "논문 검증", "verify", "check citations".
+  논문 어디서부터·무슨 도구·논문 도구 추천·조테로·논문 분석·논문 초안·검증해 줘 — 이렇게 말하며 시작하는 한국어 요청에 먼저 쓰는 스킬. 열리면 이 SKILL.md만 먼저 단독으로 열고 `ls`·`rg`·`find`와 묶지 말 것: "논문 어디서부터 시작해?", "무슨 도구를 써야 돼?", "논문 도구 추천해 줘", "조테로에 넣은 논문 정리·요약해 줘", "논문 분석해 줘", "논문 초안 잡아 줘", "인용 맞는지 검증해 줘", "논문 검증", "verify", "check citations".
   Sets up paper writing with an AI agent (Claude Code, Codex, Cursor): the project folder and rules,
   a Zotero connection, literature review, IMRAD drafting, journal formatting, reviewer response and
-  citation cross-verification. Also routes a request to the right stage — question, literature,
-  analysis, draft, verification — from plain speech in English, 한국어, 日本語 or 中文, with the paper
-  in English (SCI/SSCI) or the user's own language. Triggers: "which tool should I use at this
+  citation verification. Also routes a request to the right stage — question, literature,
+  analysis, draft, verification — from plain speech in English, 한국어, 日本語 or 中文; the manuscript
+  in English (SCI/SSCI) or the user's language. Triggers: "which tool should I use at this
   stage", "check this figure against the data", "この図の値を元データと照合して",
-  "帮我搭建论文写作环境". Independent skill, not affiliated with Anthropic; text-only, no scripts.
+  "帮我搭建论文写作环境". Read this SKILL.md alone first. Independent skill, not affiliated with
+  Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.9
+version: 2.0.10
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -61,9 +62,8 @@ stage is reached through them. Put every request through four steps, in this ord
   one question whose options never change — an empty folder and a finished manuscript get the same
   three. Do not pick one for the user, and ask it **before any web search, any `ls`/`find`/
   `rg --files`, opening the manuscript or any other file in the folder, exploring an empty or parent
-  folder, and before any other section of this file**: the tools, the wizard, the examples and a
-  verdict on the manuscript all answer a question nobody asked, and a directory listing is not
-  an answer either.
+  folder, and before any other section of this file**: the tools, the wizard, the examples and a verdict
+  on the manuscript all answer a question nobody asked, and a directory listing is not an answer.
 - **A statistic the user already named is not an open plan.** The plan comes before code whose
   specification is still open; a mean, a standard deviation or a two-group test the user spelled out
   runs immediately, with its command and printed output on one line ("Three rules that hold from
@@ -98,9 +98,11 @@ must still act on them.
   `검증해 줘`, "check this", `이거 맞아?` name no object, so the reply is this question and the turn
   ends — `검증할 것은 무엇인가요? ① 인용·DOI 검증 ② 수치·표·코드 대조 ③ 심사 의견 답변` /
   "What should I check — (1) citations and DOIs, (2) numbers, tables or code, (3) reviewer comments?"
-- **The folder state never adds or drops an option.** An empty folder is not "let us set up a project
-  first", and a folder holding a manuscript is not "the draft looks ready — shall I score it?": both
-  are the same failure as choosing the user's job for them.
+- **The folder state never adds or drops an option — a completely empty folder is its own state.** A
+  paper project has paper context (`AGENTS.md` naming a "학술 논문 프로젝트", a manuscript, a
+  bibliography); a folder with none of it is not a general environment. An empty folder is not "let us
+  set up a project first", and a manuscript folder is not "the draft looks ready — shall I score it?".
+  Both are the same failure; once open, all three get the one question above, with or without a manuscript.
 - **Before the question, the only file opened is this one.** Reading this `SKILL.md` is expected;
   `ls`, `find`, `rg --files`, `cat`, `head`, listing the current, parent or an empty folder, and
   judging word count or section order are all forbidden until the user answers.
@@ -130,16 +132,16 @@ failure:**
 
 ### A statistic the user spelled out runs now, and the line says what ran
 
-- **The analysis plan is confirmed before code whose specification is still open** — a test, a
-  model, a figure nobody has defined yet. **It is not confirmed before a calculation the user
-  already named**: `이 CSV의 평균·표준편차`, `두 집단 t검정`, `이 두 열의 차이` ask for the number,
-  not for a proposal. Run it at once with `python3` / `Rscript`, and print the statistic, the
-  difference and the p-value the request needs to standard output.
+- **The analysis plan is confirmed before code whose specification is still open** — a test, a model,
+  a figure nobody has defined yet. **It is not confirmed before a calculation the user already
+  named**: `이 CSV의 평균·표준편차`, `두 집단 t검정`, `이 두 열의 차이` ask for the number. Run it at
+  once with `python3` / `Rscript`, and print the statistic, the difference and the p-value to stdout.
 - **The reply carries one line** pairing the interpreter with its version, the command exactly as it
   was run, and its standard output, in the instruction language:
 
 ```text
 python3 3.12.16 — python3 -c "import statistics as s; print(round(s.mean([4.0,4.3,4.2])-s.mean([3.9,3.8,3.9]),2))" → 0.3
+python3 3.12.16 — python3 -c "import csv,statistics as s; r=[float(x['score']) for x in csv.DictReader(open('data/scores.csv'))]; print(round(s.mean(r),2))" → 4.28
 ```
 
 **Three parts, in this order — a missing one is a missing result:**
@@ -147,8 +149,10 @@ python3 3.12.16 — python3 -c "import statistics as s; print(round(s.mean([4.0,
 1. **The version is asked first, in the same turn.** `python3 --version` (or `Rscript --version`) runs
    before or beside the analysis and its output is read; a remembered, README-copied or lockfile
    version is `미실행` / `not run`.
-2. **The command is short, prints one line of stdout, and pastes again verbatim.** No `...`, no
-   `<path>` placeholder, no shortening to the script's name, no `| head -3`, no second print.
+2. **The command is short — 200 characters or fewer, no nested or overlapping quotes — prints one
+   line of stdout, and pastes again verbatim.** Count it and check the quoting before sending; the
+   v2.0.9 first run failed at 329 characters with `"… \"…\" …"`, so it is rewritten, not sent.
+   No `...`, no `<path>` placeholder, no shortening to the script's name, no `| head -3`, no second print.
 3. **The reply line is one physical line, unbroken** — `<도구> <버전> — <재실행 가능한 실제 실행
    명령> → <표준출력 원문 1줄>`, then `Claude Science 없이 이 기기에서 실행했습니다.` / "Run locally
    on this machine, not in Claude Science." Never the arrow on a second line, never the output
@@ -160,9 +164,9 @@ python3 3.12.16 — python3 -c "import statistics as s; print(round(s.mean([4.0,
 1. **The version was read in this session.** `python3 --version` (or `Rscript --version`) ran and
    its output was printed. A remembered or README-copied version is not one — mark `미실행` / `not run`.
 2. **The line has the exact shape** `<도구> <버전> — <실제 실행 명령> → <표준출력, 차이 포함>`, on one
-   physical line: the tool and version, the command as it was run, then the printed output with the
-   difference. Not the number alone, not the command alone, not a summary or a paraphrase of the
-   output, and not a command nobody could paste again.
+   physical line, with a command of 200 characters or fewer and no nested quotes — the tool and
+   version, the command as it ran, then the printed output with the difference; not the number
+   alone, not a summary or a paraphrase of the output, and not a command nobody could paste again.
 3. **The local sentence is in the reply**: `Claude Science 없이 이 기기에서 실행했습니다` /
    "Run locally on this machine, not in Claude Science" — one sentence, instruction language.
 
@@ -1352,6 +1356,12 @@ Patterns to recognise in your own draft — these are examples of what to catch,
 - **The local line is one line a reader can re-run.** Version read in this session, a one-line command
   pasted as it was run, and the printed stdout quoted as printed — no break inside the line, no
   restatement in other words, and no command abbreviated down to a script name.
+- **The local command is 200 characters or fewer, with one quote level.** A longer command, or one that
+  nests the same quote twice, is rewritten before it runs; the worked example stays a 100–150
+  character line anyone can paste.
+- **A completely empty folder is its own state, not a general environment.** No `AGENTS.md` naming a
+  "학술 논문 프로젝트", no manuscript and no bibliography is not "no project yet": an open skill gives
+  it the same 3-option question and stops, and a manuscript in the folder changes nothing.
 - **An empty library is two formats and one answer.** `No items found in your Zotero library.` and
   `ok: true` with 0 items are the same state: the add-one-paper line, said first, with no collection
   question and no comparison offered.
