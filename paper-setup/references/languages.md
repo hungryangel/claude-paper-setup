@@ -13,6 +13,36 @@ collapsing them into one.
 Record both in `CLAUDE.md`. If the user changes one mid-project, restate both in one line before
 continuing, so a later section is not written in the old language.
 
+## Natural-language requests in four languages
+
+The user does not have to know a slash command or an English phrase. The same intent, said in any of
+the four languages, reaches the same stage; read the words, not the language they arrive in. This
+table is the routing source for SKILL.md's stage router.
+
+| What the user wants | 한국어 | English | 日本語 | 中文 | Stage |
+| --- | --- | --- | --- | --- | --- |
+| The right tool for this stage | 지금 단계에서 쓸 논문 도구 추천해 줘 | Which tool should I use at this stage? | 今の段階で使うべき論文ツールを教えて | 现在这个阶段该用哪个论文工具？ | router — ask one question if the stage is not named |
+| A proposal skeleton, or the gap | 프로포절 뼈대 잡아 줘 · 연구 공백 찾아 줘 | Draft a proposal skeleton · find the research gap | 研究計画書の骨子を作って · 研究のギャップを探して | 帮我搭开题报告框架 · 找出研究空白 | 1 Question |
+| One paper summarised out of Zotero | 조테로에 논문 넣었어, 요약하고 정리해 줘 | I added a paper to Zotero — summarise and organise it | Zoteroに論文を入れたので、要約して整理して | 我把论文放进 Zotero 了，帮我总结并整理 | 2 Literature (`zotero-usage.md`) |
+| A figure or a number checked against the data | 논문 그래프 값을 원자료와 대조해 줘 | Check my paper's figure against the underlying data | 論文の図の値を元データと照合して | 请把论文图中的数值与原始数据核对 | 3 Data · 5 Verify |
+| Citations checked | 인용 맞는지 검증해 줘 | Check whether these citations are right | 引用が正しいか確認して | 帮我核对引用是否正确 | 5c — ask DOI, number or reviewer point if unsaid |
+| Formatted for a journal | 이 저널 투고 규격에 맞춰 줘 | Format this for the journal's submission rules | この雑誌の投稿規定に合わせて | 按这个期刊的投稿格式排版 | 5a |
+| A reply to the reviewers | 심사위원 답변 써 줘 | Write my response to the reviewers | 査読コメントへの回答を書いて | 帮我写审稿意见回复 | 5b |
+
+Rules this table keeps:
+
+- **Same intent, same stage, whatever the language.** Mixing them is normal, not an error: Korean
+  instructions with an English manuscript, or 「Zoteroに入れた英語論文を韓国語で要約して」, route by
+  the intent rather than by the language of the sentence.
+- **A bare "검증해 줘" / "check this" / 「確認して」 / 「核对一下」 is not a stage.** A DOI and its
+  metadata, a number against `results/`, and a reviewer's point are three jobs. Ask one question
+  naming the three, and never pick one for the user.
+- **"추천해 줘" is not "install everything".** It asks for one action for the current stage with what
+  is already connected, not a tool list.
+- **Automatic skill selection is the host's behaviour.** If the request does not start this skill,
+  the recovery line is one sentence: type `/paper-setup` (Claude Code) and repeat the request. Other
+  hosts pick the skill from its name in their own way; do not promise auto-detection.
+
 ## Per-language register
 
 ### English (SCI/SSCI)

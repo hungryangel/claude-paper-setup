@@ -110,10 +110,16 @@ zotero-cli --json get recent --limit 1
 is `connected (empty library)`, not a failure. `zotero-cli config` only prints the resolved settings
 and is not a connection check; a SQLite-backed read can also succeed with Zotero closed, so it shows
 the library file is readable rather than that the local API answered. A shell-less MCP client calls
-`zotero_get_collections` or `zotero_list_libraries` instead. Then ask *"Find three papers in my
-Zotero library about <topic> and give me title, year and DOI."* Zero results in a library that is not
+`zotero_get_collections` or `zotero_list_libraries` instead. Then ask *"Find one paper in my
+Zotero library about <topic> and give me title, year and DOI."* — one paper, so an empty library is
+answered by adding one (`zotero-usage.md` ①) rather than by a comparison it cannot support. Zero results in a library that is not
 empty usually means an unspecified collection, not a broken bridge. For writing access (tags, notes),
 Zotero 10 or later is needed.
+
+**After the connection, send the next session to `zotero-usage.md`.** It is the short reference for
+the day after — put one paper in, find it again and say what was read, export the collection for
+citation — so nobody has to re-read this 420-line install guide to find one paper. An empty library
+gets "add one paper, then find it", never a three-paper comparison.
 
 ## 3. arXiv (STEM)
 

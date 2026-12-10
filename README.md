@@ -42,6 +42,7 @@
 - **references/citation-verification.md** — 인용 3단 검증 절차.
 - **references/response-to-reviewers.md** — 심사위원 답변과 수정 대응표.
 - **references/prompts.md** — 단계마다 붙여넣는 프롬프트 모음.
+- **references/zotero-usage.md** — Zotero 연결 뒤의 세 단계: 넣기, 다시 찾아 읽기, `refs.bib`로 내보내기.
 
 ## 설치 (20분)
 
@@ -66,7 +67,7 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### 방법 B — 직접 내려받기
 
-1. [최신 릴리스](https://github.com/hungryangel/claude-paper-setup/releases/latest)에서 `paper-setup-v2.0.4.zip`을 받습니다.
+1. [최신 릴리스](https://github.com/hungryangel/claude-paper-setup/releases/latest)에서 `paper-setup-v2.0.5.zip`을 받습니다.
 2. 압축을 풀어 `paper-setup` 폴더를 아래 위치에 넣습니다.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
@@ -78,17 +79,37 @@ https://github.com/hungryangel/claude-paper-setup
 
 ## 설치 후 첫 마디 — 복붙해서 쓰세요
 
-세팅이 끝나면 이 세 줄 중 하나를 그대로 붙여넣어 보세요. 파일 이름이나 폴더만 본인 것으로 바꾸면 됩니다.
+세팅이 끝나면 마법사가 **이 중 하나만** 골라 다음 행동으로 제안합니다. 파일 이름이나 폴더만 본인 것으로 바꾸면 됩니다.
 
 ```text
 01_papers 폴더의 PDF 3편 읽고 연구 공백(Gap)이랑 RQ 후보 정리해 줘
 내가 쓴 문단에 붙인 인용 5개, 원문 기준으로 3단 검증해 줘
-Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘
+Zotero에서 최근에 추가한 논문 한 편을 골라 서지·초록·본문을 나눠 요약해 줘
 ```
 
 - 첫 줄은 아직 읽지 않은 논문에서 시작할 때, 둘째 줄은 이미 쓴 글의 인용을 확인할 때 씁니다.
 - 셋째 줄은 Zotero 서재가 연결된 경우에만 씁니다. 설치 확인 표에서 Zotero가 `건너뜀`이나 `실패`라면 그 항목의 다음 한 수를 먼저 처리하면 됩니다.
 - 세 줄 모두 결과를 지어내지 말고 근거를 대라는 규칙 위에서 움직입니다. 확인하지 못한 인용은 `[unverified]`로 남습니다.
+
+## 말로 하면 됩니다 — 명령어 없이
+
+슬래시 명령어도, 영어 지시도 외울 필요 없습니다. 지금 하려는 일을 그냥 말하면 맞는 단계로 데려갑니다.
+
+| 하고 싶은 일 | 이렇게 말해 보세요 |
+| --- | --- |
+| 지금 단계에 맞는 도구가 궁금하다 | `지금 단계에서 쓸 논문 도구 추천해 줘` |
+| 프로포절·연구 공백부터 | `프로포절 뼈대 잡아 줘` · `연구 공백 찾아 줘` |
+| Zotero에 넣은 논문 정리 | `조테로에 논문 넣었어, 요약하고 정리해 줘` |
+| 그림·수치가 원자료와 맞는지 | `논문 그래프 값을 원자료와 대조해 줘` |
+| 인용이 진짜인지 | `인용 맞는지 검증해 줘` (DOI·수치·심사 답변 중 무엇인지 한 번 되물어 봅니다) |
+| 저널 규격에 맞추기 | `이 저널 투고 규격에 맞춰 줘` |
+| 심사위원 답변 | `심사위원 답변 써 줘` |
+
+영어·일본어·중국어로 물어도 같은 단계로 갑니다 — `Read my Zotero papers and summarise them`, 「論文の図の値を元データと照合して」, 「帮我搭开题报告框架」. 네 국어 전체 예문은 [references/languages.md](paper-setup/references/languages.md)에 있습니다.
+
+- 처음 세팅이 끝나면 마법사는 **다음 행동 하나만** 제안합니다. 예시를 더 보고 싶으면 `다른 예시도 보여 줘`라고 하시면 됩니다.
+- Zotero 서재가 비어 있으면 "논문 3편 비교"를 제안하지 않습니다. "공개 논문 한 편을 넣고, 같은 서재에서 다시 찾기"부터 시작합니다.
+- 혹시 이 스킬이 자동으로 잡히지 않으면 `/paper-setup`을 입력하고 같은 말을 다시 하시면 됩니다.
 
 ## Claude Science와 함께 쓰는 법 (짝꿍 워크플로)
 
@@ -101,10 +122,12 @@ Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘
 | 인용 3단 검증·집필·투고 규격 | paper-setup | `03_draft/`, `04_figures/` |
 
 1. `claude.ai/science`에서 Claude Science를 켜고 데이터 파일을 붙여 분석과 그림을 만듭니다.
-2. 나온 그림 파일(과 그 코드)을 논문 폴더의 `04_figures/`에 넣습니다. `04_figures/`는 "그림 + 그림을 만든 스크립트"를 같이 두는 자리라 그대로 맞습니다.
-3. paper-setup 쪽에서는 `04_figures/`의 그림을 근거로 `03_draft/`를 쓰고, 인용은 Zotero 서재와 원문으로 3단 검증합니다.
+2. 결과는 **그 기기의 `~/claude-science-work`에 저장됩니다** — 이 논문 폴더가 아닙니다. 그림 파일·노트북·수치 표를 `04_figures/`, `03_draft/analysis/`, `results/`로 가져옵니다.
+3. paper-setup 쪽에서는 표의 숫자와 본문 숫자를 대조한 뒤 `03_draft/`를 씁니다. 그림만으로는 값이 검증되지 않습니다(모양·축까지만 확인). 인용은 Zotero 서재와 원문으로 3단 검증합니다.
 
-내 컴퓨터에서 돌리고 싶으면 Claude 데스크톱 앱의 **Settings → Capabilities → "Let Claude Science run code on this computer"**를 켜면 됩니다(코드는 내 파일과 분리된 가상 머신에서 돌고, 파일은 채팅에 붙인 것만 씁니다). 맥을 랩 머신으로 연결(Add compute)하면 이름을 붙인 폴더를 Claude가 직접 읽고 쓸 수 있어 `04_figures/`를 바로 지정할 수 있습니다. 채팅에 붙인 데이터와 파일은 모델 제공사에서 처리된다는 점은 이 도구가 다른 파일에도 드리는 것과 같은 고지입니다.
+내 컴퓨터에서 돌리고 싶으면 Claude 데스크톱 앱의 **Settings → Capabilities → "Let Claude Science run code on this computer"**를 켜면 됩니다(코드는 내 파일과 분리된 가상 머신에서 돌고, 파일은 채팅에 붙인 것만 씁니다). 맥을 랩 머신으로 연결(Add compute)하면 이름을 붙인 폴더를 Claude가 직접 읽고 쓸 수 있습니다 — 읽는 폴더와 결과가 저장되는 위치는 다르니, 결과는 위 2번처럼 `~/claude-science-work`에서 가져옵니다. 채팅에 붙인 데이터와 파일은 모델 제공사에서 처리된다는 점은 이 도구가 다른 파일에도 드리는 것과 같은 고지입니다.
+
+Claude Code·Codex·Cursor에서 돌고 있을 때 지금 세션의 Claude Science를 직접 호출할 수 있다고 가정하지 않습니다. 확인되면 한 번만 제안하고, 확인되지 않거나 거절하시면 로컬 Python/R로 진행하며 다시 권하지 않습니다. Claude Science는 HIPAA 대상이 아니므로 임상·보호 대상 자료는 붙이지 않습니다.
 
 ## v2에서 달라진 것
 
@@ -114,6 +137,9 @@ Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘
 - **인용 검증** — 존재·메타데이터·쪽수를 대조하고, 확인 못 한 것은 `[unverified]`로 남깁니다.
 - **기밀 게이트** — 심사 중 원고는 첫 두 문장으로 먼저 알리고 외부 조회를 멈춥니다.
 - **설치 확인** — 설치하는 동안 항목마다 진행 상황을 한 줄씩 알리고, 끝나면 설치 목록·버전·상태 표를 보여 주고 로그에 남깁니다. 첫 세팅에서 빠진 것을 나중에야 알게 되는 일을 줄입니다.
+- **단계별 도구 제안** — 지금 단계(질문·문헌·분석·초안·검증)에 맞는 도구와 다음 행동 하나를 먼저 제안합니다. 첫 설치 화면에서는 하나만, 나머지는 요청하면 열립니다.
+- **Zotero 연결 뒤 사용법** — 연결은 끝이 아니라 시작이라서, 넣기·다시 찾아 읽기·내보내기 세 단계를 짧은 참조로 따로 두었습니다.
+- **말로 하는 요청** — 슬래시 명령어 없이 한국어·영어·일본어·중국어 일상 문장으로 같은 단계로 갑니다.
 
 ## 안심하세요 — 그리고 한계
 
@@ -137,7 +163,7 @@ Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘
 네. Zotero 항목을 건너뛰고 논문 폴더·작업 규칙·문헌 노트만으로 시작할 수 있고, 나중에 연결해도 됩니다.
 
 **Claude Science와 같이 쓰면 되나요?**
-네, 역할을 나누면 잘 맞습니다. 분석·그래프는 Claude Science(`claude.ai/science`)에서 하고, 결과 그림을 `04_figures/`에 넣은 뒤 paper-setup으로 문헌·인용 3단 검증·`03_draft/` 집필을 하면 됩니다.
+네, 역할을 나누면 잘 맞습니다. 분석·그래프는 Claude Science(`claude.ai/science`)에서 하고, 결과는 그 기기의 `~/claude-science-work`에 저장되니 주요 파일을 `04_figures/`·`results/`로 가져와 숫자를 대조한 뒤 paper-setup으로 문헌·인용 3단 검증·`03_draft/` 집필을 하면 됩니다. 이 세션에서 Science를 직접 부를 수 있는지는 별개라, 확인될 때만 한 번 제안합니다.
 
 **돈이 드나요?**
 스킬은 MIT로 무료입니다. Claude Code Pro 이상 구독과 Zotero(무료)가 필요하고, `paper-wiki`는 비상업 연구·학습에만 무료입니다.
@@ -145,7 +171,7 @@ Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘
 ## 저장소 파일
 
 ```
-paper-setup/          스킬 본체 (SKILL.md + references 6개)
+paper-setup/          스킬 본체 (SKILL.md + references 7개)
 assets/               흐름도 이미지
 legacy/               v1 마법사 (참고용)
 CHANGELOG.md          버전별 변경 기록

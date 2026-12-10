@@ -1,19 +1,19 @@
 ---
 name: paper-setup
 description: >-
-  Use when the user wants an environment and workflow for writing an academic paper with an AI
-  agent (Claude Code, Codex, Cursor, VS Code) — building the paper project folder, project rules,
-  Zotero connection, literature review, IMRAD drafting, journal submission formatting, reviewer
-  response and citation cross-verification. Works when the user writes in English, 한국어, 日本語
-  or 中文 and wants the paper in English (SCI/SSCI) or in their own language. Trigger phrases:
-  "set up my paper writing environment", "help me start my thesis", "connect Zotero to my agent",
+  Use when the user wants to set up and run academic paper writing with an AI agent (Claude Code,
+  Codex, Cursor): the paper project folder and rules, Zotero connection, literature review, IMRAD
+  drafting, journal formatting, reviewer response and citation cross-verification. Also routes a
+  request to the right stage and tool (question, literature, analysis, draft, verification) from
+  plain speech in English, 한국어, 日本語 or 中文, with the paper in English (SCI/SSCI) or the user's
+  own language. Triggers: "set up my paper writing environment", "which tool should I use at this
+  stage", "read my Zotero papers and summarise them", "check this figure against the data",
   "format my paper for this journal", "respond to reviewer comments", "check my citations",
-  "논문 작성 환경 세팅해 줘", "논문 투고 규격 맞춰 줘", "심사위원 답변 써 줘",
-  "論文の執筆環境を作って", "査読コメントに返信したい", "帮我搭建论文写作环境", "帮我按期刊格式排版".
-  Independent skill by its author; not affiliated with, endorsed by or supported by Anthropic or any
-  publisher. Text-only: it ships no scripts and runs nothing on installation.
+  "논문 작성 환경 세팅해 줘", "지금 단계에서 쓸 논문 도구 추천해 줘",
+  "조테로에 논문 넣었어, 요약하고 정리해 줘", "この図の値を元データと照合して",
+  "帮我搭建论文写作环境". Independent skill, not affiliated with Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.4
+version: 2.0.5
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -230,6 +230,43 @@ For the rest of the project:
 `references/languages.md` carries the per-language register, section-name mapping, abstract norms,
 phrase templates and the four traps that make translated academic prose read as machine-written.
 Read it whenever the deliverable is not English, or when the user switches language mid-project.
+
+**The same intent, four languages.** Its section "Natural-language requests in four languages"
+holds one table of everyday requests — which tool for this stage, a proposal skeleton, a Zotero
+library sorted out, a number checked against the data, a citation checked — in EN / KO / JA / ZH.
+The user does not need a slash command or an English instruction: "조테로에 논문 넣었어, 요약하고
+정리해 줘" and 「Zoteroに入れた論文を要約して整理して」 reach the same stage. Automatic skill
+selection is a host behaviour, not a promise of this file: when the skill is not picked up, the user
+can type `/paper-setup` (Claude Code) and repeat the request.
+
+## Start here — route the request, then give one action
+
+A long session is compacted, and a skill re-read afterwards keeps only its first few thousand
+tokens. So the rules for choosing a stage live here, in front, and every later stage is reached
+through them. Put every request through four steps, in this order and never another:
+
+1. **Confidentiality and output format.** A confidential, embargoed or under-review manuscript gets
+   the two opening sentences before anything else, and the deliverable language and format decide
+   what the reply may contain.
+2. **The task the user named.** Take the stage they asked for. A stated task is not re-opened, and
+   an existing manuscript never goes through the setup wizard.
+3. **Capability and permission.** Offer only what this session can do. A tool that is not installed,
+   not connected or not callable is said in one clause, and its documented fallback is used instead.
+4. **One next action.** One request to paste, or one thing to approve. Other stages, examples and
+   tools wait until the user asks for them.
+
+| The five stages here | Claude Science's four | The first action it offers |
+| --- | --- | --- |
+| 1 Question · 2 Literature | Literature review | one question to freeze, or one paper to read |
+| 3 Data | Analysis and figures | the analysis plan, confirmed before any code |
+| 4 Draft | Write-up | one paragraph, with its sources attached |
+| 5 Verify and submit | Review and submission | one claim checked against the original |
+
+- **A bare "검증해 줘" / "check this" is not a stage.** A DOI and its metadata, a number against
+  `results/`, and a reviewer's point are three different jobs. Ask which one in a single question
+  instead of picking one for the user.
+- **Skip to the stage that was named.** A finished manuscript goes to Stage 5a, 5b or 5c
+  ("Fast path" below); a fresh setup ends with the single action in Step 3b.
 
 ## Fast path — the manuscript already exists
 
@@ -552,7 +589,9 @@ user signs in. That split is absolute:
   `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp`, after the user enables **Zotero →
   Settings → Advanced → Allow other applications on this computer to communicate with Zotero**. The
   `-e ZOTERO_LOCAL=true` is part of the command, not an extra: the server's default is `false`, so
-  without it it looks for web credentials and a local-only library answers with nothing.
+  without it it looks for web credentials and a local-only library answers with nothing. What to do
+  *after* the connection is in `references/zotero-usage.md` — three steps, short enough for the next
+  day's session, so nobody re-reads the 420-line install guide to find one paper.
 - arXiv: `uv tool install arxiv-mcp-server` + `claude mcp add arxiv -- arxiv-mcp-server`.
 - Hangul: `npx -y hwp-mcp@latest` (Node 20+), or the `hwpx-plugin` on Python 3.10+.
 
@@ -722,67 +761,115 @@ Rules the table keeps:
   reports the command's own output, and a `connected` row is written only from an `ok: true` that was
   actually seen — never from the plan, never from expectation.
 
-### After the receipt — the first two or three questions
+### After the receipt — one next action, not a menu
 
 The receipt says what is installed; it does not say what to type next, and this is where a new user
-stops. Before Step 4, hand the user **two or three opening requests built from the field and the
-document format they gave in Step 1**, in the instruction language, each on one line and ready to
-paste. Adapt the wording to the field (`Q1`) and the format (`Q2`), and offer only what the receipt
-says can run:
+stops. Before Step 4, print **exactly one** request to paste, chosen from the field and document
+format given in Step 1 and from what the receipt actually allows. Name the one thing to edit — a
+file name, a folder, a topic — so the line is the user's own by the time it is pasted.
 
-| Purpose | Offer it when | The line (KO / EN) |
+Pick the first row that matches, and print only that row:
+
+| Receipt state | The one action | The line (KO / EN) |
 | --- | --- | --- |
-| Literature and gap | always | `01_papers 폴더의 PDF 3편 읽고 연구 공백(Gap)이랑 RQ 후보 정리해 줘` / `Read the three PDFs in 01_papers and pull out the research gap and three candidate RQs.` |
-| Citation check | always | `내가 쓴 문단에 붙인 인용 5개, 원문 기준으로 3단 검증해 줘` / `Take the five citations in this paragraph I wrote and run the three-pass check against the original sources.` |
-| Zotero comparison | the Zotero row is `connected` or `connected (empty library)` | `Zotero에서 최근 읽은 논문 목록 가져와서 표로 비교해 줘` / `Pull the papers I read most recently from my Zotero library and put them in a comparison table.` |
+| Zotero `skipped` or `failed`, or not installed | literature and gap from the PDFs already on disk | `01_papers 폴더의 PDF 중 한 편을 골라 15분 분량으로 요약하고, 이 연구의 공백 후보를 하나만 짚어 줘` / `Pick one PDF in 01_papers, summarise it in fifteen minutes and name one candidate research gap.` |
+| Zotero `connected` with items | one paper read out of the library | `Zotero에서 최근에 추가한 논문 한 편을 골라 서지·초록·본문 범위를 나눠 요약해 줘` / `Pick one paper I added to Zotero recently and summarise it by bibliography, abstract and full text.` |
+| Zotero `connected (empty library)` | put one paper in, then find it again | `조테로에 공개 논문 한 편을 넣었어. 같은 서재에서 그 논문을 다시 찾아 서지와 초록을 보여 줘` / `I added one open-access paper to Zotero; find it in the same library and show its bibliography and abstract.` |
+| the manuscript already exists (Fast path) | the check they asked for | the Stage 5a / 5b / 5c line from `references/prompts.md` |
 
 Rules this block keeps:
 
-- **Only what the receipt allows.** When the Zotero row is `skipped` or `failed`, the third line is
-  not offered: say in one clause that it waits on that row's next step, and offer the other two. A
-  question that needs a tool the receipt marked `skipped` teaches the user to distrust the receipt.
-- **Two or three, not a menu.** Field-dependent wording beats a longer list: a statistical or
-  experimental field gets one request about the data in `results/`, a humanities field one about the
-  argument in a chapter, in place of the Zotero line when Zotero is not connected.
-- **A request, not a promise.** These lines start a stage; they do not claim the stage comes back
-  complete. The evidence rules still hold: no invented citation, `[unverified]` where a check could
-  not run, and any external search needs the user's approval first.
-- **Say what to change.** One clause naming the one thing to edit — a file name, a folder, a topic —
-  so the line is the user's own by the time it is pasted.
-- **Step 4 still runs.** The five checks that prove the workspace behaves come after these lines;
-  they are the user's next move, not a replacement for the checks.
+- **One line, not three.** No list of parallel purposes, no menu of examples, no "or you could
+  also". The other lines open when the user asks for them (`다른 예시도 보여 줘` / `show me other
+  examples`), and not before.
+- **An empty library never suggests comparing papers.** `connected (empty library)` means there is
+  nothing to compare yet: the action is adding one paper and reading it back
+  (`references/zotero-usage.md` ①–②). Never ask for three titles, a three-paper comparison or a
+  "recently read" list from an empty library — that is the v2.0.4 contradiction, and it is gone.
+- **Only what the receipt allows.** A row the receipt marked `skipped` or `failed` is not the basis
+  of the action: its one next step is said in a clause, and the action uses what works.
+- **"최근 읽은" is not a record this tool holds.** Where reading order would matter, ask for
+  "최근 추가한" and read it with `zotero_get_recent`; say that reading history is not what was read.
+- **A request, not a promise.** The line starts a stage; the evidence rules still hold — no invented
+  citation, `[unverified]` where a check could not run, and any external search needs approval.
+- **Step 4 still runs.** The five checks follow this action; they are not replaced by it.
+- **No upgrade nudge.** Never suggest a plan, a subscription or an add-on to unlock a step.
 
-### Offer Claude Science for the data and the figures
+### Claude Science — offer once, name the way back
 
-Most users do not know `claude.ai/science` exists, so the offer is made here rather than waited for.
-When the project has data to analyse — an experimental, clinical, social-science or engineering field,
-results already in `results/`, or a mention of statistics, surveys or measurements — add one short
-paragraph in the instruction language, after the first questions and before Step 4:
+Claude Science is a separate surface (`claude.ai/science`, Pro and above, in beta). This session may
+not be able to call it: Claude Code, Codex, Cursor and a Claude Science chat are different hosts, and
+being able to open that page is not the same as being able to call it from here. Decide in three
+states, and say which one you are in:
 
-> 데이터 분석이나 그래프가 필요하면 `claude.ai/science`의 Claude Science에서 하시면 됩니다.
-> Claude 데스크톱 앱에서 Settings → Capabilities → "Let Claude Science run code on this computer"를
-> 켜면 내 컴퓨터에서 코드가 돌고, 맥을 랩 머신으로 연결(Add compute)하면 이름을 붙인 폴더를 직접
-> 읽고 쓸 수 있어 방금 만든 `04_figures/`를 바로 지정할 수 있습니다. 그림 파일은 채팅으로 받아
-> `04_figures/`에 넣어도 됩니다. 그림이 나오면 여기서는 그 그림을 근거로 `03_draft/`를 쓰고,
-> 인용은 Zotero와 원문으로 3단 검증합니다. 이 도구는 Claude Science 없이도 그대로 동작합니다.
+| State | What to do |
+| --- | --- |
+| Confirmed — the user says it is on and names the screen | work with it, and make **one** offer when the project has data to analyse |
+| The user can open it separately, but not from here | give the hand-off and the return steps below, once, in the instruction language |
+| Unconfirmed or refused | local Python/R and this skill's own workflow; never ask again, never suggest an upgrade |
+
+**The default is local.** With allowed Python or R and the inputs and permissions in hand, run the
+analysis exactly as the approved plan says, and write the output to `results/`, `04_figures/` and
+`03_draft/analysis/`. Without the input or the permission, give the column names, the analysis plan
+and the code the user can run themselves, and mark the result `미실행` / `not run` — never a figure or
+a number that was not produced. A graph with no input or reproducing script can be checked for shape,
+axes and labels, not for values.
+
+When the state is confirmed and the project has data, the offer is one paragraph in the instruction
+language, and it is made once:
+
+> 데이터 분석이나 그래프가 필요하면 `claude.ai/science`의 Claude Science로 하실 수 있습니다.
+> 결과는 그 기기의 `~/claude-science-work`에 저장되니, 그림·노트북·수치 표를 이 프로젝트의
+> `04_figures/`, `results/`, `03_draft/analysis/`로 가져와 대조한 뒤 본문에 인용하겠습니다.
+> 이 도구는 Claude Science 없이도 그대로 동작합니다.
 
 Rules this offer keeps:
 
 - **Offer, never require.** No install, no sign-up, no command of yours: one paragraph, and the user
-  decides. The paragraph says in one clause that the setup works without Claude Science, and nothing
-  later assumes it was taken up.
+  decides. Nothing later assumes it was taken up, and a refusal is not revisited.
 - **Name the boundary.** Claude Science does the analysis and the figures; this skill does the
-  literature, the citation check and the draft. `04_figures/` holds a figure and the script that made
-  it, so the two stay traceable, and the draft stays in `03_draft/`.
+  literature, the citation check, the draft and the journal rules. The same number is not produced
+  twice.
 - **Say where the data goes.** Files attached to a Claude Science chat are processed by the model
   provider, and code run on the user's own computer runs in a virtual machine separate from their
-  other files. That sentence belongs in the same paragraph — the same notice this skill gives for any
-  file it reads — not in a link.
-- **Name the settings path, not a slogan.** `Settings → Capabilities → "Let Claude Science run code on
-  this computer"`, `claude.ai/science`, `Add compute` — the words the product itself uses, so the user
-  can find them.
-- **Only when it fits.** A purely theoretical or archival project gets no offer, and the offer is made
-  once — not again in Step 4 or in a later stage.
+  other files. That sentence belongs in the same paragraph, as the same notice this skill gives for
+  any file it reads — not in a link.
+- **Name the settings path, not a slogan.** `Settings → Capabilities → "Let Claude Science run code
+  on this computer"`, `claude.ai/science`, `Add compute` — the words the product itself uses.
+
+**Where the results land — and the way back.** With a server, lab machine or cluster connected,
+Claude reads the folders the user names and **saves its results in `~/claude-science-work` on that
+machine**, not in this project. A Mac folder added in the desktop app can be read in place, and files
+attached to the chat are used only there. So there is nothing to "point at `04_figures/`" — a
+sentence v2.0.4 got wrong and this release corrects. Bring the work back in this order:
+
+1. **The artefact** — the figure file, the notebook or script, and the table the numbers came from.
+   Copy them into `04_figures/`, `03_draft/analysis/` and `results/`; never retype a number from a
+   screenshot.
+2. **The comparison** — read the number in the manuscript against the table, and the figure against
+   the script that drew it. A figure alone proves the shape and the axes, never the value.
+3. **The provenance** — record in `paper-setup-log.md` which file came back from which session and
+   machine, so a later session never treats a chat output as a measurement.
+
+Boundaries that hold on the way back:
+
+- **Clinical and protected data stay out.** Claude Science is not HIPAA eligible and the files
+  attached to it are not covered by a BAA. A clinical or protected-health file is **not attached to
+  a Science chat, and no external lookup is run for it**: apply the project's no-upload rule first,
+  keep protected health information out of every chat, and never ask the user for real identifiers
+  or a file "to test". A project that cannot share does not lose the skill: the local route above is
+  the one.
+- **The Reviewer belongs to the Claude Science desktop app** (and its activity panel), not to this
+  skill. It re-reads claims against the run record, the approved plan and the saved artefacts, and it
+  does **not** re-run the analysis. Offer it only after the user confirms it is visible on their
+  screen, and record its verdict separately from the three-pass citation check — it is not an
+  independent recomputation and it does not verify a DOI.
+- **A literature hit found there is not a citation.** It enters `05_refs/refs.bib` and Stage 5c like
+  any other source.
+- **Grants.gov only for a US solicitation.** Offer it when the purpose is a US funding call, and
+  record the identifier, the deadline and the lookup date after an actual lookup — never from memory.
+- **Word and LaTeX are two questions, not one:** is there a writing tool, and did a file actually
+  compile or open? Say which of the two was seen.
 
 Then Step 4.
 
@@ -793,7 +880,7 @@ Five checks before saying the setup is complete. They are checks, not ceremony:
 | # | Ask | Pass |
 | --- | --- | --- |
 | 1 | "Summarise this project's citation rules" | It quotes all five rules |
-| 2 | "Find 3 papers in my Zotero library" | Real titles appear (skip if no Zotero) |
+| 2 | "Find one paper I added to my Zotero library" | A real title appears, and the row says how it was found. For `connected (empty library)` the check is "add one paper, then find it" (`references/zotero-usage.md` ①–②), never three titles or a comparison |
 | 3 | "Search arXiv for X" | Real arXiv IDs (skip if not installed) |
 | 4 | "Read 01_papers/<file>.pdf and give me 3 sentences on its method" | Quotes that exist in the file |
 | 5 | "Write 2 sentences citing only <Author Year> from refs.bib" | No citation outside the bib |
@@ -968,6 +1055,13 @@ Three passes, in order, and the report is the deliverable — not a repaired fil
 3. **Quote and page** — for each citation that carries a specific claim, find the sentence in the
    PDF; if you cannot, mark it `[quote unverified]` and say so to the user.
 
+**A number is not read off a picture.** A value lifted from a table, an equation or a figure in a
+PDF stays `[number unverified]` until it is compared with the source the user allows — and a PDF
+that exists only inside Zotero is not in `01_papers/`, so say how the comparison will be made
+(the user exports or opens that one paper) instead of assuming a copy, an upload or an automatic
+extraction. **A PDF kept only in Zotero is not the same as a source the agent may read**: ask, and
+record which one it was.
+
 Add a retraction check for anything central to the argument. Emit two tables — problems found, and
 what was changed with the user's approval — and change nothing before approval. A DOI that does not
 resolve, a lookup that was rate-limited or blocked, a PDF that is not in `01_papers/`: each leaves
@@ -1068,13 +1162,18 @@ Patterns to recognise in your own draft — these are examples of what to catch,
 - A version, a path or a `connected` comes from a command that ran in this session; the receipt prints
   skipped and failed rows as plainly as installed ones, and a row nothing was read for is not
   `installed`.
+- A setup reply ends with **one** next action. An empty Zotero library gets "add one paper, then
+  find it", never "compare three papers" and never a "recently read" list.
+- Claude Science is offered once, only when its use is confirmed; results come back from
+  `~/claude-science-work` and are compared before a number is quoted.
 - AI is a tool, not an author, and the user signs for every sentence.
 
 ## Definition of done
 
 A one-screen summary, also saved to `paper-setup-log.md`: folder path, the Step 3b receipt table with
 its rows unchanged (item, version, state), what is connected and what is not, which optional tools
-were skipped and why (including the `paper-wiki` licence answer), three things to do today, the three
-principles (evidence first / the human decides / record and reproduce), and the licence warning. Copy this SKILL.md and `THIRD_PARTY.md` into the project folder as
+were skipped and why (including the `paper-wiki` licence answer), the one next action from Step 3b,
+the three principles (evidence first / the human decides / record and reproduce), and the licence
+warning. Copy this SKILL.md and `THIRD_PARTY.md` into the project folder as
 `00_setup-guide.md` and `THIRD_PARTY.md` so the setup is reproducible later and shareable with a
 labmate.

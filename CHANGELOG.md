@@ -1,5 +1,17 @@
 # 변경 기록
 
+## v2.0.5 — 2026-12-10
+
+- **단계별 도구 라우터**: `SKILL.md` 앞쪽(언어 프로토콜 다음, Fast path 앞)에 네 단계 라우팅 규칙 — ① 기밀·출력 형식 → ② 사용자가 명시한 작업 → ③ 기능·권한 → ④ 다음 행동 1개 — 를 20줄 안팎으로 두고, 다섯 단계(질문·문헌·분석·초안·검증)와 Claude Science 네 단계(문헌·분석·집필·검토)의 대응표를 붙였습니다. 대화가 압축돼도 이 규칙이 먼저 남습니다.
+- **첫 설치 화면은 다음 행동 1개**: Step 3b의 "예시 2~3개" 블록과 Science 별도 단락을 `After the receipt — one next action, not a menu` 하나로 합쳤습니다. 영수증 상태에 따라 한 줄만 제안하고, 나머지 예시는 `다른 예시도 보여 줘`처럼 요청할 때 엽니다. **빈 Zotero 서재(`connected (empty library)`)에서 "논문 3편 비교"를 제안하던 모순을 없애고**, "공개 논문 한 편을 넣고 같은 서재에서 다시 찾기"로 바꿨습니다. `최근 읽은`은 `최근 추가한`으로 바로잡았습니다.
+- **모호한 "검증해 줘"**: DOI·메타데이터, `results/` 수치, 심사위원 지적 중 무엇인지 한 번 되물으라고 라우터와 `references/languages.md`에 명시했습니다. 임의로 하나를 골라 진행하지 않습니다.
+- **Claude Science 경계·복귀 경로 교정**: 현재 세션(Claude Code·Codex·Cursor)에서 Science를 직접 부를 수 있는지와 페이지를 열 수 있는지는 별개라고 적고, 확인되지 않으면 로컬 Python/R과 이 스킬의 기본 워크플로우를 기본으로 씁니다. **v2.0.4의 "`04_figures/`를 바로 지정" 오류를 공식 문서에 맞게 고쳤습니다** — 연결 기기는 이름을 붙인 폴더를 읽고 결과는 그 기기의 `~/claude-science-work`에 저장되므로, 그림·노트북·수치 표를 `04_figures/`·`results/`·`03_draft/analysis/`로 가져와 대조한 뒤 본문 숫자를 인용합니다. `Reviewer`는 Claude Science 데스크톱 앱(활동 패널)의 기능이며 분석을 다시 실행하지 않는다고 밝히고, 화면에서 확인된 뒤에만 제안합니다. 임상·HIPAA 자료는 Science에 붙이지 않는다는 규칙(Grants.gov는 미국 공고일 때만, Word·LaTeX는 작성 도구와 실제 컴파일을 따로 확인)도 넣었습니다.
+- **`references/zotero-usage.md` 신설**: 연결 뒤 다음 날 새 세션에서 420행 설치 문서를 다시 읽지 않도록 ① 넣기 → ② 찾고 읽기 → ③ 인용하기 세 단계로 짧게 정리했습니다. 빈 컬렉션 목록으로 0편을 단정하지 않기, CLI 성공과 호스트 MCP 성공을 구분하기, 서지·초록·본문 범위를 밝히기, 대화 속 주제 분류와 실제 컬렉션·태그 쓰기 권한을 나누기, 내보내기 성공은 서지·쪽수 검증이 아니라는 점을 담았습니다. `SKILL.md`(Step 2·3b·Stage 5c)와 `setup-wizard.md` §2에서 연결합니다.
+- **네 국어 자연어 치트시트**: `references/languages.md`에 KO/EN/JA/ZH 동일 의도 예문표(단계 도구 추천, 프로포절·연구 공백, Zotero 정리, 수치 대조, 인용 검증, 투고 규격, 심사 답변)를 넣고, `README.md`·`README.en.md`에 명령어 없이 쓰는 절을 추가했습니다. 자동 인식이 안 되면 `/paper-setup` 한 줄로 복구한다고 적었습니다.
+- **frontmatter `description`**: Agent Skills 사양 상한 1,024자 이하를 지키면서 932자에서 **925자**로 줄여(중복 문장 축약) 라우팅·자연어 신호를 담았습니다.
+- 영향 범위: `paper-setup/SKILL.md`(앞부분 라우터, Step 3b, Stage 5c, Step 4), `paper-setup/references/{zotero-usage.md 신설, languages.md, setup-wizard.md}`, 루트 `README.md`·`README.en.md`·`CHANGELOG.md`. 기밀 게이트 두 문장, `[unverified]`·`not checked` 일곱 상태, §0-1 사전 승인, `paper-wiki` 라이선스 게이트, §8 선언문, Zotero 5상태 영수증은 그대로입니다.
+- 남은 한계: 이번 릴리스도 문서·설계 검증이고, 실제 Claude Science 화면과 라이브 Zotero 서재로 런타임 시험을 하지는 않았습니다. 확인 표는 명령이 실제 출력한 값만 적습니다.
+
 ## v2.0.4 — 2026-12-09
 
 - **README(한국어·English) — "Python 없이도 문헌연구·인용 검증 바로 가능" 안내**: 설치 안내에 `준비물` 표를 넣고, `Python 3.10+`는 선택 도구(`paper-wiki` 인용 위키·통계/차트·`hwpx-plugin`)에만 필요하며 문헌 정리·폴더 생성·Zotero 연결·인용 3단 검증만 쓸 때는 Python 없이도 핵심 기능이 그대로 동작한다고 명시했습니다. Zotero 연결 도구(`zotero-mcp-server`)는 `uv`로 설치하고 `uv`가 필요한 Python을 스스로 받아 온다는 점도 한 줄 적었습니다. FAQ에도 같은 답을 넣었습니다.
