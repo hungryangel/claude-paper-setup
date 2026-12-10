@@ -1,19 +1,18 @@
 ---
 name: paper-setup
 description: >-
-  Use when the user wants to set up and run academic paper writing with an AI agent (Claude Code,
-  Codex, Cursor): the paper project folder and rules, Zotero connection, literature review, IMRAD
-  drafting, journal formatting, reviewer response and citation cross-verification. Also routes a
-  request to the right stage and tool (question, literature, analysis, draft, verification) from
-  plain speech in English, 한국어, 日本語 or 中文, with the paper in English (SCI/SSCI) or the user's
-  own language. Triggers: "set up my paper writing environment", "which tool should I use at this
-  stage", "read my Zotero papers and summarise them", "check this figure against the data",
-  "format my paper for this journal", "respond to reviewer comments", "check my citations",
-  "논문 작성 환경 세팅해 줘", "지금 단계에서 쓸 논문 도구 추천해 줘",
-  "조테로에 논문 넣었어, 요약하고 정리해 줘", "この図の値を元データと照合して",
+  논문 도구 추천, 조테로(Zotero) 논문 정리·요약, 논문 분석과 논문 초안, 인용 검증("검증해 줘") 요청에 쓰는 스킬.
+  Sets up paper writing with an AI agent (Claude Code, Codex, Cursor): the project folder and rules,
+  a Zotero connection, literature review, IMRAD drafting, journal formatting, reviewer response and
+  citation cross-verification. Also routes a request to the right stage — question, literature,
+  analysis, draft, verification — from plain speech in English, 한국어, 日本語 or 中文, with the paper
+  in English (SCI/SSCI) or the user's own language. Triggers: "지금 단계에서 쓸 논문
+  도구 추천해 줘", "조테로에 논문 넣었어, 요약하고 정리해 줘", "논문 분석해 줘", "논문 초안 잡아 줘",
+  "인용 맞는지 검증해 줘", "which tool should I use at this stage",
+  "check this figure against the data", "この図の値を元データと照合して",
   "帮我搭建论文写作环境". Independent skill, not affiliated with Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.5
+version: 2.0.6
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -33,6 +32,40 @@ The user writes the paper. The agent removes the friction and refuses to invent 
 
 Four instruction languages are supported end to end: **English, 한국어, 日本語, 中文**. The manuscript
 language is chosen separately and can be any of them, or English for an SCI/SSCI submission.
+
+## Start here — route the request, then give one action
+
+Read this first, and read it again after a long session is compacted: a re-read keeps only the first
+few thousand tokens of this file, so the rules for choosing a stage live at the top and every later
+stage is reached through them. Put every request through four steps, in this order and never another:
+
+1. **Confidentiality and output format.** A confidential, embargoed or under-review manuscript gets
+   the two opening sentences before anything else — their fixed wording, in all four languages, is in
+   "The opening two sentences" below, and it is never paraphrased. The deliverable language and
+   format decide what the rest of the reply may contain.
+2. **The task the user named.** Take the stage they asked for. A stated task is not re-opened, and
+   an existing manuscript never goes through the setup wizard.
+3. **Capability and permission.** Offer only what this session can do. A tool that is not installed,
+   not connected or not callable is said in one clause, and its documented fallback is used instead.
+4. **One next action.** One request to paste, or one thing to approve. Other stages, examples and
+   tools wait until the user asks for them.
+
+| The five stages here | Claude Science's four | The first action it offers |
+| --- | --- | --- |
+| 1 Question · 2 Literature | Literature review | one question to freeze, or one paper to read |
+| 3 Data | Analysis and figures | the analysis plan, confirmed before any code |
+| 4 Draft | Write-up | one paragraph, with its sources attached |
+| 5 Verify and submit | Review and submission | one claim checked against the original |
+
+- **A bare "검증해 줘" / "check this" is not a stage.** A DOI and its metadata, a number against
+  `results/`, and a reviewer's point are three different jobs. Ask which one in a single question
+  instead of picking one for the user — and ask it **before any web search, before any other section
+  of this file, and before exploring an empty folder**: the tools, the wizard and the examples are
+  answers to a different question than the one that was asked. The setup wizard is not a reply to a
+  vague request, and neither is a tour of what could be installed.
+- **Skip to the stage that was named.** A finished manuscript goes to Stage 5a, 5b or 5c — the three
+  sharing routes and their table are in "Fast path" below; a fresh setup ends with the single action
+  in Step 3b.
 
 ## What this does, and what it refuses
 
@@ -186,7 +219,7 @@ Third-party tools and their licences, including `paper-wiki`'s **PolyForm Noncom
 are listed in `THIRD_PARTY.md` beside this file. This package contains **no executable scripts**:
 Markdown only.
 
-## Language protocol (decide before anything else)
+## Language protocol — decide before the first deliverable
 
 Two languages are in play and they are **independent**:
 
@@ -238,35 +271,6 @@ The user does not need a slash command or an English instruction: "조테로에 
 정리해 줘" and 「Zoteroに入れた論文を要約して整理して」 reach the same stage. Automatic skill
 selection is a host behaviour, not a promise of this file: when the skill is not picked up, the user
 can type `/paper-setup` (Claude Code) and repeat the request.
-
-## Start here — route the request, then give one action
-
-A long session is compacted, and a skill re-read afterwards keeps only its first few thousand
-tokens. So the rules for choosing a stage live here, in front, and every later stage is reached
-through them. Put every request through four steps, in this order and never another:
-
-1. **Confidentiality and output format.** A confidential, embargoed or under-review manuscript gets
-   the two opening sentences before anything else, and the deliverable language and format decide
-   what the reply may contain.
-2. **The task the user named.** Take the stage they asked for. A stated task is not re-opened, and
-   an existing manuscript never goes through the setup wizard.
-3. **Capability and permission.** Offer only what this session can do. A tool that is not installed,
-   not connected or not callable is said in one clause, and its documented fallback is used instead.
-4. **One next action.** One request to paste, or one thing to approve. Other stages, examples and
-   tools wait until the user asks for them.
-
-| The five stages here | Claude Science's four | The first action it offers |
-| --- | --- | --- |
-| 1 Question · 2 Literature | Literature review | one question to freeze, or one paper to read |
-| 3 Data | Analysis and figures | the analysis plan, confirmed before any code |
-| 4 Draft | Write-up | one paragraph, with its sources attached |
-| 5 Verify and submit | Review and submission | one claim checked against the original |
-
-- **A bare "검증해 줘" / "check this" is not a stage.** A DOI and its metadata, a number against
-  `results/`, and a reviewer's point are three different jobs. Ask which one in a single question
-  instead of picking one for the user.
-- **Skip to the stage that was named.** A finished manuscript goes to Stage 5a, 5b or 5c
-  ("Fast path" below); a fresh setup ends with the single action in Step 3b.
 
 ## Fast path — the manuscript already exists
 
@@ -694,6 +698,25 @@ SQLite-backed read can also answer with Zotero closed, so it proves the library 
 that the local API answered. Without a shell, call `zotero_get_collections` or `zotero_list_libraries`
 once and read its `ok` field — an empty list is the same pass.
 
+### Zotero's three states ask for three different things
+
+A missing bridge, a revoked permission and an empty library look alike in a log and need opposite
+answers. Read the state first, and answer only for that state:
+
+| State | How it is seen | The first line to the user | Never, in this state |
+| --- | --- | --- | --- |
+| Bridge not registered | `claude mcp list` has no `zotero`; the receipt row is `skipped` or `failed`; no `ok: true` was ever printed | register it — Start Zotero → Settings → Advanced → allow other applications → restart, then `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` | Ask which collection, library or key to read: nothing can be read yet |
+| Registered, read fails or permission revoked | `claude mcp list` shows `zotero`, but the call returns `ok: false`, an authentication or permission error, or `zotero-cli config` printed settings and no items | the toggle again, restart Zotero, then `zotero-cli --json get recent --limit 1`; report the path that failed | Call it an empty library, or ask for a collection: a read that failed counted nothing |
+| Connected, empty library | `ok: true` with 0 items — the row says `connected (empty library)` | **`먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요`** / "Add one paper to the library first, then look for it again" (`references/zotero-usage.md` ①–②) | Ask for a collection name, a collection key or a library ID before that paper is in; suggest comparing papers |
+
+- **The collection question belongs to a library that has items in it.** "어느 컬렉션에서 찾을까요" /
+  "which collection or key should I read" is asked of a library with papers in it — never of an
+  empty one, and never before the state above is known. Asked of an empty library it reads as a
+  demand the user cannot meet, and the empty-library help they actually needed goes unsaid.
+- **An empty library is not a failure, and a failed read is not an empty library.** Each is one row
+  in the receipt; only the second says the connection is broken, and only the first gets the
+  add-one-paper line.
+
 Then print one table, in the instruction language, with a row for every item that was on the plan —
 installed, skipped and failed alike:
 
@@ -785,7 +808,8 @@ Rules this block keeps:
 - **An empty library never suggests comparing papers.** `connected (empty library)` means there is
   nothing to compare yet: the action is adding one paper and reading it back
   (`references/zotero-usage.md` ①–②). Never ask for three titles, a three-paper comparison or a
-  "recently read" list from an empty library — that is the v2.0.4 contradiction, and it is gone.
+  "recently read" list from an empty library — that is the v2.0.4 contradiction, and it is gone —
+  and no collection name or key is asked before that first paper is in.
 - **Only what the receipt allows.** A row the receipt marked `skipped` or `failed` is not the basis
   of the action: its one next step is said in a clause, and the action uses what works.
 - **"최근 읽은" is not a record this tool holds.** Where reading order would matter, ask for
@@ -814,6 +838,31 @@ analysis exactly as the approved plan says, and write the output to `results/`, 
 and the code the user can run themselves, and mark the result `미실행` / `not run` — never a figure or
 a number that was not produced. A graph with no input or reproducing script can be checked for shape,
 axes and labels, not for values.
+
+**Say which tool ran, with its command and its output on one line.** Local analysis is real code on
+this machine, and the reply names the interpreter that ran it instead of saying only "Python" or
+"R": the tool with the version that answered (`python3 3.12.6`, `Rscript 4.4.1`), the command as it
+was typed, and the standard output or the statistic it printed — paired in a single line, in the
+instruction language:
+
+```text
+python3 3.12.6 — python3 03_draft/analysis/anova.py → F(2, 27) = 4.31, p = 0.024
+Rscript 4.4.1 — Rscript 03_draft/analysis/mixed_model.R → AIC 812.4, ΔAIC = 6.1
+```
+
+- **A tool without its command and line is not a report.** "Python으로 분석했습니다" /
+  "I ran the analysis in R" says neither what ran nor what it printed; the user cannot re-run it and
+a later session cannot check it. Name the three parts or mark the step `미실행` / `not run`.
+- **A package is not the tool.** `scipy`, `statsmodels`, `lme4` and `tidyverse` are libraries: the
+  tool is `python3` or `Rscript`, and its version is the one that ran. A version read off a
+  requirements file or a lockfile is not the version that ran.
+- **The same line goes into `paper-setup-log.md`**, beside the figure or table it produced, so the
+  number in the draft can be traced back to one command later. When Claude Science did the run
+  instead, the provenance line is the session and the machine ("Where the results land — and the way
+  back" below), not a `python3` command this skill did not run.
+- **A number printed by nothing is not a result.** If the command was not run — no permission, no
+  input, a missing package — the reply gives the command the user can paste, marks the result
+  `미실행` / `not run`, and does not fill the gap from memory or from an earlier project.
 
 When the state is confirmed and the project has data, the offer is one paragraph in the instruction
 language, and it is made once:
@@ -1164,6 +1213,12 @@ Patterns to recognise in your own draft — these are examples of what to catch,
   `installed`.
 - A setup reply ends with **one** next action. An empty Zotero library gets "add one paper, then
   find it", never "compare three papers" and never a "recently read" list.
+- **Zotero has three states, not one.** Not registered, a read that failed or lost its permission,
+  and an empty library get three different lines; a collection name or key is asked only of a library
+  that has items, and an empty one hears "add one paper first, then find it again".
+- **Local analysis names its tool, command and printed line.** `python3` or `Rscript` with the
+  version that answered, the command as typed and its output — one line in the reply and in
+  `paper-setup-log.md`; never "I ran it in Python", and never a number whose command is unnamed.
 - Claude Science is offered once, only when its use is confirmed; results come back from
   `~/claude-science-work` and are compared before a number is quoted.
 - AI is a tool, not an author, and the user signs for every sentence.

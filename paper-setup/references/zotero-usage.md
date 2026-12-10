@@ -11,11 +11,30 @@ group that is active, and how it was read (a `zotero-cli` call, or an MCP call s
 `zotero_get_recent`). An observation made through the CLI does not prove the host's MCP server
 answers, and the reverse is also true: name the path that was actually used.
 
+## First — which of the three states is this?
+
+A log looks the same for a bridge that was never registered, a read whose permission was revoked
+and a library that is simply empty. They need opposite answers, so settle the state before any
+question about a collection:
+
+| State | How it is seen | The first thing to say | What is never asked here |
+| --- | --- | --- | --- |
+| **Bridge not registered** | `claude mcp list` has no `zotero`; no `ok: true` was ever printed; the receipt row is `skipped` or `failed` | register it (`setup-wizard.md` §2), then read it once | a collection name, a collection key or a library ID — nothing can be read yet |
+| **Registered, read fails or permission revoked** | the server is registered but the call returns `ok: false`, an authentication or permission error, or `zotero-cli config` prints settings and no items | the local-API toggle, a Zotero restart, then `zotero-cli --json get recent --limit 1`; report the path that failed | "your library is empty", or a collection question — a failed read counted nothing |
+| **Connected, empty library** | `ok: true` and 0 items; the receipt says `connected (empty library)` | **`먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요`** / "Add one paper to the library first, then look for it again" — then ① and ② | a collection name or key before that paper is in; a three-paper comparison |
+
+The collection question is for a library that has papers in it. Asked of an empty library, "어느
+컬렉션에서 찾을까요" / "which collection or key should I read" is a demand the user cannot meet, and
+it buries the one thing that would help: adding a first paper. An empty list from a failed or
+unregistered bridge is not an empty library either — never report a paper count from it.
+
 ## ① Put one paper in
 
 1. **Choose the target first.** Which library (personal, or a group with the right to write), and
    which collection. Ask if it is not stated — a paper filed in the wrong collection is a silent
-   mess that surfaces months later.
+   mess that surfaces months later. **The order flips for an empty library:** with nothing in it,
+   the first thing said is 「먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요」 — the collection choice
+   comes after that paper exists, because there is nothing to file yet.
 2. **Add a public paper.** With the Zotero app open, use the browser Connector on the article page,
    or drag a PDF into the collection. Check the title, the authors and the year against the page you
    took it from; a record with the wrong year poisons every later citation.
@@ -78,7 +97,9 @@ is arranged with the user, not assumed.
 
 | What you see | What it means | The one next step |
 | --- | --- | --- |
-| `ok: true`, 0 items | an empty library — a pass, not a failure | put one paper in (①) and find it again (②) |
+| `ok: true`, 0 items | an empty library — a pass, not a failure | say 「먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요」, then put one paper in (①) and find it again (②) |
+| a call that returns `ok: false`, or a permission or authentication error | the connection, not the library — nothing was counted | the toggle and a restart, then the same call; a collection is not asked for |
+| no `zotero` in `claude mcp list` | not registered | register it (`setup-wizard.md` §2); a collection is not asked for |
 | `ok: true`, but a collection search returns nothing | the search scope, not the library | search by title in the whole library, then name the scope |
 | `isError: false`, no collections | nothing was listed; the count is unknown | do not report a paper count; add a collection or search by title |
 | a permission or authentication error from the host | the host's MCP call failed even if the CLI worked | report the path that failed, and offer the export route (③) |
@@ -88,7 +109,7 @@ is arranged with the user, not assumed.
 ## What not to claim
 
 - "I read your library" from a collection list, a record, or an abstract.
-- "You have no papers" from an empty collection list.
+- "You have no papers" from an empty collection list, or from a call that failed.
 - "The bridge works" from a registration line, or from a CLI success that the host did not repeat.
 - "The bibliography is verified" from a successful export.
 - "Recently read" for anything this route can return.
