@@ -67,7 +67,7 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### 방법 B — 직접 내려받기
 
-1. [최신 릴리스](https://github.com/hungryangel/claude-paper-setup/releases/latest)에서 `paper-setup-v2.0.8.zip`을 받습니다.
+1. [최신 릴리스](https://github.com/hungryangel/claude-paper-setup/releases/latest)에서 `paper-setup-v2.0.9.zip`을 받습니다.
 2. 압축을 풀어 `paper-setup` 폴더를 아래 위치에 넣습니다.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`

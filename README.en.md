@@ -67,7 +67,7 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### Method B — download it yourself
 
-1. Grab `paper-setup-v2.0.8.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
+1. Grab `paper-setup-v2.0.9.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
 2. Unzip it and put the `paper-setup` folder here.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`

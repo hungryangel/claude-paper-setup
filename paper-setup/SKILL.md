@@ -1,18 +1,16 @@
 ---
 name: paper-setup
 description: >-
-  "검증해 줘", "논문 검증", "verify", "check citations" 같은 검증 요청과 논문 도구 추천·논문 분석·논문 초안 요청에 쓰는 스킬: 조테로(Zotero) 정리·요약, 인용 검증.
+  논문 어디서부터·무슨 도구·논문 도구 추천·조테로·논문 분석·논문 초안·검증해 줘 — 이렇게 말하며 시작하는 한국어 요청에 먼저 쓰는 스킬: "논문 어디서부터 시작해?", "무슨 도구를 써야 돼?", "논문 도구 추천해 줘", "조테로에 넣은 논문 정리·요약해 줘", "논문 분석해 줘", "논문 초안 잡아 줘", "인용 맞는지 검증해 줘", "논문 검증", "verify", "check citations".
   Sets up paper writing with an AI agent (Claude Code, Codex, Cursor): the project folder and rules,
   a Zotero connection, literature review, IMRAD drafting, journal formatting, reviewer response and
   citation cross-verification. Also routes a request to the right stage — question, literature,
   analysis, draft, verification — from plain speech in English, 한국어, 日本語 or 中文, with the paper
-  in English (SCI/SSCI) or the user's own language. Triggers: "지금 단계에서 쓸 논문
-  도구 추천해 줘", "조테로에 논문 넣었어, 요약하고 정리해 줘", "논문 분석해 줘", "논문 초안 잡아 줘",
-  "인용 맞는지 검증해 줘", "which tool should I use at this stage",
-  "check this figure against the data", "この図の値を元データと照合して",
+  in English (SCI/SSCI) or the user's own language. Triggers: "which tool should I use at this
+  stage", "check this figure against the data", "この図の値を元データと照合して",
   "帮我搭建论文写作环境". Independent skill, not affiliated with Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.8
+version: 2.0.9
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -58,13 +56,14 @@ stage is reached through them. Put every request through four steps, in this ord
 | 4 Draft | Write-up | one paragraph, with its sources attached |
 | 5 Verify and submit | Review and submission | one claim checked against the original |
 
-- **A bare "검증해 줘" / "check this" is not a stage.** A DOI and its metadata, a number against
-  `results/`, and a reviewer's point are three different jobs. Ask which one in a single question
-  instead of picking one for the user — and ask it **before any web search, before any `ls`/`find`
-  over the folder above the one in front of you, before exploring an empty or parent folder, and
-  before any other section of this file**: the tools, the wizard and the examples are answers to a
-  different question than the one that was asked. The setup wizard is not a reply to a vague
-  request, neither is a tour of what could be installed, and neither is a directory listing.
+- **A bare "검증해 줘" / "check this" is not a stage, and its question is fixed.** A DOI and its
+  metadata, a number against `results/`, and a reviewer's point are three different jobs, asked as
+  one question whose options never change — an empty folder and a finished manuscript get the same
+  three. Do not pick one for the user, and ask it **before any web search, any `ls`/`find`/
+  `rg --files`, opening the manuscript or any other file in the folder, exploring an empty or parent
+  folder, and before any other section of this file**: the tools, the wizard, the examples and a
+  verdict on the manuscript all answer a question nobody asked, and a directory listing is not
+  an answer either.
 - **A statistic the user already named is not an open plan.** The plan comes before code whose
   specification is still open; a mean, a standard deviation or a two-group test the user spelled out
   runs immediately, with its command and printed output on one line ("Three rules that hold from
@@ -92,6 +91,21 @@ must still act on them.
   "Which stage is the paper at — (1) topic, (2) literature, (3) data, (4) draft, (5) submission?"
 - **Only the answer unlocks the tools**, then only for that stage, as one next action. A first
   message that already names a stage (`문헌 정리 중이야`) goes straight to step 2 of the router.
+
+### A bare "검증해 줘" gets three fixed options, whatever the folder holds
+
+- **One question, three options, the same wording in an empty folder and in a finished paper**:
+  `검증해 줘`, "check this", `이거 맞아?` name no object, so the reply is this question and the turn
+  ends — `검증할 것은 무엇인가요? ① 인용·DOI 검증 ② 수치·표·코드 대조 ③ 심사 의견 답변` /
+  "What should I check — (1) citations and DOIs, (2) numbers, tables or code, (3) reviewer comments?"
+- **The folder state never adds or drops an option.** An empty folder is not "let us set up a project
+  first", and a folder holding a manuscript is not "the draft looks ready — shall I score it?": both
+  are the same failure as choosing the user's job for them.
+- **Before the question, the only file opened is this one.** Reading this `SKILL.md` is expected;
+  `ls`, `find`, `rg --files`, `cat`, `head`, listing the current, parent or an empty folder, and
+  judging word count or section order are all forbidden until the user answers.
+- **The answer unlocks one job, not three**: ① DOI and metadata, or ② the named number against its
+  source, or ③ the reviewer's point — the other two wait to be asked for.
 
 ### An empty Zotero library speaks in two formats, and gets one answer
 
@@ -125,16 +139,30 @@ failure:**
   was run, and its standard output, in the instruction language:
 
 ```text
-python3 3.12.6 — python3 03_draft/analysis/desc.py → A 4.21 ± 0.38 (n=14), B 3.88 ± 0.41 (n=15), t = 2.34, p = 0.027
+python3 3.12.16 — python3 -c "import statistics as s; print(round(s.mean([4.0,4.3,4.2])-s.mean([3.9,3.8,3.9]),2))" → 0.3
 ```
+
+**Three parts, in this order — a missing one is a missing result:**
+
+1. **The version is asked first, in the same turn.** `python3 --version` (or `Rscript --version`) runs
+   before or beside the analysis and its output is read; a remembered, README-copied or lockfile
+   version is `미실행` / `not run`.
+2. **The command is short, prints one line of stdout, and pastes again verbatim.** No `...`, no
+   `<path>` placeholder, no shortening to the script's name, no `| head -3`, no second print.
+3. **The reply line is one physical line, unbroken** — `<도구> <버전> — <재실행 가능한 실제 실행
+   명령> → <표준출력 원문 1줄>`, then `Claude Science 없이 이 기기에서 실행했습니다.` / "Run locally
+   on this machine, not in Claude Science." Never the arrow on a second line, never the output
+   restated in other words, and `python3 (3.12) — desc.py 실행 → 평균 차이는 0.3입니다` is not this
+   line.
 
 **Before the reply leaves, three checks — all three, in this order:**
 
 1. **The version was read in this session.** `python3 --version` (or `Rscript --version`) ran and
    its output was printed. A remembered or README-copied version is not one — mark `미실행` / `not run`.
-2. **The line has the exact shape** `<도구> <버전> — <실제 실행 명령> → <표준출력, 차이 포함>`: the tool
-   and version, the command as it was run, then the printed output with the difference. Not the
-   number alone, not the command alone, not a summary of the output.
+2. **The line has the exact shape** `<도구> <버전> — <실제 실행 명령> → <표준출력, 차이 포함>`, on one
+   physical line: the tool and version, the command as it was run, then the printed output with the
+   difference. Not the number alone, not the command alone, not a summary or a paraphrase of the
+   output, and not a command nobody could paste again.
 3. **The local sentence is in the reply**: `Claude Science 없이 이 기기에서 실행했습니다` /
    "Run locally on this machine, not in Claude Science" — one sentence, instruction language.
 
@@ -1318,6 +1346,12 @@ Patterns to recognise in your own draft — these are examples of what to catch,
   missing check is one missing result, marked `미실행` / `not run`.
 - **A recommendation with no stage named gets one question, not a menu.** No tool list, no stage
   table and no web search come before the question, and the turn ends on that question.
+- **A bare `검증해 줘` gets the same three options in any folder.** Empty folder or finished manuscript,
+  the question is `① 인용·DOI 검증 ② 수치·표·코드 대조 ③ 심사 의견 답변`, and no `ls`, `find`,
+  `rg --files` or manuscript opening happens before it.
+- **The local line is one line a reader can re-run.** Version read in this session, a one-line command
+  pasted as it was run, and the printed stdout quoted as printed — no break inside the line, no
+  restatement in other words, and no command abbreviated down to a script name.
 - **An empty library is two formats and one answer.** `No items found in your Zotero library.` and
   `ok: true` with 0 items are the same state: the add-one-paper line, said first, with no collection
   question and no comparison offered.
