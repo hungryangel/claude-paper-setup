@@ -2,45 +2,81 @@
 
 **English** · [한국어](README.md)
 
-**A setup wizard that gets your AI paper-writing environment running in 20 minutes — for Claude Code**
+**Not another draft generator.**<br>
+**An end-to-end research paper pipeline designed backwards from peer-review responses.**
 
-Copy one link into Claude Code and it sets up your paper folder, your working rules, and the Zotero connection for you. From the literature review through drafting, journal formatting, reviewer responses, and citation checks, it runs as one flow — and anything it couldn't confirm stays marked `[unverified]`.
+Setup is one link. Paste it into Claude Code and it builds your paper folder, your working rules and the Zotero connection; from there `RQ` → `literature` → `analysis` → `draft` → `reviewer response` run in one folder, every reviewer comment is matched one-to-one, and the response letter and the revised manuscript are tracked together. Anything it couldn't confirm stays marked `[unverified]`.
 
-`Claude Code Pro or higher` · `한국어 / English / 日本語 / 中文` · [Install](#install-20-minutes) · [Changelog](CHANGELOG.md)
+`Claude Code Pro or higher` · `Claude Code · Codex` · `한국어 / English / 日本語 / 中文` · [Install](#install-20-minutes) · [Changelog](CHANGELOG.md)
 
 [![release](https://img.shields.io/github/v/release/hungryangel/claude-paper-setup?label=release)](https://github.com/hungryangel/claude-paper-setup/releases) [![license](https://img.shields.io/github/license/hungryangel/claude-paper-setup)](LICENSE)
 
 > [!NOTE]
 > This is a free tool built by one person. It is not affiliated with Anthropic, and the files the AI reads are sent to the model provider. If your manuscript is under review, it tells you that up front and lets you decide whether to share the original.
 
-![paper-setup install and usage flow](assets/paper-setup-flow.en.png)
+## Why start from the reviewer response
+
+Tools that produce a draft are everywhere. Papers are rarely won or lost there. They are decided in the stretch afterwards — a major revision, a pile of reviewer comments that each need a change and a piece of evidence matched to them, and a response letter plus a revised manuscript due by a date. The clock is running, the comments overlap, and a sentence saying "we have revised" that is not actually in the file cannot be taken back.
+
+This tool was designed backwards from that stretch. What a reviewer response demands — a one-to-one match per comment, the exact place in the manuscript, citations with their evidence, a check before anything is submitted — sits at the centre, and the RQ, the literature, the analysis and the draft before it are built on the same memory.
+
+![paper-setup flow — one link to install, then RQ → literature → analysis → draft → reviewer response](assets/paper-setup-flow.en.png)
+
+## Three things that set it apart
+
+### 1. Review Response & Revision Loop — from a reviewer comment to the revised file
+
+- **One-to-one comment matching** — it reads the decision letter first and extracts the decision type, the deadline, the editor's own requests and each reviewer's numbering, then builds one row per comment: `# · Reviewer said (quoted) · What it asks · Action · Where in the manuscript · Status`. Two reviewers saying the same thing are never merged into one answer; each is answered and cross-referenced ("see also R2.3").
+- **The response letter and the manuscript at once** — answers are written in R-A-C form (reviewer point → action taken with its exact location → comment to the reviewer), and a one-page revision map (section · change · reviewer point) makes the letter and the revised file point at the same places. The letter to the editor and the resubmission checklist belong to the same flow.
+- **"Revised" only after it is in the file** — before the letter leaves, every stated location is opened and the quoted sentence, the new sentence and the number are read. A row that is not done says `not yet`, and no location says "throughout". A change that was planned but reported as made is the one mistake at this stage that cannot be fixed after submission.
+- **Citations behind the changes are checked in the same flow** — each citation in the manuscript is checked in three passes (existence → metadata → page), and anything unconfirmed stays `[unverified]`.
+- See [`paper-setup/references/response-to-reviewers.md`](paper-setup/references/response-to-reviewers.md) · `SKILL.md` Stage 5b
+
+### 2. Researcher Bridge — Zotero + Google Drive, native thinking into an English paper
+
+**Built for non-native and Korean researchers bridging native-language thinking to English publication — Zotero + Google Drive + Claude Code / Codex.**
+
+- **The combination a real lab uses, in one pass** — the Zotero install and library connection, and Google Drive for one folder across machines, are set up in the same install step. What to do after the connection (put one paper in → find and read it again → export `refs.bib`) sits in a short reference of its own.
+- **Instruction language and deliverable language are separate** — give instructions in Korean and write the manuscript in English (SCI/SSCI). Nobody is asked to give instructions in a language that is not theirs; the manuscript language is chosen separately.
+- **Translation that matches the register** — a quote moved between languages keeps the original and marks the translation `[번역]` / `[translation]`, and the four traps that make translated academic prose read as machine-written are avoided. The agent never silently rewrites your sentences into a "better" register — it shows before and after.
+- See [`languages.md`](paper-setup/references/languages.md) · [`zotero-usage.md`](paper-setup/references/zotero-usage.md) · [`setup-wizard.md`](paper-setup/references/setup-wizard.md)
+
+### 3. Full Pipeline Memory — nothing breaks between the RQ and the response letter
+
+- **Five stages as one flow** — ① Question (research gap → FINER score → frozen into `03_draft/00_protocol.md`) ② Literature (search strings → 10–15 key papers → notes clustered by theme → citation keys frozen) ③ Data (analysis plan → reproducible scripts → numbers checked) ④ Draft (IMRAD skeleton → evidence-constrained sentences) ⑤ Verify and submit (three-pass citation check → journal formatting → reviewer response).
+- **The memory is in the folder, not the chat** — `01_papers/` `02_notes/` `03_draft/` `04_figures/` `results/` `05_refs/` and the project rules (`CLAUDE.md`, `AGENTS.md` for Codex) stay, so the next session picks up the paper you read yesterday and the RQ you froze yesterday.
+- **Analysis in Claude Science, numbers checked on your own machine** — figures go to Claude Science, and the numbers in a table and in the prose are compared by actually running Python/R on your machine. Every value the draft or the response letter quotes is read from `results/`.
+- See `SKILL.md` `Step 5 — The five stages` · [`prompts.md`](paper-setup/references/prompts.md)
 
 ## Who this is for
 
+- **Anyone sitting on a major revision with a response letter to write** — twenty reviewer comments, no time, and no clear record of what changed for which comment. An existing manuscript never goes through the setup wizard again; it goes straight to the reviewer-response stage.
 - **A new graduate student or researcher whose desk is already buried in papers** — the PDFs have piled up and there is no obvious place to start. It builds the paper folder and the literature-note structure first, so you can open with "read these three PDFs and pull out the research gap."
 - **Anyone who worries an AI will invent a citation** — every citation you attach to a draft is checked in three passes (exists → metadata → page), and anything it cannot confirm stays `[unverified]`. Not inventing is the rule it works by.
+- **Someone who thinks in Korean and writes in English** — instructions in Korean, manuscript in English, with the register and notation rules in `references/languages.md`.
 - **Someone who wants the folders and the reference list tidy without writing any code** — paste one link; it creates the Zotero library connection, the paper folder and the project rules for you.
 
 ## Why paper-setup
 
-A normal AI chat forgets the paper you read yesterday, doesn't check its numbers, and ends the moment you close the tab. paper-setup is built to stay with one paper until it's done.
+A normal AI chat forgets the paper you read yesterday, does not remember what a reviewer asked for, doesn't check its numbers, and ends the moment you close the tab. paper-setup is built to stay with one paper until it's done — not until the draft exists, but until the response letter goes out.
 
 | | A normal AI chat | paper-setup |
 | --- | --- | --- |
+| **Reviewer response** | A letter written by hand per comment, drifting from the file | One-to-one table with location and status; only what is in the file counts as revised |
 | **Memory** | Starts from a blank page every session | Your paper folder, working rules, and bibliography carry over to the next session |
 | **Numbers and citations** | Plausible-sounding sentences | Three-step check — existence → metadata → page number — with `[unverified]` when it can't confirm |
 | **Submission** | Formatting each journal by hand | Journal formatting and a reviewer response table in the same flow |
 | **Confidentiality** | Paste first, think later | A manuscript under review is flagged in its first two sentences, and outside lookups stop |
-| **Language** | Mostly English instructions | Korean, English, Japanese, and Chinese under the same rules |
+| **Language** | Mostly English instructions | Instructions in Korean with an English manuscript; four languages under the same rules |
 
 ## What's inside
 
-- **SKILL.md** — the wizard itself. A few questions, then it builds your folder structure and working rules.
+- **SKILL.md** — the wizard itself. A few questions, then it builds your folder structure and working rules. All five stages and the reviewer response (Stage 5b) live here.
 - **references/setup-wizard.md** — the order of the setup conversation and what to ask back.
 - **references/languages.md** — conventions and tone for each of the four languages.
 - **references/journal-formatting.md** — a per-journal submission checklist.
 - **references/citation-verification.md** — the three-step citation check.
-- **references/response-to-reviewers.md** — reviewer replies and a point-by-point change table.
+- **references/response-to-reviewers.md** — reviewer replies and a point-by-point table, the revision map, the editor's letter, the resubmission checklist.
 - **references/prompts.md** — ready-to-paste prompts for each stage.
 - **references/zotero-usage.md** — the three steps after the Zotero connection: put in, find and read, export to `refs.bib`.
 
@@ -77,19 +113,22 @@ A first setup takes 25–40 minutes; if you already have a manuscript, about 5.
 
 When the installs finish, the wizard shows you **what is actually there** as one table — item, version, state (installed / connected / skipped / failed) — and the same table is written to `paper-setup-log.md` in your project folder. Anything missing or not connected comes with its one next step.
 
-## Your first three questions
+## Your first message
 
-When the setup ends, the wizard offers **one of these** as the next action. Change only the file name or the folder.
+When the setup ends — or when the manuscript is already out for review — paste one of these. Right after a setup the wizard offers **one of them** as the next action; a manuscript whose reviews have come back goes straight to the first line. Change only the file name or the folder.
 
 ```text
+Read this decision letter and build a point-by-point table and a draft response — with the location in the revised manuscript
 Read the three PDFs in 01_papers and pull out the research gap and three candidate RQs
 Take the five citations in this paragraph I wrote and run the three-pass check against the original sources
 Pick one paper I added to Zotero recently and summarise it by bibliography, abstract and full text
 ```
 
-- The first opens on papers you have not read yet; the second checks the citations in something you already wrote.
-- The third needs a connected Zotero library. If the install receipt says `skipped` or `failed` for Zotero, take that row's one next step first.
-- All three run under the same rule: no invented evidence, and a citation that could not be confirmed stays `[unverified]`.
+- The first is for a manuscript whose reviews have already come back. Change only the path to the decision letter.
+- The second opens on papers you have not read yet; the third checks the citations in something you already wrote.
+- The fourth needs a connected Zotero library. If the install receipt says `skipped` or `failed` for Zotero, take that row's one next step first.
+- All four run under the same rule: no invented evidence, and a citation that could not be confirmed stays `[unverified]`.
+- With a manuscript under review, that first line **opens with the two confidentiality sentences before anything else** and stops external search and DOI lookup (citations stay `not checked`). Whether the original goes to the model provider is your choice.
 
 ## Say it in plain language — no commands
 
@@ -97,15 +136,15 @@ No slash commands and no special phrasing: say what you are trying to do, and it
 
 | What you want | What to say |
 | --- | --- |
+| A reply to the reviewers | `Write my response to the reviewers` · `Build the point-by-point table from this decision letter` |
 | The tool that fits this stage | `Which tool should I use at this stage?` |
 | A proposal skeleton, or the gap | `Draft a proposal skeleton` · `find the research gap` |
 | The papers you put into Zotero, sorted out | `I added a paper to Zotero — summarise and organise it` |
 | A figure or a number checked against the data | `Check my paper's figure against the underlying data` |
 | Whether the citations are real | `Check whether these citations are right` (it asks once whether you mean DOI, numbers or a reviewer point) |
 | Formatted for a journal | `Format this for the journal's submission rules` |
-| A reply to the reviewers | `Write my response to the reviewers` |
 
-Korean, Japanese and Chinese work the same way — `조테로에 논문 넣었어, 요약하고 정리해 줘`, 「論文の図の値を元データと照合して」, 「帮我搭开题报告框架」. The full table in four languages is in [references/languages.md](paper-setup/references/languages.md).
+Korean, Japanese and Chinese work the same way — `심사위원 답변 써 줘`, `조테로에 논문 넣었어, 요약하고 정리해 줘`, 「論文の図の値を元データと照合して」, 「帮我搭开题报告框架」. The full table in four languages is in [references/languages.md](paper-setup/references/languages.md).
 
 - After a first setup the wizard offers **one** next action. Ask `show me other examples` for the rest.
 - An empty Zotero library never gets "compare three papers": it starts with "add one paper, then find it again".
@@ -131,9 +170,9 @@ Running inside Claude Code, Codex or Cursor does not mean this session can call 
 
 ## What's new in v2
 
+- **Reviewer responses** — the decision letter becomes a point-by-point table, with the location, status and revision map built alongside the letter.
 - **Four languages** — no more Korean-only guidance while you write in English.
 - **Journal formatting** — you no longer have to match each journal's style by hand.
-- **Reviewer responses** — comments become a point-by-point response table.
 - **Citation checks** — existence, metadata, and page numbers are cross-checked, and anything unconfirmed stays `[unverified]`.
 - **Confidentiality gate** — a manuscript under review is flagged in the first two sentences and outside lookups stop.
 - **Install receipt** — each install is reported as it runs, and when they finish you get the list, the versions and the state in one table, saved to the log. A first setup is less likely to hide a gap until later.
@@ -149,9 +188,13 @@ Running inside Claude Code, Codex or Cursor does not mean this session can call 
 - **It runs on your computer** — the files live in `~/.claude/skills/paper-setup`, and there are no executables.
 - **Your manuscript stays in your folder** — your working folder and bibliography stay on your machine or in your own Google Drive.
 - **The files the AI reads, though** — are sent to the model provider. A manuscript under review is told this first, and you decide whether to share the original.
+- **A reviewer response never leaves on its own** — nothing is submitted until you send it, and a change that is not in the file is never written up as revised.
 - **Non-commercial** — `paper-wiki` is free for non-commercial research and study only.
 
 ## FAQ
+
+**What if I only need the reviewer response?**
+That works. An already-submitted manuscript skips the setup wizard and goes straight to the reviewer-response stage. Point it at the decision letter and the manuscript, say `Write my response to the reviewers`, and it runs the point-by-point table → location checks → response in R-A-C form → revision map → resubmission checklist. Because the manuscript is under review, the two confidentiality sentences come first and external search and DOI lookup stay stopped meanwhile.
 
 **Do I need Python?**
 No. Literature work, the paper folder, the Zotero connection and the three-pass citation check run without it. Python 3.10+ is only for the optional tools — `paper-wiki`, statistics and charts, `hwpx-plugin` — and when it is missing those rows say `skipped` while everything else continues.
