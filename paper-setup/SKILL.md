@@ -1,7 +1,7 @@
 ---
 name: paper-setup
 description: >-
-  논문 도구 추천, 조테로(Zotero) 논문 정리·요약, 논문 분석과 논문 초안, 인용 검증("검증해 줘") 요청에 쓰는 스킬.
+  "검증해 줘", "논문 검증", "verify", "check citations" 같은 검증 요청과 논문 도구 추천·논문 분석·논문 초안 요청에 쓰는 스킬: 조테로(Zotero) 정리·요약, 인용 검증.
   Sets up paper writing with an AI agent (Claude Code, Codex, Cursor): the project folder and rules,
   a Zotero connection, literature review, IMRAD drafting, journal formatting, reviewer response and
   citation cross-verification. Also routes a request to the right stage — question, literature,
@@ -12,7 +12,7 @@ description: >-
   "check this figure against the data", "この図の値を元データと照合して",
   "帮我搭建论文写作环境". Independent skill, not affiliated with Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.7
+version: 2.0.8
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -44,7 +44,8 @@ stage is reached through them. Put every request through four steps, in this ord
    "The opening two sentences" below, and it is never paraphrased. The deliverable language and
    format decide what the rest of the reply may contain.
 2. **The task the user named.** Take the stage they asked for. A stated task is not re-opened, and
-   an existing manuscript never goes through the setup wizard.
+   an existing manuscript never goes through the setup wizard. A request that names no stage gets one
+   stage question and nothing else — the first rule below.
 3. **Capability and permission.** Offer only what this session can do. A tool that is not installed,
    not connected or not callable is said in one clause, and its documented fallback is used instead.
 4. **One next action.** One request to paste, or one thing to approve. Other stages, examples and
@@ -66,16 +67,31 @@ stage is reached through them. Put every request through four steps, in this ord
   request, neither is a tour of what could be installed, and neither is a directory listing.
 - **A statistic the user already named is not an open plan.** The plan comes before code whose
   specification is still open; a mean, a standard deviation or a two-group test the user spelled out
-  runs immediately, with its command and printed output on one line ("Two rules that hold from the
-  first reply" just below).
+  runs immediately, with its command and printed output on one line ("Three rules that hold from
+  the first reply" just below).
 - **Skip to the stage that was named.** A finished manuscript goes to Stage 5a, 5b or 5c — the three
   sharing routes and their table are in "Fast path" below; a fresh setup ends with the single action
   in Step 3b.
 
-## Two rules that hold from the first reply
+## Three rules that hold from the first reply
 
-Both are stated here, above their long form, because a session that reads only the top of this file
-must still act on them. The long form is under Step 3b (Zotero) and under "Claude Science" below.
+All three are stated above their long form, because a session that reads only the top of this file
+must still act on them.
+
+### A recommendation that names no stage gets one question, then stops
+
+- **A recommendation request that does not name the current research stage is answered with one
+  question and nothing else.** `논문 도구 추천해 줘`, "which tool should I use", `뭐부터 하면 좋을까`,
+  "what should I do next" — none says whether the paper is at topic, literature, data, draft or
+  submission, and choosing one for the user is the failure this rule exists to stop.
+- **Before that question: zero web searches, zero tool lists, zero installation offers, zero folder
+  reads.** No "if you are at stage 3, use X; at stage 4, use Y" table, no tour of what could be
+  installed, no `ls` to guess the stage: a menu of stages is the same failure as a menu of tools.
+- **The reply is exactly one question, in the instruction language**, and then the turn ends:
+  `지금 논문 어느 단계인가요? ① 주제 선정 ② 문헌 정리 ③ 실험·분석 ④ 초고 작성 ⑤ 투고·심사` /
+  "Which stage is the paper at — (1) topic, (2) literature, (3) data, (4) draft, (5) submission?"
+- **Only the answer unlocks the tools**, then only for that stage, as one next action. A first
+  message that already names a stage (`문헌 정리 중이야`) goes straight to step 2 of the router.
 
 ### An empty Zotero library speaks in two formats, and gets one answer
 
@@ -112,9 +128,16 @@ failure:**
 python3 3.12.6 — python3 03_draft/analysis/desc.py → A 4.21 ± 0.38 (n=14), B 3.88 ± 0.41 (n=15), t = 2.34, p = 0.027
 ```
 
-- **Name the switch to local in one line**: `Claude Science 없이 이 기기에서 실행했습니다` /
-  "Run locally on this machine, not in Claude Science" — the user asked for a number, and this says
-  which machine produced it.
+**Before the reply leaves, three checks — all three, in this order:**
+
+1. **The version was read in this session.** `python3 --version` (or `Rscript --version`) ran and
+   its output was printed. A remembered or README-copied version is not one — mark `미실행` / `not run`.
+2. **The line has the exact shape** `<도구> <버전> — <실제 실행 명령> → <표준출력, 차이 포함>`: the tool
+   and version, the command as it was run, then the printed output with the difference. Not the
+   number alone, not the command alone, not a summary of the output.
+3. **The local sentence is in the reply**: `Claude Science 없이 이 기기에서 실행했습니다` /
+   "Run locally on this machine, not in Claude Science" — one sentence, instruction language.
+
 - **The same three parts go into `paper-setup-log.md`** beside the figure or table they produced, so
   the number in the draft is traceable to one command.
 - **Nothing printed, nothing claimed.** No permission, no input file, a missing package → give the
@@ -1290,6 +1313,11 @@ Patterns to recognise in your own draft — these are examples of what to catch,
 - **A statistic the user named runs now.** The plan comes first for code whose specification is still
   open; a mean, a standard deviation or a two-group test the user spelled out is run immediately —
   and the reply says in one line that it ran locally rather than in Claude Science.
+- **Three checks before a local number leaves.** The version was read in this session, the line has
+  the `<도구> <버전> — <명령> → <표준출력>` shape, and the local sentence is in the reply; one
+  missing check is one missing result, marked `미실행` / `not run`.
+- **A recommendation with no stage named gets one question, not a menu.** No tool list, no stage
+  table and no web search come before the question, and the turn ends on that question.
 - **An empty library is two formats and one answer.** `No items found in your Zotero library.` and
   `ok: true` with 0 items are the same state: the add-one-paper line, said first, with no collection
   question and no comparison offered.
