@@ -1,5 +1,15 @@
 # 변경 기록
 
+## v2.0.7 — 2026-12-10
+
+- **B·D·C 세 규칙을 `SKILL.md` 앞부분(75~122행)으로 끌어올렸습니다**: v2.0.6 실전 재테스트에서 모델이 `SKILL.md` 1~240행만 읽어, 701~718행의 빈 서재 안내(B)와 842~865행의 로컬 실행 규칙(D)을 아예 보지 못했습니다. 이번 릴리스는 두 규칙을 `## Start here` 라우터 바로 아래 `## Two rules that hold from the first reply`(75행)에 놓았고, 첫 읽기 안에서 두 규칙 본문이 122행에 끝납니다.
+- **B — 빈 Zotero 서재의 두 형식**: MCP가 돌려주는 문자열 `"No items found in your Zotero library."`와 `zotero-cli`가 돌려주는 `ok: true` + 0건 JSON(`{"ok": true, "items": [], "total": 0}`)을 **같은 상태 `connected (empty library)`**로 처리하도록 표로 명시했습니다. 두 형식 모두 빈 서재이며, `ok: false`·오류·권한 메시지가 실패한 읽기입니다. 빈 서재에서는 컬렉션 이름·키·서재 ID를 묻지 않고 **`먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요`**를 첫 줄로 출력한 뒤 멈춥니다. Step 3b의 세 상태 표와 `references/zotero-usage.md`(상태 표·실패 표)에도 두 형식을 예시로 넣었습니다.
+- **D — 사용자가 명시한 단순 기술통계는 즉시 실행**: 데이터 파일과 계산이 명시된 단순 기술통계·분석 요청은 계획 확인 없이 바로 `python3`/`Rscript`로 실행하고, 필요한 값·차이·p값을 표준출력으로 인쇄합니다. 응답에는 **`python3 3.12.6 — <명령> → <표준출력>`**처럼 도구·버전, 실행한 명령 그대로, 표준출력을 짝지은 한 줄을 반드시 남기고, Science 없이 로컬에서 실행했음을 한 줄(`Claude Science 없이 이 기기에서 실행했습니다`)로 알립니다. 라우터 3단계 표의 "계획 확인" 칸도 `the analysis plan before open-ended code; a statistic the user named runs at once`로 바꿔 해석 여지를 없앴습니다.
+- **C — 모호한 `"검증해 줘"`에서 상위·빈 폴더 탐색 금지**: 라우터 규칙을 "웹 검색, **앞에 있는 폴더의 상위 폴더에 대한 `ls`/`find`**, 빈 폴더·상위 폴더 탐색, 다른 절 읽기보다 앞"으로 넓혀, DOI·원자료 수치·심사 답변 중 무엇인지 **질문 1개로 먼저 되묻는 것**이 우선임을 유지했습니다. 디렉터리 목록도 설치 마법사 안내·기능 둘러보기와 같은 금지 항목으로 적었습니다.
+- **가드레일 두 줄 추가**: "A statistic the user named runs now", "An empty library is two formats and one answer".
+- 영향 범위: `paper-setup/SKILL.md`(앞부분 신설 절·라우터·Step 3b Zotero 표·Claude Science 로컬 절·가드레일·version 2.0.7), `paper-setup/references/zotero-usage.md`, 루트 `README.md`·`README.en.md`(zip 이름)·`CHANGELOG.md`. 기밀 게이트 두 문장, `[unverified]`·`not checked` 일곱 상태, §0-1 사전 승인, `paper-wiki` 라이선스 게이트, §8 선언문, Zotero 5상태 영수증은 그대로입니다.
+- 남은 한계: 이번 릴리스도 문서·설계 검증입니다. 실제 Claude Code·Codex 런타임이 1~240행만 읽는 조건과 `zotero-cli`·MCP 응답 문자열을 이 저장소에서 재현 측정하지는 않았고, 수정 뒤 구조 검증과 반례로만 확인했습니다.
+
 ## v2.0.6 — 2026-12-10
 
 - **라우터를 `SKILL.md` 최상단(36행)으로 이동 — 240행 컷오프 대응**: 실제 Codex·Claude 런타임 교차 검증에서 모델이 `SKILL.md`를 1~240행까지만 읽고 242행의 라우터를 보지 못했습니다. `## Start here — route the request, then give one action`을 소개 문단 바로 아래로 옮겼고, 네 단계 순서(① 기밀·출력 형식 → ② 명시된 작업 → ③ 기능·권한 → ④ 다음 행동 1개)와 다섯 단계 ↔ Claude Science 네 단계 대응표, Fast path 세 경로 표는 문안 그대로 가지고 왔습니다. 라우터 1단계는 두 문장 전문이 있는 "The opening two sentences"를 아래로 가리키고, 라우터 끝은 Fast path를 가리킵니다.

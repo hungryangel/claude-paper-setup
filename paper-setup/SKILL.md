@@ -12,7 +12,7 @@ description: >-
   "check this figure against the data", "この図の値を元データと照合して",
   "帮我搭建论文写作环境". Independent skill, not affiliated with Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.6
+version: 2.0.7
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -53,19 +53,73 @@ stage is reached through them. Put every request through four steps, in this ord
 | The five stages here | Claude Science's four | The first action it offers |
 | --- | --- | --- |
 | 1 Question · 2 Literature | Literature review | one question to freeze, or one paper to read |
-| 3 Data | Analysis and figures | the analysis plan, confirmed before any code |
+| 3 Data | Analysis and figures | the analysis plan before open-ended code; a statistic the user named runs at once |
 | 4 Draft | Write-up | one paragraph, with its sources attached |
 | 5 Verify and submit | Review and submission | one claim checked against the original |
 
 - **A bare "검증해 줘" / "check this" is not a stage.** A DOI and its metadata, a number against
   `results/`, and a reviewer's point are three different jobs. Ask which one in a single question
-  instead of picking one for the user — and ask it **before any web search, before any other section
-  of this file, and before exploring an empty folder**: the tools, the wizard and the examples are
-  answers to a different question than the one that was asked. The setup wizard is not a reply to a
-  vague request, and neither is a tour of what could be installed.
+  instead of picking one for the user — and ask it **before any web search, before any `ls`/`find`
+  over the folder above the one in front of you, before exploring an empty or parent folder, and
+  before any other section of this file**: the tools, the wizard and the examples are answers to a
+  different question than the one that was asked. The setup wizard is not a reply to a vague
+  request, neither is a tour of what could be installed, and neither is a directory listing.
+- **A statistic the user already named is not an open plan.** The plan comes before code whose
+  specification is still open; a mean, a standard deviation or a two-group test the user spelled out
+  runs immediately, with its command and printed output on one line ("Two rules that hold from the
+  first reply" just below).
 - **Skip to the stage that was named.** A finished manuscript goes to Stage 5a, 5b or 5c — the three
   sharing routes and their table are in "Fast path" below; a fresh setup ends with the single action
   in Step 3b.
+
+## Two rules that hold from the first reply
+
+Both are stated here, above their long form, because a session that reads only the top of this file
+must still act on them. The long form is under Step 3b (Zotero) and under "Claude Science" below.
+
+### An empty Zotero library speaks in two formats, and gets one answer
+
+An empty library arrives in one of two shapes. **Both mean the same thing, and neither is a
+failure:**
+
+| What came back | Where it comes from |
+| --- | --- |
+| `"No items found in your Zotero library."` | an MCP tool — `zotero_get_recent`, `zotero_search_items` — answering in a plain string, not as an error |
+| `{"ok": true, "items": [], "total": 0}` — any `ok: true` with 0 items | `zotero-cli --json get recent --limit 1`: a successful read that found no records |
+
+- **Read either one as `connected (empty library)`, never as `failed`.** `ok: false`, an error or a
+  permission message is the failed read, which is a different state with a different answer.
+- **The first line to the user is this one, and the reply stops there**:
+  `먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요` / "Add one paper to the library first, then
+  look for it again."
+- **Never ask for a collection name, a collection key or a library ID in this state.** An empty
+  library has nothing to choose from, and that question buries the one thing that would help. Never
+  offer a three-paper comparison either: there is nothing to compare yet.
+- The full state table is `### Zotero's three states` under Step 3b, and
+  `references/zotero-usage.md` opens with the same three.
+
+### A statistic the user spelled out runs now, and the line says what ran
+
+- **The analysis plan is confirmed before code whose specification is still open** — a test, a
+  model, a figure nobody has defined yet. **It is not confirmed before a calculation the user
+  already named**: `이 CSV의 평균·표준편차`, `두 집단 t검정`, `이 두 열의 차이` ask for the number,
+  not for a proposal. Run it at once with `python3` / `Rscript`, and print the statistic, the
+  difference and the p-value the request needs to standard output.
+- **The reply carries one line** pairing the interpreter with its version, the command exactly as it
+  was run, and its standard output, in the instruction language:
+
+```text
+python3 3.12.6 — python3 03_draft/analysis/desc.py → A 4.21 ± 0.38 (n=14), B 3.88 ± 0.41 (n=15), t = 2.34, p = 0.027
+```
+
+- **Name the switch to local in one line**: `Claude Science 없이 이 기기에서 실행했습니다` /
+  "Run locally on this machine, not in Claude Science" — the user asked for a number, and this says
+  which machine produced it.
+- **The same three parts go into `paper-setup-log.md`** beside the figure or table they produced, so
+  the number in the draft is traceable to one command.
+- **Nothing printed, nothing claimed.** No permission, no input file, a missing package → give the
+  command to paste and mark the result `미실행` / `not run`. A number printed by nothing is not a
+  result.
 
 ## What this does, and what it refuses
 
@@ -707,7 +761,7 @@ answers. Read the state first, and answer only for that state:
 | --- | --- | --- | --- |
 | Bridge not registered | `claude mcp list` has no `zotero`; the receipt row is `skipped` or `failed`; no `ok: true` was ever printed | register it — Start Zotero → Settings → Advanced → allow other applications → restart, then `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` | Ask which collection, library or key to read: nothing can be read yet |
 | Registered, read fails or permission revoked | `claude mcp list` shows `zotero`, but the call returns `ok: false`, an authentication or permission error, or `zotero-cli config` printed settings and no items | the toggle again, restart Zotero, then `zotero-cli --json get recent --limit 1`; report the path that failed | Call it an empty library, or ask for a collection: a read that failed counted nothing |
-| Connected, empty library | `ok: true` with 0 items — the row says `connected (empty library)` | **`먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요`** / "Add one paper to the library first, then look for it again" (`references/zotero-usage.md` ①–②) | Ask for a collection name, a collection key or a library ID before that paper is in; suggest comparing papers |
+| Connected, empty library | `ok: true` with 0 items, or the MCP string `No items found in your Zotero library.` — the row says `connected (empty library)` | **`먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요`** / "Add one paper to the library first, then look for it again" (`references/zotero-usage.md` ①–②) | Ask for a collection name, a collection key or a library ID before that paper is in; suggest comparing papers |
 
 - **The collection question belongs to a library that has items in it.** "어느 컬렉션에서 찾을까요" /
   "which collection or key should I read" is asked of a library with papers in it — never of an
@@ -716,6 +770,11 @@ answers. Read the state first, and answer only for that state:
 - **An empty library is not a failure, and a failed read is not an empty library.** Each is one row
   in the receipt; only the second says the connection is broken, and only the first gets the
   add-one-paper line.
+- **An empty library has two formats and one meaning.** The MCP tools report it as the string
+  `No items found in your Zotero library.`, and `zotero-cli` reports it as `ok: true` with 0 items.
+  Both are the same row (`connected (empty library)`) and the same first line; neither is a read
+  failure. The table and its two examples are at the top of this file, under "An empty Zotero
+  library speaks in two formats, and gets one answer".
 
 Then print one table, in the instruction language, with a row for every item that was on the plan —
 installed, skipped and failed alike:
@@ -838,6 +897,15 @@ analysis exactly as the approved plan says, and write the output to `results/`, 
 and the code the user can run themselves, and mark the result `미실행` / `not run` — never a figure or
 a number that was not produced. A graph with no input or reproducing script can be checked for shape,
 axes and labels, not for values.
+
+**A calculation the user already named is not an open plan.** The plan is confirmed once, for code
+whose specification is still open; a statistic the user spelled out — a mean and a standard
+deviation, a two-group comparison, a difference between two columns — is run at once, with the value,
+the difference and the p-value printed. "Shall I write the script?" is not the reply to it, and
+neither is a proposal: the reply is the number and its one line (top of this file, "A statistic the
+user spelled out runs now"). When the run happens here instead of in Claude Science, say that switch
+in one line — `Claude Science 없이 이 기기에서 실행했습니다` / "Run locally on this machine, not in
+Claude Science" — so the provenance of the number is never guessed later.
 
 **Say which tool ran, with its command and its output on one line.** Local analysis is real code on
 this machine, and the reply names the interpreter that ran it instead of saying only "Python" or
@@ -1219,6 +1287,12 @@ Patterns to recognise in your own draft — these are examples of what to catch,
 - **Local analysis names its tool, command and printed line.** `python3` or `Rscript` with the
   version that answered, the command as typed and its output — one line in the reply and in
   `paper-setup-log.md`; never "I ran it in Python", and never a number whose command is unnamed.
+- **A statistic the user named runs now.** The plan comes first for code whose specification is still
+  open; a mean, a standard deviation or a two-group test the user spelled out is run immediately —
+  and the reply says in one line that it ran locally rather than in Claude Science.
+- **An empty library is two formats and one answer.** `No items found in your Zotero library.` and
+  `ok: true` with 0 items are the same state: the add-one-paper line, said first, with no collection
+  question and no comparison offered.
 - Claude Science is offered once, only when its use is confirmed; results come back from
   `~/claude-science-work` and are compared before a number is quoted.
 - AI is a tool, not an author, and the user signs for every sentence.

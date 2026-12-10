@@ -21,7 +21,17 @@ question about a collection:
 | --- | --- | --- | --- |
 | **Bridge not registered** | `claude mcp list` has no `zotero`; no `ok: true` was ever printed; the receipt row is `skipped` or `failed` | register it (`setup-wizard.md` §2), then read it once | a collection name, a collection key or a library ID — nothing can be read yet |
 | **Registered, read fails or permission revoked** | the server is registered but the call returns `ok: false`, an authentication or permission error, or `zotero-cli config` prints settings and no items | the local-API toggle, a Zotero restart, then `zotero-cli --json get recent --limit 1`; report the path that failed | "your library is empty", or a collection question — a failed read counted nothing |
-| **Connected, empty library** | `ok: true` and 0 items; the receipt says `connected (empty library)` | **`먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요`** / "Add one paper to the library first, then look for it again" — then ① and ② | a collection name or key before that paper is in; a three-paper comparison |
+| **Connected, empty library** | `ok: true` and 0 items, **or** the MCP string `No items found in your Zotero library.`; the receipt says `connected (empty library)` | **`먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요`** / "Add one paper to the library first, then look for it again" — then ① and ② | a collection name or key before that paper is in; a three-paper comparison |
+
+The empty library reaches you in one of two formats, and both mean the same thing:
+
+| What came back | Which path |
+| --- | --- |
+| `"No items found in your Zotero library."` | an MCP tool (`zotero_get_recent`, `zotero_search_items`) answering in a plain string — a message, not an error |
+| `{"ok": true, "items": [], "total": 0}` | `zotero-cli --json get recent --limit 1` — a successful read with zero records |
+
+Either one is `connected (empty library)`. `ok: false`, an error object or a permission message is
+the failed read in the row above, and the two are never collapsed into each other.
 
 The collection question is for a library that has papers in it. Asked of an empty library, "어느
 컬렉션에서 찾을까요" / "which collection or key should I read" is a demand the user cannot meet, and
@@ -97,7 +107,7 @@ is arranged with the user, not assumed.
 
 | What you see | What it means | The one next step |
 | --- | --- | --- |
-| `ok: true`, 0 items | an empty library — a pass, not a failure | say 「먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요」, then put one paper in (①) and find it again (②) |
+| `ok: true`, 0 items — or the MCP string `No items found in your Zotero library.` | an empty library — a pass, not a failure | say 「먼저 논문 한 편을 서재에 추가한 뒤 다시 찾아보세요」, then put one paper in (①) and find it again (②) |
 | a call that returns `ok: false`, or a permission or authentication error | the connection, not the library — nothing was counted | the toggle and a restart, then the same call; a collection is not asked for |
 | no `zotero` in `claude mcp list` | not registered | register it (`setup-wizard.md` §2); a collection is not asked for |
 | `ok: true`, but a collection search returns nothing | the search scope, not the library | search by title in the whole library, then name the scope |
