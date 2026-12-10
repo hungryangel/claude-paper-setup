@@ -380,11 +380,12 @@ recorded.
 | 3 | "Search arXiv for X" | Real IDs |
 | 4 | "Read <pdf> and summarise the method in 3 sentences" | Content that exists in the file |
 | 5 | "Write 2 sentences citing only <Author Year> from refs.bib" | Nothing outside the bib |
+| 6 | Open the project in Codex and ask "which rules apply here?" | `CLAUDE.md` and `AGENTS.md` are both in the folder; `AGENTS.md` names the project and points to `paper-setup`; a pre-existing `AGENTS.md` kept its own text |
 
 Report failures by name. "Installed, but the arXiv search does not answer — the rest works" is a
 correct report.
 
-These five prove behaviour, not installation: the table in §5b is taken first, and a check that fails
+These six prove behaviour, not installation: the table in §5b is taken first, and a check that fails
 here after its row said `connected` corrects that row.
 
 ## 7. Troubleshooting

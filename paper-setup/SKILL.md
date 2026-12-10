@@ -11,7 +11,7 @@ description: >-
   "帮我搭建论文写作环境". Read this SKILL.md alone first. Independent skill, not affiliated with
   Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.10
+version: 2.0.11
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -99,7 +99,7 @@ must still act on them.
   ends — `검증할 것은 무엇인가요? ① 인용·DOI 검증 ② 수치·표·코드 대조 ③ 심사 의견 답변` /
   "What should I check — (1) citations and DOIs, (2) numbers, tables or code, (3) reviewer comments?"
 - **The folder state never adds or drops an option — a completely empty folder is its own state.** A
-  paper project has paper context (`AGENTS.md` naming a "학술 논문 프로젝트", a manuscript, a
+  paper project has paper context (`AGENTS.md` naming an "Academic Paper Project", a manuscript, a
   bibliography); a folder with none of it is not a general environment. An empty folder is not "let us
   set up a project first", and a manuscript folder is not "the draft looks ready — shall I score it?".
   Both are the same failure; once open, all three get the one question above, with or without a manuscript.
@@ -142,6 +142,7 @@ failure:**
 ```text
 python3 3.12.16 — python3 -c "import statistics as s; print(round(s.mean([4.0,4.3,4.2])-s.mean([3.9,3.8,3.9]),2))" → 0.3
 python3 3.12.16 — python3 -c "import csv,statistics as s; r=[float(x['score']) for x in csv.DictReader(open('data/scores.csv'))]; print(round(s.mean(r),2))" → 4.28
+python3 3.12.16 — python3 -c "import statistics as s;t=[4.0,4.3,4.2];c=[3.9,3.8,3.9];print('trial',round(s.mean(t),2),'control',round(s.mean(c),2),'diff',round(s.mean(t)-s.mean(c),2))" → trial 4.17 control 3.87 diff 0.3
 ```
 
 **Three parts, in this order — a missing one is a missing result:**
@@ -149,22 +150,22 @@ python3 3.12.16 — python3 -c "import csv,statistics as s; r=[float(x['score'])
 1. **The version is asked first, in the same turn.** `python3 --version` (or `Rscript --version`) runs
    before or beside the analysis and its output is read; a remembered, README-copied or lockfile
    version is `미실행` / `not run`.
-2. **The command is short — 200 characters or fewer, no nested or overlapping quotes — prints one
+2. **The command is short — 250 characters or fewer, no nested or overlapping quotes — prints one
    line of stdout, and pastes again verbatim.** Count it and check the quoting before sending; the
-   v2.0.9 first run failed at 329 characters with `"… \"…\" …"`, so it is rewritten, not sent.
+   v2.0.9 first run failed at 329 characters, so a command past that is rewritten, not sent.
    No `...`, no `<path>` placeholder, no shortening to the script's name, no `| head -3`, no second print.
 3. **The reply line is one physical line, unbroken** — `<도구> <버전> — <재실행 가능한 실제 실행
    명령> → <표준출력 원문 1줄>`, then `Claude Science 없이 이 기기에서 실행했습니다.` / "Run locally
    on this machine, not in Claude Science." Never the arrow on a second line, never the output
    restated in other words, and `python3 (3.12) — desc.py 실행 → 평균 차이는 0.3입니다` is not this
-   line.
+   line. **Keep the sign/direction of differences (e.g., `trial - control`), not bare `abs()`.**
 
 **Before the reply leaves, three checks — all three, in this order:**
 
 1. **The version was read in this session.** `python3 --version` (or `Rscript --version`) ran and
    its output was printed. A remembered or README-copied version is not one — mark `미실행` / `not run`.
 2. **The line has the exact shape** `<도구> <버전> — <실제 실행 명령> → <표준출력, 차이 포함>`, on one
-   physical line, with a command of 200 characters or fewer and no nested quotes — the tool and
+   physical line, with a command of 250 characters or fewer and no nested quotes — the tool and
    version, the command as it ran, then the printed output with the difference; not the number
    alone, not a summary or a paraphrase of the output, and not a command nobody could paste again.
 3. **The local sentence is in the reply**: `Claude Science 없이 이 기기에서 실행했습니다` /
@@ -475,8 +476,8 @@ Do not open a file, a folder or a pasted excerpt until the user has picked a rou
 One question per message still applies here — three questions, not six. If a needed file is missing
 (a decision letter, a `.bib`, a venue's guidelines), say which file you need and what you will do
 without it; never reconstruct a venue's rules, a reviewer's wording or a bibliography from memory.
-The workspace and `CLAUDE.md` from Step 3 are created only when the user wants the full setup, or
-when the deep task needs a place to write its reports. A user who asked for one check gets that
+The workspace and `CLAUDE.md` / `AGENTS.md` from Step 3 are created only when the user wants
+the full setup, or when the deep task needs a place to write its reports. A user who asked for one check gets that
 check, a report, and the offer of the rest.
 
 A first reply to the FILE request that keeps the three routes, states both conditions in one
@@ -726,6 +727,7 @@ paper-project/
 │                  draft and the response letter quote; read from here, never edited by hand
 ├── 05_refs/       refs.bib exported from Zotero — never hand-edited
 ├── CLAUDE.md      the rules of this project
+├── AGENTS.md      the same project pointer for Codex and other AGENTS.md readers
 └── paper-setup-log.md   what was installed, where, what failed
 ```
 
@@ -778,6 +780,18 @@ Instruction language: {{ }} · Manuscript language: {{ }}
 - Check the target journal's and institution's AI policy before submission.
 - AI cannot be an author (ICMJE, COPE, and major publishers agree).
 ```
+
+Then write `AGENTS.md` beside it. Codex and other agents read that file by default, and two lines
+are enough to put them in this project rather than in a general folder:
+
+```markdown
+# Academic Paper Project
+When writing, drafting or verifying a paper here, use the `paper-setup` skill first.
+```
+
+**If `AGENTS.md` already exists, keep what is in it**: add only the line that is missing, below the
+existing text, and never overwrite or reorder a paragraph someone wrote. Record in
+`paper-setup-log.md` whether it was created, completed or left as it was.
 
 Then initialise git and commit, so the user can always go back.
 
@@ -1356,11 +1370,12 @@ Patterns to recognise in your own draft — these are examples of what to catch,
 - **The local line is one line a reader can re-run.** Version read in this session, a one-line command
   pasted as it was run, and the printed stdout quoted as printed — no break inside the line, no
   restatement in other words, and no command abbreviated down to a script name.
-- **The local command is 200 characters or fewer, with one quote level.** A longer command, or one that
-  nests the same quote twice, is rewritten before it runs; the worked example stays a 100–150
-  character line anyone can paste.
-- **A completely empty folder is its own state, not a general environment.** No `AGENTS.md` naming a
-  "학술 논문 프로젝트", no manuscript and no bibliography is not "no project yet": an open skill gives
+- **The local command is 250 characters or fewer, with no same-quote nesting or backslash-escaped
+  quotes (`\"…\"`).** A longer command, or one that repeats the same quote twice or escapes it with a
+  backslash, is rewritten before it runs; the worked examples stay 100–170 character lines anyone can
+  paste.
+- **A completely empty folder is its own state, not a general environment.** No `AGENTS.md` naming an
+  "Academic Paper Project", no manuscript and no bibliography is not "no project yet": an open skill gives
   it the same 3-option question and stops, and a manuscript in the folder changes nothing.
 - **An empty library is two formats and one answer.** `No items found in your Zotero library.` and
   `ok: true` with 0 items are the same state: the add-one-paper line, said first, with no collection

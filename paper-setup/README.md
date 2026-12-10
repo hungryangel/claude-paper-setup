@@ -10,7 +10,8 @@ names above are the tools it works with.
 
 1. **Sets up the workspace.** It reads the computer's state, installs Zotero, connects the Zotero
    library to the agent, creates the paper folder (`01_papers` … `04_figures`, `results/`, `05_refs`)
-   and writes the project rules file that makes the agent cite only from that library.
+   and writes the project rules (`CLAUDE.md`, plus a two-line `AGENTS.md` for Codex and other
+   AGENTS.md-reading agents) that make the agent cite only from that library.
 2. **Runs the writing stages.** Question, literature, data, draft, then verification — each with the
    copy-paste prompt that keeps the agent inside the user's own sources, in English, Korean, Japanese
    or Chinese while the manuscript is written in whichever of them the venue needs.
@@ -22,7 +23,7 @@ names above are the tools it works with.
 
 | Stage | What the skill does |
 | --- | --- |
-| Setup | Detects the OS, reports every install as it runs, creates the paper folder and the project rules file, then prints an install receipt (item, version, state) before proving it works with five checks |
+| Setup | Detects the OS, reports every install as it runs, creates the paper folder and the project rules (`CLAUDE.md` and a two-line `AGENTS.md`), then prints an install receipt (item, version, state) before proving it works with six checks |
 | Question | Research-gap search, FINER scoring, early reviewer attacks, a frozen protocol file |
 | Literature | Database-specific search strings, 20-minute reading routine, theme clustering instead of paper-by-paper summaries |
 | Drafting | IMRAD skeleton with claims per section, evidence-constrained writing, register matching for your language |
