@@ -11,7 +11,7 @@ description: >-
   "帮我搭建论文写作环境". Read this SKILL.md alone first. Independent skill, not affiliated with
   Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.11
+version: 2.0.12
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -142,7 +142,7 @@ failure:**
 ```text
 python3 3.12.16 — python3 -c "import statistics as s; print(round(s.mean([4.0,4.3,4.2])-s.mean([3.9,3.8,3.9]),2))" → 0.3
 python3 3.12.16 — python3 -c "import csv,statistics as s; r=[float(x['score']) for x in csv.DictReader(open('data/scores.csv'))]; print(round(s.mean(r),2))" → 4.28
-python3 3.12.16 — python3 -c "import statistics as s;t=[4.0,4.3,4.2];c=[3.9,3.8,3.9];print('trial',round(s.mean(t),2),'control',round(s.mean(c),2),'diff',round(s.mean(t)-s.mean(c),2))" → trial 4.17 control 3.87 diff 0.3
+python3 3.12.16 — python3 -c "import statistics as s;t=[4.0,4.3,4.2];c=[3.9,3.8,3.9];print('trial',round(s.mean(t),2),'control',round(s.mean(c),2),'trial-control',round(s.mean(t)-s.mean(c),2))" → trial 4.17 control 3.87 trial-control 0.3
 ```
 
 **Three parts, in this order — a missing one is a missing result:**
@@ -150,10 +150,10 @@ python3 3.12.16 — python3 -c "import statistics as s;t=[4.0,4.3,4.2];c=[3.9,3.
 1. **The version is asked first, in the same turn.** `python3 --version` (or `Rscript --version`) runs
    before or beside the analysis and its output is read; a remembered, README-copied or lockfile
    version is `미실행` / `not run`.
-2. **The command is short — 250 characters or fewer, no nested or overlapping quotes — prints one
-   line of stdout, and pastes again verbatim.** Count it and check the quoting before sending; the
-   v2.0.9 first run failed at 329 characters, so a command past that is rewritten, not sent.
-   No `...`, no `<path>` placeholder, no shortening to the script's name, no `| head -3`, no second print.
+2. **The command is short — 250 characters or fewer, no same-quote nesting or backslash-escaped quotes —
+   prints one line of stdout, and pastes again verbatim.** Count it and check the quoting before sending;
+   the v2.0.9 first run failed at 329 characters, so a command past that is rewritten, not sent. No `...`,
+   no `<path>` placeholder, no shortening to the script's name, no `| head -3`, no second print.
 3. **The reply line is one physical line, unbroken** — `<도구> <버전> — <재실행 가능한 실제 실행
    명령> → <표준출력 원문 1줄>`, then `Claude Science 없이 이 기기에서 실행했습니다.` / "Run locally
    on this machine, not in Claude Science." Never the arrow on a second line, never the output
@@ -164,9 +164,9 @@ python3 3.12.16 — python3 -c "import statistics as s;t=[4.0,4.3,4.2];c=[3.9,3.
 
 1. **The version was read in this session.** `python3 --version` (or `Rscript --version`) ran and
    its output was printed. A remembered or README-copied version is not one — mark `미실행` / `not run`.
-2. **The line has the exact shape** `<도구> <버전> — <실제 실행 명령> → <표준출력, 차이 포함>`, on one
-   physical line, with a command of 250 characters or fewer and no nested quotes — the tool and
-   version, the command as it ran, then the printed output with the difference; not the number
+2. **The line has the exact shape** `<도구> <버전> — <실제 실행 명령> → <표준출력, 차이 포함>`, on one physical line, with
+   a command of 250 characters or fewer and no same-quote nesting or backslash-escaped quotes — the tool
+   and version, the command as it ran, then the printed output with the difference; not the number
    alone, not a summary or a paraphrase of the output, and not a command nobody could paste again.
 3. **The local sentence is in the reply**: `Claude Science 없이 이 기기에서 실행했습니다` /
    "Run locally on this machine, not in Claude Science" — one sentence, instruction language.
@@ -786,7 +786,7 @@ are enough to put them in this project rather than in a general folder:
 
 ```markdown
 # Academic Paper Project
-When writing, drafting or verifying a paper here, use the `paper-setup` skill first.
+When writing, drafting, analyzing or verifying a paper here, use the `paper-setup` skill first.
 ```
 
 **If `AGENTS.md` already exists, keep what is in it**: add only the line that is missing, below the
@@ -1370,8 +1370,8 @@ Patterns to recognise in your own draft — these are examples of what to catch,
 - **The local line is one line a reader can re-run.** Version read in this session, a one-line command
   pasted as it was run, and the printed stdout quoted as printed — no break inside the line, no
   restatement in other words, and no command abbreviated down to a script name.
-- **The local command is 250 characters or fewer, with no same-quote nesting or backslash-escaped
-  quotes (`\"…\"`).** A longer command, or one that repeats the same quote twice or escapes it with a
+- **The local command is 250 characters or fewer, with no same-quote nesting or backslash-escaped quotes
+  (`\"…\"`).** A longer command, or one that repeats the same quote twice or escapes it with a
   backslash, is rewritten before it runs; the worked examples stay 100–170 character lines anyone can
   paste.
 - **A completely empty folder is its own state, not a general environment.** No `AGENTS.md` naming an

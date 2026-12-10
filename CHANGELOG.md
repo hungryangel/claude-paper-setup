@@ -1,5 +1,14 @@
 # 변경 기록
 
+## v2.0.12 — 2026-12-10
+
+- **A — `AGENTS.md` 2줄에 `analyzing` 추가**: v2.0.11 Claude 피드백에서, Step 3가 쓰는 `AGENTS.md` 두 줄이 논문을 "쓰고·초안 잡고·검증"하는 일만 말해 이미 쓴 논문을 분석·요약하는 요청에서는 Codex가 이 폴더를 논문 프로젝트로 보지 않을 여지가 남았습니다. 템플릿(789행)을 **`When writing, drafting, analyzing or verifying a paper here, use the `paper-setup` skill first.`** 로 고쳤습니다. 제목 줄(`# Academic Paper Project`)과 기존 `AGENTS.md` 보존·빠진 줄만 덧붙이기·`paper-setup-log.md` 기록 규칙은 그대로입니다.
+- **D — 따옴표 표현 3곳 통일**: 153행(`no nested or overlapping quotes`)과 168행(`no nested quotes`)을 1373행 가드레일과 같은 **`no same-quote nesting or backslash-escaped quotes`** 로 맞췄습니다. v2.0.11이 가드레일 한 곳만 새 이름으로 바꾸고 규칙 두 곳에는 옛 이름을 남겨, 같은 조건이 한 문서 안에서 세 이름으로 불리고 있었습니다. 180행 예산 때문에 예시 괄호 ``(`\"…\"`)`` 는 1373행(가드레일, 정식 정의)에만 두고, 153·168행은 같은 의미의 문구로만 통일했습니다.
+- **D — 그룹 비교 예시 라벨을 `trial-control`로**: 145행 예시의 출력 라벨을 `diff`에서 **`trial-control`** 로 바꿔, 출력만 보고 어느 쪽에서 어느 쪽을 뺀 값인지 알 수 있게 했습니다. 명령은 `python3 -c "import statistics as s;t=[4.0,4.3,4.2];c=[3.9,3.8,3.9];print('trial',round(s.mean(t),2),'control',round(s.mean(c),2),'trial-control',round(s.mean(t)-s.mean(c),2))"` → `trial 4.17 control 3.87 trial-control 0.3`이고 **175자**(166자 → +9자)로 250자 상한 안이며, 이번 세션 `Python 3.12.16`에서 실제로 실행해 stdout을 확인했습니다.
+- 앞부분 규칙 예산 유지: `## What this does, and what it refuses`가 **180행** 그대로입니다(153행·168행은 같은 줄 수로 재배치, 145행은 예시 한 줄). 규칙 세 개의 시작(80행·95행·133행)은 150행 안, 응답 전 3체크 시작(163행)은 165행 안, 라우터는 40행 계약 그대로, `description`은 933자 그대로(1,024자 상한, 여유 91자)입니다.
+- 영향 범위: `paper-setup/SKILL.md`(version 2.0.12·`AGENTS.md` 템플릿 1줄·D 2번 두 곳·3체크 2번·예시 한 줄), 루트 `README.md`·`README.en.md`(zip 이름)·`CHANGELOG.md`. 기밀 게이트 두 문장, `[unverified]`·`not checked` 일곱 상태, §0-1 사전 승인, `paper-wiki` 라이선스 게이트, §8 선언문, Zotero 5상태 영수증, B(빈 서재 두 형식)·C(3선택지·완전 빈 폴더)·A(단계 없는 추천은 질문 1개) 규칙, 250자 상한, `AGENTS.md` 보존 규칙은 문안 그대로입니다.
+- 남은 한계: 이번 릴리스도 문서·설계 검증입니다. 고친 `AGENTS.md` 한 줄을 실제 Codex가 읽고 분석 요청에서 `paper-setup`을 먼저 부르는지, 175자 명령이 다른 셸에서도 같은 stdout을 내는지는 이 저장소에서 재현 측정하지는 않았고, `verify-v2.0.12.py` 구조 검증과 반례로만 확인했습니다.
+
 ## v2.0.11 — 2026-12-10
 
 - **A — 설치 단계에 Codex용 `AGENTS.md` 2줄 생성 추가**: v2.0.10 Codex·Claude 교차 피드백에서, `CLAUDE.md`만 만들면 Codex가 기본으로 읽는 `AGENTS.md`가 없는 폴더에서 프로젝트 규칙이 보이지 않는 점이 남았습니다. Step 3의 작업 폴더 트리(730행)에 `AGENTS.md`를 넣고, `CLAUDE.md` 작성 뒤(784~794행) **`# Academic Paper Project` + `When writing, drafting or verifying a paper here, use the `paper-setup` skill first.`** 두 줄을 쓰도록 했습니다. **이미 `AGENTS.md`가 있으면 기존 내용을 보존**하고 빠진 줄만 아래에 덧붙이며, 문단을 덮어쓰거나 순서를 바꾸지 않습니다. 생성·보완·그대로 둠 중 무엇이었는지 `paper-setup-log.md`에 적습니다. 같은 기준을 빈 폴더 가드레일(1377행)의 `AGENTS.md` 명칭(`Academic Paper Project`)으로 맞추고, `paper-setup/references/setup-wizard.md`의 스모크 테스트에 6번(Codex에서 "which rules apply here?")을 더해 5→6개로 고쳤으며, `paper-setup/README.md`의 설치 설명과 표도 두 규칙 파일을 말하도록 했습니다.
