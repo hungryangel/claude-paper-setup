@@ -25,7 +25,7 @@ names above are the tools it works with.
 | --- | --- |
 | Setup | Detects the OS, reports every install as it runs, creates the paper folder and the project rules (`CLAUDE.md` and a two-line `AGENTS.md`), then prints an install receipt (item, version, state) before proving it works with six checks |
 | Question | Research-gap search, FINER scoring, early reviewer attacks, a frozen protocol file |
-| Literature | Database-specific search strings, 20-minute reading routine, theme clustering instead of paper-by-paper summaries |
+| Literature | Database-specific search strings, a 20-minute reading routine or the five-minute one-page note (`paper-read.md`), theme clustering instead of paper-by-paper summaries |
 | Drafting | IMRAD skeleton with claims per section, evidence-constrained writing, register matching for your language |
 | Submission | Venue profile, reference style mapping, abstract rebuild, declarations, anonymisation, cover letter, pre-submission checklist |
 | Review | Decision-letter parsing, point-by-point table, R-A-C responses in four languages, revision map, editor letter |
@@ -109,6 +109,8 @@ paper-setup/
     ├── prompts.md                    the five-stage copy-paste prompt library
     ├── journal-formatting.md         venue profile, style map, declarations, files
     ├── response-to-reviewers.md      point-by-point table, R-A-C, disagreement scripts
+    ├── zotero-usage.md                put one in, find it again, export refs.bib
+    ├── paper-read.md                one PDF into a one-page note in five minutes, no wizard
     └── citation-verification.md      three-pass verification and reporting
 ```
 

@@ -81,7 +81,7 @@ shows the account). Password and 2FA input are the user's, always.
 ## 2. Zotero → agent bridge (the part that makes the library usable)
 
 ```bash
-uv tool install zotero-mcp-server     # installs the `zotero-mcp` command and `zotero-cli`
+uv tool install zotero-mcp-server==0.18.0     # installs the `zotero-mcp` command and `zotero-cli`
 # if uv is missing:
 #   macOS:   brew install uv
 #   Windows: winget install -e --id astral-sh.uv
@@ -124,9 +124,13 @@ gets "add one paper, then find it", never a three-paper comparison.
 ## 3. arXiv (STEM)
 
 ```bash
-uv tool install arxiv-mcp-server
+uv tool install arxiv-mcp-server==0.8.2
 claude mcp add arxiv -- arxiv-mcp-server
 ```
+
+The version is pinned here as everywhere else: 0.8.2 needs Python 3.11+, and `uv` fetches that
+interpreter itself, so a machine with only 3.9.6 still installs it. `@latest`, an unpinned `uv tool
+install` and `uvx arxiv-mcp-server` all mean "whatever was published that day" — never swap one in.
 
 Verify: *"Search arXiv for <topic> and give me three IDs."* arXiv allows about one request every
 three seconds; on a timeout, wait a minute and narrow the query instead of retrying immediately.
@@ -161,13 +165,19 @@ the result once in Hangul Office before submission to check page breaks and tabl
 | Tool | Install | Use when |
 | --- | --- | --- |
 | superpower-writing (Claude Code plugin) | `claude plugin add superpower-writing` | STEM, LaTeX, claim-first discipline |
-| paper-qa | `uv tool install paper-qa` | Asking questions across a folder of PDFs |
+| paper-qa | `uv tool install paper-qa==2026.8.12` | Asking questions across a folder of PDFs |
 | Better BibTeX (Zotero add-on) | Zotero → Tools → Add-ons → install from file | Stable citation keys, clean BibTeX export |
 | `paper-wiki` | see 5a below | The user wants approved quotes collected into a keyword wiki |
 
 Every row in that table is an install, including `claude plugin add` and `uv tool install`. Run the
 §0-1 gate on each one — source, version, what changes, consent — and skip what the user does not ask
 for instead of installing the set and letting them remove it later.
+
+**A plugin entry carries no version in the command.** `claude plugin add <name>` installs whatever the
+marketplace holds that day, so the gate says that plainly rather than implying a pin: name the
+entry, say it is not a fixed release, and record the version the host reports for it once it is
+installed. A pip or npm example is different and is always written with `==` and an exact version, as
+in the rows above.
 
 ## 5a. paper-wiki — a standard part of this setup, gated by its licence
 
@@ -203,21 +213,23 @@ skipped (python)`. Never install Python on the user's behalf without saying so.
 ```bash
 # macOS / Linux
 cd ~
-git clone https://github.com/keras9496/paper-wiki.git
+git clone --branch v0.7.0 --depth 1 https://github.com/keras9496/paper-wiki.git
 cd paper-wiki
 ```
 
 ```powershell
 # Windows
 cd $env:USERPROFILE
-git clone https://github.com/keras9496/paper-wiki.git
+git clone --branch v0.7.0 --depth 1 https://github.com/keras9496/paper-wiki.git
 cd paper-wiki
 ```
 
-§0-1 gate: a plain `git clone` is **unpinned** — it takes whatever is on the default branch. Check the
-repository address letter by letter against the tool's own page, say which branch and commit you are
-cloning (or check out a release tag), and say what lands where before you run it. The next step runs
-code from that folder, so read `install.sh` / `install.ps1` before running either.
+§0-1 gate: the release tag is pinned here (`v0.7.0`), because a plain `git clone` is **unpinned** — it
+takes whatever is on the default branch. Check the repository address letter by letter against the
+tool's own page, say which tag and commit you are checking out (`git -C paper-wiki rev-parse HEAD`),
+and say what lands where before you run it. A newer release needs its own changelog read first; do not
+silently move this pin. The next step runs code from that folder, so read `install.sh` / `install.ps1`
+before running either.
 
 No git: download the source archive from the tool's own page and unpack it into the same place.
 Moving the folder after installation means installing again — confirm the location once before
@@ -399,7 +411,7 @@ here after its row said `connected` corrects that row.
 | Zotero "not connected" | Local API off | Settings → Advanced → allow communication, restart Zotero |
 | Zotero listed but its tools answer nothing | Registered without `ZOTERO_LOCAL=true`, so it looks for web credentials | `claude mcp remove zotero`, then `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` |
 | Library search returns 0 | Empty library, or wrong collection, or the local API off | `zotero-cli --json get recent --limit 1`: `ok: true` with 0 items is an empty library, not a broken bridge; otherwise name the collection in the question |
-| `zotero-mcp` command missing | Old package name installed | `pip uninstall zotero-mcp`, then `uv tool install zotero-mcp-server` |
+| `zotero-mcp` command missing | Old package name installed | `pip uninstall zotero-mcp`, then `uv tool install zotero-mcp-server==0.18.0` |
 | Drive folder missing after sign-in | Sign-in window closed, sync not chosen | Re-open from the menu bar, choose stream or mirror |
 | `open -a Zotero` fails | App name differs | `open -a /Applications/Zotero.app` |
 | `hwp-mcp` "Failed to connect" | v0.2.0 bin bug or npx cache | `claude mcp remove hwp-mcp`, then `claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0` |

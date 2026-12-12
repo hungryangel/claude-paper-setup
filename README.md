@@ -77,6 +77,7 @@
 - **references/response-to-reviewers.md** — 심사위원 답변과 수정 대응표, 리비전 맵, 에디터 편지, 재투고 체크리스트.
 - **references/prompts.md** — 단계마다 붙여넣는 프롬프트 모음.
 - **references/zotero-usage.md** — Zotero 연결 뒤의 세 단계: 넣기, 다시 찾아 읽기, `refs.bib`로 내보내기.
+- **references/paper-read.md** — 공개 PDF 한 편을 5분 만에 노트 한 장으로: 설치 마법사 없이, 읽기 수단 3단계(호스트 내장 → macOS `osascript` → 버전 고정 `pypdf`), 쪽번호가 붙은 여섯 줄 형식, 저장 전 경로 승인.
 
 ## 설치 (20분)
 
@@ -101,13 +102,27 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### 방법 B — 직접 내려받기
 
-1. [최신 릴리스](https://github.com/hungryangel/claude-paper-setup/releases/latest)에서 `paper-setup-v2.0.12.zip`을 받습니다.
+1. [최신 릴리스](https://github.com/hungryangel/claude-paper-setup/releases/latest)에서 `paper-setup-v2.1.0.zip`을 받습니다.
 2. 압축을 풀어 `paper-setup` 폴더를 아래 위치에 넣습니다.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
 3. Claude Code를 다시 열고 "내 논문 작성 환경 세팅해 줘"라고 말합니다.
 
 처음 세팅은 25~40분, 이미 쓴 원고가 있으면 5분쯤 걸립니다.
+
+### 어느 에이전트에서든 — Claude Code · Codex · Cursor
+
+스킬 본체는 Markdown이고 실행 파일이 없어서, 호스트가 무엇이든 같은 파일로 돕니다.
+
+| 에이전트 | 시작 방법 |
+| --- | --- |
+| Claude Code | `~/.claude/skills/paper-setup`에 두면 폴더 이름으로 잡힙니다. 안 잡히면 `/paper-setup`을 입력하고 같은 말을 하세요 |
+| Codex | 폴더를 원하는 곳에 두고 대화에 `SKILL.md` 경로를 적으면 같은 마법사가 돕니다 |
+| Cursor | 같습니다 — 폴더를 열고 `SKILL.md`를 가리키면 됩니다 |
+
+- 스킬 폴더를 자동으로 찾지 않는 호스트에서도 **경로를 한 번 적어 주면** 설치·설정 단계가 그대로 이어집니다.
+- 프로젝트 폴더에는 `CLAUDE.md`와 `AGENTS.md` 두 규칙 파일이 생기므로, 어느 호스트로 열어도 다음 세션이 같은 규칙을 읽습니다.
+- 세 호스트 모두 **같은 `SKILL.md`·같은 references**를 읽으므로 단계·규칙·표식이 달라지지 않습니다.
 
 설치가 끝나면 마법사가 **무엇이 실제로 설치됐는지** 표로 보여 줍니다 — 항목·버전·상태(설치됨 / 연결됨 / 건너뜀 / 실패)를 한 표로 확인하고, 같은 표가 작업 폴더의 `paper-setup-log.md`에 그대로 남습니다. 빠졌거나 연결되지 않은 항목은 바로 다음 한 수도 함께 알려 줍니다.
 
@@ -138,6 +153,7 @@ Zotero에서 최근에 추가한 논문 한 편을 골라 서지·초록·본문
 | 지금 단계에 맞는 도구가 궁금하다 | `지금 단계에서 쓸 논문 도구 추천해 줘` |
 | 프로포절·연구 공백부터 | `프로포절 뼈대 잡아 줘` · `연구 공백 찾아 줘` |
 | Zotero에 넣은 논문 정리 | `조테로에 논문 넣었어, 요약하고 정리해 줘` |
+| PDF 한 편 읽고 노트 한 장 | `이 PDF 읽고 노트 한 장 만들어 줘` · `read this paper and make a note` |
 | 그림·수치가 원자료와 맞는지 | `논문 그래프 값을 원자료와 대조해 줘` |
 | 인용이 진짜인지 | `인용 맞는지 검증해 줘` (DOI·수치·심사 답변 중 무엇인지 한 번 되물어 봅니다) |
 | 저널 규격에 맞추기 | `이 저널 투고 규격에 맞춰 줘` |
@@ -212,7 +228,7 @@ Claude Code·Codex·Cursor에서 돌고 있을 때 지금 세션의 Claude Scien
 ## 저장소 파일
 
 ```
-paper-setup/          스킬 본체 (SKILL.md + references 7개)
+paper-setup/          스킬 본체 (SKILL.md + references 8개)
 assets/               흐름도 이미지
 legacy/               v1 마법사 (참고용)
 CHANGELOG.md          버전별 변경 기록

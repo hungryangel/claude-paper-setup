@@ -18,6 +18,7 @@ under its own author's licence, and this skill neither redistributes nor warrant
 | `python-hwpx-automation` / `hwpx-plugin` (optional) | `.hwpx` forms, Markdown ↔ HWPX | Apache-2.0 | Allowed |
 | Better BibTeX (optional Zotero add-on) | Stable citation keys | MIT | Allowed |
 | `paper-qa` (optional) | Questions across a folder of PDFs | MIT | Allowed; may need a paid API key, which is the user's decision |
+| `pypdf` (optional, `uv run --with pypdf==7.3.1`) | Page text when the host reader and macOS PDFKit are not available | BSD-3-Clause | Allowed |
 | Claude Code / Codex / Cursor / VS Code | The agent itself | Commercial services | As per their terms |
 
 ## Services the verification stage queries

@@ -24,6 +24,7 @@ table is the routing source for SKILL.md's stage router.
 | The right tool for this stage | 지금 단계에서 쓸 논문 도구 추천해 줘 | Which tool should I use at this stage? | 今の段階で使うべき論文ツールを教えて | 现在这个阶段该用哪个论文工具？ | router — ask one question if the stage is not named |
 | A proposal skeleton, or the gap | 프로포절 뼈대 잡아 줘 · 연구 공백 찾아 줘 | Draft a proposal skeleton · find the research gap | 研究計画書の骨子を作って · 研究のギャップを探して | 帮我搭开题报告框架 · 找出研究空白 | 1 Question |
 | One paper summarised out of Zotero | 조테로에 논문 넣었어, 요약하고 정리해 줘 | I added a paper to Zotero — summarise and organise it | Zoteroに論文を入れたので、要約して整理して | 我把论文放进 Zotero 了，帮我总结并整理 | 2 Literature (`zotero-usage.md`) |
+| One PDF read into a one-page note, no setup | 이 PDF 읽고 노트 한 장 만들어 줘 | Read this paper and make a note | この論文を読んでノートにまとめて | 读这篇论文，做一页笔记 | 2 Literature (`paper-read.md`) |
 | A figure or a number checked against the data | 논문 그래프 값을 원자료와 대조해 줘 | Check my paper's figure against the underlying data | 論文の図の値を元データと照合して | 请把论文图中的数值与原始数据核对 | 3 Data · 5 Verify |
 | Citations checked | 인용 맞는지 검증해 줘 | Check whether these citations are right | 引用が正しいか確認して | 帮我核对引用是否正确 | 5c — ask DOI, number or reviewer point if unsaid |
 | Formatted for a journal | 이 저널 투고 규격에 맞춰 줘 | Format this for the journal's submission rules | この雑誌の投稿規定に合わせて | 按这个期刊的投稿格式排版 | 5a |
@@ -104,6 +105,31 @@ never the order, and never leave the steps for a later message.
 
 Never write 「手順をご案内します」 or "I can guide you" in place of the steps, and never end the reply
 with a route question while the steps are still to come.
+
+## Reading a public PDF — the notice in each language
+
+The user's own unpublished or under-review manuscript is the confidential case above, with the two
+sentences. **A public PDF is not that case**, and it gets one sentence instead — before the file is
+opened, not after the note is written. Say it in the instruction language, one sentence, then read.
+
+| Language | The user gave a path | The user already attached it in this chat |
+| --- | --- | --- |
+| EN | The text and page images of this PDF go to the hosted model provider as I read them. | It is already attached here, so it has already gone to the hosted model provider; reading it changes nothing about that. |
+| KO | 이 PDF의 글과 쪽 그림은 제가 읽는 순간 호스팅 모델 제공자에게 전달됩니다. | 이미 첨부되어 있어 이미 호스팅 모델 제공자에게 전달되었습니다. 여기서 읽는 것이 그 사실을 바꾸지 않습니다. |
+| JA | このPDFの本文とページ画像は、私が読み取った時点でホスト型モデルの提供元に送信されます。 | すでにチャットに添付されているため、すでに提供元に送信されています。ここで読んでもその事実は変わりません。 |
+| ZH | 这份 PDF 的文字与页面图像在我读取的瞬间就会发送给托管模型提供方。 | 它已经附加在聊天中，因此已经发送给托管模型提供方；我在这里读取不会改变这一点。 |
+
+- **One sentence, and it is stated as fact.** It is not a permission request, not a warning banner, and
+  not a question the turn ends on — the read follows in the same reply.
+- **Never say the read stays local** (「この端末内で完結します」, "nothing leaves your machine", "stays on
+  your computer"): a local folder, a local tool and a local PDF do not make the read local.
+- **The attached column is the truth, not a reassurance.** A file the user pasted has already reached
+  the provider; saying "I will now send it" about it is wrong in the other direction.
+- **This sentence never replaces the confidential gate.** If the user says 심사 중 / under review /
+  未発表 / 审稿中, the two sentences of the section above come first, in the same language, and this
+  route stops at 0 external requests.
+- The values read off a page image keep their marker in every language: `[number unverified]` is
+  written as it is, never translated.
 
 ## Section names
 

@@ -79,6 +79,7 @@ A normal AI chat forgets the paper you read yesterday, does not remember what a 
 - **references/response-to-reviewers.md** — reviewer replies and a point-by-point table, the revision map, the editor's letter, the resubmission checklist.
 - **references/prompts.md** — ready-to-paste prompts for each stage.
 - **references/zotero-usage.md** — the three steps after the Zotero connection: put in, find and read, export to `refs.bib`.
+- **references/paper-read.md** — one public PDF into a one-page note in five minutes: no wizard, three reading routes in order (host reader → macOS `osascript` → pinned `pypdf`), six lines each with a page number, and the path approved before anything is written.
 
 ## Install (20 minutes)
 
@@ -103,13 +104,27 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### Method B — download it yourself
 
-1. Grab `paper-setup-v2.0.12.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
+1. Grab `paper-setup-v2.1.0.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
 2. Unzip it and put the `paper-setup` folder here.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
 3. Reopen Claude Code and say "Set up my paper writing environment."
 
 A first setup takes 25–40 minutes; if you already have a manuscript, about 5.
+
+### Any of them — Claude Code · Codex · Cursor
+
+The skill is Markdown with no executable scripts, so the host does not change what it does.
+
+| Agent | How to start |
+| --- | --- |
+| Claude Code | Put it at `~/.claude/skills/paper-setup` and it is picked up by folder name; if not, type `/paper-setup` and repeat the request |
+| Codex | Put the folder anywhere and name the path to `SKILL.md` in the chat — the same wizard runs |
+| Cursor | The same: open the folder and point at `SKILL.md` |
+
+- A host that does not look for a skills folder still works: **naming the path once** carries the setup and every later stage.
+- The project folder gets both rule files, `CLAUDE.md` and `AGENTS.md`, so a later session reads the same rules whichever host opens it.
+- All three hosts read **the same `SKILL.md` and the same references**, so stages, rules and markers do not drift between them.
 
 When the installs finish, the wizard shows you **what is actually there** as one table — item, version, state (installed / connected / skipped / failed) — and the same table is written to `paper-setup-log.md` in your project folder. Anything missing or not connected comes with its one next step.
 
@@ -140,6 +155,7 @@ No slash commands and no special phrasing: say what you are trying to do, and it
 | The tool that fits this stage | `Which tool should I use at this stage?` |
 | A proposal skeleton, or the gap | `Draft a proposal skeleton` · `find the research gap` |
 | The papers you put into Zotero, sorted out | `I added a paper to Zotero — summarise and organise it` |
+| One PDF read into a one-page note | `Read this paper and make a note` · `이 PDF 읽고 노트 한 장 만들어 줘` |
 | A figure or a number checked against the data | `Check my paper's figure against the underlying data` |
 | Whether the citations are real | `Check whether these citations are right` (it asks once whether you mean DOI, numbers or a reviewer point) |
 | Formatted for a journal | `Format this for the journal's submission rules` |
@@ -214,7 +230,7 @@ The skill is MIT and free. You need a Claude Code Pro subscription or higher, an
 ## Repository layout
 
 ```
-paper-setup/          the skill itself (SKILL.md + 7 references)
+paper-setup/          the skill itself (SKILL.md + 8 references)
 assets/               flow diagram images
 legacy/               the v1 wizard (for reference)
 CHANGELOG.md          what changed in each version

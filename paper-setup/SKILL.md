@@ -6,12 +6,12 @@ description: >-
   a Zotero connection, literature review, IMRAD drafting, journal formatting, reviewer response and
   citation verification. Also routes a request to the right stage — question, literature,
   analysis, draft, verification — from plain speech in English, 한국어, 日本語 or 中文; the manuscript
-  in English (SCI/SSCI) or the user's language. Triggers: "which tool should I use at this
-  stage", "check this figure against the data", "この図の値を元データと照合して",
-  "帮我搭建论文写作环境". Read this SKILL.md alone first. Independent skill, not affiliated with
-  Anthropic; text-only, no scripts.
+  in English (SCI/SSCI) or the user's language. Triggers: "which tool should I use at this stage",
+  "check this figure against the data", "この図の値を元データと照合して", "帮我搭建论文写作环境",
+  "read this paper", "이 PDF 읽고 노트", "この論文を読んで", "读这篇论文". Read this SKILL.md alone
+  first. Independent skill, not affiliated with Anthropic; text-only, no scripts.
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
-version: 2.0.12
+version: 2.1.0
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]
 keywords: [논문 작성, 논문 세팅, 투고 규격, 심사위원 답변, 문헌관리, 인용 검증, 論文 執筆, 投稿規定, 査読対応, 文献管理, 引用確認, 论文写作, 期刊格式, 审稿意见回复, 文献管理, 引用核对, paper setup, thesis setup, Zotero MCP, rebuttal]
 use_cases: [Graduate student starting a first thesis, Researcher connecting a Zotero library to an AI agent, Author formatting a manuscript for a specific journal, Author answering reviewer comments after major revision, Lab sharing one reproducible paper template]
@@ -52,7 +52,7 @@ stage is reached through them. Put every request through four steps, in this ord
 
 | The five stages here | Claude Science's four | The first action it offers |
 | --- | --- | --- |
-| 1 Question · 2 Literature | Literature review | one question to freeze, or one paper to read |
+| 1 Question · 2 Literature | Literature review | one question to freeze, or one paper to read → `references/paper-read.md` |
 | 3 Data | Analysis and figures | the analysis plan before open-ended code; a statistic the user named runs at once |
 | 4 Draft | Write-up | one paragraph, with its sources attached |
 | 5 Verify and submit | Review and submission | one claim checked against the original |
@@ -71,6 +71,11 @@ stage is reached through them. Put every request through four steps, in this ord
 - **Skip to the stage that was named.** A finished manuscript goes to Stage 5a, 5b or 5c — the three
   sharing routes and their table are in "Fast path" below; a fresh setup ends with the single action
   in Step 3b.
+- **A PDF to read is its own job, not a setup.** "이 PDF 읽고 노트 한 장" / "read this paper" gets
+  no wizard, no folder and no stage question: one sentence first — its text and page images go to
+  the hosted model provider as they are read (already attached → it already went) — then
+  `references/paper-read.md`. "내 원고·심사 중" is the confidential gate instead (two sentences, 0
+  external lookups); figure/table values stay `[number unverified]`; the note's path is approved before any write.
 
 ## Three rules that hold from the first reply
 
@@ -699,14 +704,15 @@ user signs in. That split is absolute:
   `paperwiki setup --vault <path> --skill`, `paperwiki doctor`. On **2) Yes** or **3) Not sure** it is
   not installed and the log says why. Commands, vault choice and the verification table are in
   `references/setup-wizard.md` §5a.
-- Zotero ↔ agent bridge: `uv tool install zotero-mcp-server`, then
+- Zotero ↔ agent bridge: `uv tool install zotero-mcp-server==0.18.0`, then
   `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp`, after the user enables **Zotero →
   Settings → Advanced → Allow other applications on this computer to communicate with Zotero**. The
   `-e ZOTERO_LOCAL=true` is part of the command, not an extra: the server's default is `false`, so
   without it it looks for web credentials and a local-only library answers with nothing. What to do
   *after* the connection is in `references/zotero-usage.md` — three steps, short enough for the next
   day's session, so nobody re-reads the 420-line install guide to find one paper.
-- arXiv: `uv tool install arxiv-mcp-server` + `claude mcp add arxiv -- arxiv-mcp-server`.
+- arXiv: `uv tool install arxiv-mcp-server==0.8.2` (needs Python 3.11+; `uv` fetches one) +
+  `claude mcp add arxiv -- arxiv-mcp-server`.
 - Hangul: `npx -y hwp-mcp@0.3.0` (Node 20+), or the `hwpx-plugin` on Python 3.10+.
 
 `references/setup-wizard.md` has the exact per-OS command sets, verification questions and the
@@ -891,7 +897,7 @@ Rules the table keeps:
 | Zotero there, bridge not registered | Start Zotero → Settings → Advanced → allow other applications → restart, then `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` |
 | Bridge registered without the environment variable | `claude mcp remove zotero`, then `claude mcp add zotero -e ZOTERO_LOCAL=true -- zotero-mcp` |
 | Bridge registered, no answer | Check the local API toggle again, restart Zotero, then `zotero-cli --json get recent --limit 1` and read its `ok` field; without a shell, call `zotero_get_collections` once |
-| `zotero-cli` not found but the server installed | `uv tool install zotero-mcp-server` again — the CLI and the server ship in the same package |
+| `zotero-cli` not found but the server installed | `uv tool install zotero-mcp-server==0.18.0` again — the CLI and the server ship in the same package |
 | `claude` not on PATH | Open Claude Code from its own app, then `claude mcp list` in that terminal |
 | `paperwiki doctor` not `ok` | Read its failing line; `paperwiki setup --vault <path> --skill` if the vault is unset |
 | Python below 3.10 | Say what is lost (paper-wiki off, the rest works); do not install Python unasked |
