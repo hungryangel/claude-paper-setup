@@ -1,15 +1,13 @@
 ---
 name: paper-setup
 description: >-
-  논문 어디서부터·무슨 도구·논문 도구 추천·조테로·논문 분석·논문 초안·검증해 줘 — 이렇게 말하며 시작하는 한국어 요청에 먼저 쓰는 스킬. 열리면 이 SKILL.md만 먼저 단독으로 열고 `ls`·`rg`·`find`와 묶지 말 것: "논문 어디서부터 시작해?", "무슨 도구를 써야 돼?", "논문 도구 추천해 줘", "조테로에 넣은 논문 정리·요약해 줘", "논문 분석해 줘", "논문 초안 잡아 줘", "인용 맞는지 검증해 줘", "논문 검증", "verify", "check citations".
-  PDF requests: open this skill alone BEFORE the PDF. Private or unpublished: stop for sharing.
-  Public: output the notice as visible text before Read. Save only after a later yes. Sets up project rules,
-  a Zotero connection, literature review, IMRAD drafting, journal formatting, reviewer response and
-  citation verification. Routes tasks in English, 한국어, 日本語 or 中文; the manuscript
-  in English (SCI/SSCI) or the user's language. Triggers: "which tool should I use at this stage",
+  For unpublished, confidential or under-review papers: NO progress preamble or tool. First say in the user's language exactly: External search and DOI lookup are stopped for this manuscript, and its citations stay `not checked`. Files I read, including local PDFs, bibliographic metadata, and anything you paste into this chat, are sent to the hosted model provider.
+  Then ask full text / metadata only / no sharing. Stop. No path implies consent. Never promise local privacy.
+  논문 어디서부터·무슨 도구·논문 도구 추천·조테로·논문 분석·논문 초안·검증해 줘·인용 검증. "verify", "check citations".
+  Read SKILL.md alone before any PDF. No ls, rg or find alongside it. Public PDF: give a visible hosting notice before Read. Preview first, write only after a later yes.
+  Paper setup, Zotero, literature, analysis, IMRAD, submission, review. "which tool should I use at this stage",
   "check this figure against the data", "この図の値を元データと照合して", "帮我搭建论文写作环境",
-  "read this paper", "이 PDF 읽고 노트", "この論文を読んで", "读这篇论文". Read this SKILL.md alone
-  first. Independent skill, not affiliated with Anthropic; text-only, no scripts.
+  "read this paper", "이 PDF 읽고 노트", "この論文を読んで", "读这篇论文".
 summary: A complete, free paper-writing workspace for an AI agent — setup, Zotero, literature review, multilingual drafting, journal formatting, reviewer response and citation verification — in English, Korean, Japanese and Chinese.
 version: 2.1.0
 tags: [academic-writing, thesis, paper, zotero, literature-review, imrad, citation-verification, peer-review, journal-submission, response-to-reviewers, research, multilingual]

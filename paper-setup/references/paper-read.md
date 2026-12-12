@@ -55,7 +55,7 @@ time or a download, and the note records which one ran.
 | --- | --- | --- | --- | --- |
 | 1 | the host's own PDF reading | nothing | page text **and** the page image | always try first |
 | 2 | `osascript -l JavaScript` (PDFKit) | macOS | page text | route 1 unavailable or text-only is enough |
-| 3 | `uv run --with pypdf==7.3.1` | `uv`; no system Python | page text | Windows/Linux, or when 1 and 2 both fail |
+| 3 | `uv run --with pypdf==7.3.1` | `uv` with available Python ≥3.10 | page text | Windows/Linux, or when 1 and 2 both fail |
 | 4 | none of them | — | — | tell the user which pages to look at, mark `미실행` / `not run` |
 
 Use absolute paths as arguments, never splice a filename into source code. Each call takes
@@ -85,13 +85,16 @@ JXA
 ```
 
 ```bash
-uv run --with pypdf==7.3.1 python3 - "/abs/path.pdf" 1 20 <<'PY'
+uv run --with pypdf==7.3.1 --no-python-downloads --python '>=3.10' python3 - "/abs/path.pdf" 1 20 <<'PY'
 import sys
 from pypdf import PdfReader
 from pypdf.errors import DependencyError, PdfReadError
 
 path, first, last = sys.argv[1:]
-start, end = int(first), int(last)
+try:
+    start, end = int(first), int(last)
+except ValueError:
+    sys.exit("PDF_RANGE")
 try:
     reader = PdfReader(path)
     if reader.is_encrypted:
@@ -108,7 +111,8 @@ except (OSError, PdfReadError):
 PY
 ```
 
-On nonzero exit, stop and report the cause. For encrypted or unsupported encryption, never
+On nonzero exit, stop and report the cause. If no compatible interpreter is available,
+report `not run` and use route 4. Never install a Python interpreter automatically. For encrypted or unsupported encryption, never
 request a password or install crypto packages. For an unreadable path ask for a corrected
 path. For an invalid range request valid page numbers. `[NO_TEXT]` means only that page
 has no extractable text. Report its page number, skip its unsupported claims and never

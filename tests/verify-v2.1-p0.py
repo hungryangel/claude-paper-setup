@@ -151,6 +151,9 @@ def run_checks(repo: Repo) -> None:
               any(line.startswith(f"| {lang} | {opening}") and "not checked" in line
                   and line.count("。" if lang in ("JA", "ZH") else ".") == 2
                   for line in private.splitlines()), "")
+    check("private opening available before skill load",
+          "External search and DOI lookup are stopped" in repo.description and
+          "sent to the hosted model provider." in repo.description, "")
     check("public notice before any Read",
           "before calling Read" in router and "send it NOW before the next tool call" in repo.paper_read, "")
     check("public preview stops until later approval",
@@ -268,6 +271,10 @@ def run_checks(repo: Repo) -> None:
         stop = "throw Error" if name == "PDFKit" else "sys.exit"
         check(f"{name}: explicit failures",
               all(f'{stop}("PDF_{cause}")' in code for cause in ("UNREADABLE", "ENCRYPTED", "RANGE")), "")
+
+    check("pypdf: require supported local Python and reject noninteger ranges",
+          "--no-python-downloads --python '>=3.10'" in pr and
+          'except ValueError: sys.exit("PDF_RANGE")' in pr_flat, "")
 
     # 7. languages.md reading notice ---------------------------------------
     lang = repo.languages
