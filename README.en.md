@@ -79,7 +79,7 @@ A normal AI chat forgets the paper you read yesterday, does not remember what a 
 - **references/response-to-reviewers.md** — reviewer replies and a point-by-point table, the revision map, the editor's letter, the resubmission checklist.
 - **references/prompts.md** — ready-to-paste prompts for each stage.
 - **references/zotero-usage.md** — the three steps after the Zotero connection: put in, find and read, export to `refs.bib`.
-- **references/paper-read.md** — one public PDF into a one-page note in five minutes: no wizard, three reading routes in order (host reader → macOS `osascript` → pinned `pypdf`), six lines each with a page number, and the path approved before anything is written.
+- **references/paper-read.md** — one public PDF into a one-page note (five-minute target): no wizard, three reading routes in order (host reader → macOS `osascript` → pinned `pypdf`), six lines each with a page number, and the path approved before anything is written.
 
 ## Install (20 minutes)
 

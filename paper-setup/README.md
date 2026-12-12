@@ -110,7 +110,7 @@ paper-setup/
     ├── journal-formatting.md         venue profile, style map, declarations, files
     ├── response-to-reviewers.md      point-by-point table, R-A-C, disagreement scripts
     ├── zotero-usage.md                put one in, find it again, export refs.bib
-    ├── paper-read.md                one PDF into a one-page note in five minutes, no wizard
+    ├── paper-read.md                one PDF into a one-page note (five-minute target), no wizard
     └── citation-verification.md      three-pass verification and reporting
 ```
 

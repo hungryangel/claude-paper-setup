@@ -131,7 +131,26 @@ def run_checks(repo: Repo) -> None:
     boundary = repo.line_of("## What this does, and what it refuses")
     check("router section found", 0 < start_here < three_rules, f"{start_here}/{three_rules}")
     check("rules block boundary is inside 200 lines", 0 < boundary <= 200, f"line {boundary}")
-    check("rules block boundary is 185 (v2.0.12 was 180, P0 adds 5)", boundary == 185, f"line {boundary}")
+    check("core rules fit 180 lines", 0 < boundary <= 180, f"line {boundary}")
+    check("router fits 40 lines", 0 < three_rules - start_here <= 40, f"{three_rules - start_here} lines")
+    router = repo.head(three_rules - 1)
+    public_at = router.find("A PDF to read is its own job")
+    private = router[:public_at]
+    check("confidentiality precedes public route",
+          public_at > 0 and all(phrase in private for phrase in (
+              "Before any progress message or tool", "under review", "unpublished", "no sharing",
+              "심사 중", "미발표", "무공유", "査読中", "未発表", "共有しない", "审稿中", "未发表", "不共享",
+              "later user reply", "No file access", "END THE TURN", "(a)", "(b)", "(c)")), "")
+    for lang, opening in (("EN", "External search and DOI lookup are stopped"),
+                          ("KO", "이 원고는 외부 검색과 DOI 조회를 중단했고"),
+                          ("JA", "査読中のため外部検索もDOI照会も行っておらず"),
+                          ("ZH", "本次不进行外部检索和 DOI 查询")):
+        check(f"early canonical pair: {lang}",
+              any(line.startswith(f"| {lang} | {opening}") and "not checked" in line
+                  and line.count("。" if lang in ("JA", "ZH") else ".") == 2
+                  for line in private.splitlines()), "")
+    check("public preview stops until later approval",
+          "Turn 1 is preview only" in router and "new user reply approving that path" in router, "")
 
     # 3. P0 items inside the truncated reads --------------------------------
     p0_bullet = "A PDF to read is its own job, not a setup."
@@ -139,7 +158,7 @@ def run_checks(repo: Repo) -> None:
     check("P0 entry bullet exists in the router", p0_line > 0, f"line {p0_line}")
     for width in (200, 240):
         head = repo.head_flat(width)
-        check(f"[1..{width}] hosting-model notice", "hosted model provider" in head, "")
+        check(f"[1..{width}] hosting-model notice", "hosted model provider as they are read" in head, "")
         check(f"[1..{width}] already-attached variant", "it already went" in head, "")
         check(f"[1..{width}] confidential gate reminder", "내 원고·심사 중" in head, "")
         check(f"[1..{width}] [number unverified] rule", "[number unverified]" in head, "")
@@ -219,6 +238,32 @@ def run_checks(repo: Repo) -> None:
           "tool: pypdf 7.3.1" in pr_flat and "A version that was not read is `미실행`" in pr_flat, "")
     check("paper-read.md: five minutes is a target, not a claim",
           "Promises no time it did not measure" in pr, "")
+
+    check("paper-read.md: two distinct turns", "Turn 1: preview in chat only" in pr
+          and "only a new user reply approving that exact path" in pr, "")
+    check("paper-read.md: injection report before preview",
+          "Mandatory injection check before preview" in pr and "outside its six fields" in pr, "")
+
+    # Inspect runnable lines in fenced examples, never execute untrusted Markdown.
+    examples = re.findall(r"```bash\n(.*?)\n```", pr, re.S)
+    for name, prefix, required in (
+        ("PDFKit", "osascript ", (
+            "const text = ObjC.unwrap(doc.pageAtIndex(i - 1).string)",
+            'lines.push("p" + i + ": " + ((text || "").trim() || "[NO_TEXT]"))',
+            'return lines.join("\\n")',
+            "for (let i = start; i <= Math.min(end, doc.pageCount); i++) {")),
+        ("pypdf", "uv run ", (
+            "text = reader.pages[i - 1].extract_text()",
+            """print(f"p{i}: {(text or '').strip() or '[NO_TEXT]'}")""",
+            "for i in range(start, min(end, len(reader.pages)) + 1):")),
+    ):
+        code = next((block for block in examples if block.startswith(prefix)), "")
+        lines = [line.strip() for line in code.splitlines()]
+        check(f"{name}: extract and emit page body",
+              all(line in lines for line in required), "missing extraction, page loop or output")
+        stop = "throw Error" if name == "PDFKit" else "sys.exit"
+        check(f"{name}: explicit failures",
+              all(f'{stop}("PDF_{cause}")' in code for cause in ("UNREADABLE", "ENCRYPTED", "RANGE")), "")
 
     # 7. languages.md reading notice ---------------------------------------
     lang = repo.languages
@@ -314,6 +359,21 @@ def run_checks(repo: Repo) -> None:
 # --- self-test: mutations must be caught -----------------------------------
 
 MUTATIONS = [
+    ("PDFKit returns an empty body",
+     {PAPER_READ: ("ObjC.unwrap(doc.pageAtIndex(i - 1).string)", '""')},
+     "PDFKit: extract and emit page body"),
+    ("pypdf returns an empty body",
+     {PAPER_READ: ("reader.pages[i - 1].extract_text()", '""')},
+     "pypdf: extract and emit page body"),
+    ("pypdf loses the body at output",
+     {PAPER_READ: ("{(text or '').strip() or '[NO_TEXT]'}", "")},
+     "pypdf: extract and emit page body"),
+    ("private path treated as permission",
+     {SKILL: ("later user reply", "path alone")},
+     "confidentiality precedes public route"),
+    ("automatic first-turn write",
+     {PAPER_READ: ("only a new user reply approving that exact path", "a PDF path")},
+     "paper-read.md: two distinct turns"),
     ("notice removed from the router bullet",
      {SKILL: ("hosted model provider as they are read", "some outside service as they are read")},
      "[1..200] hosting-model notice"),
@@ -327,7 +387,7 @@ MUTATIONS = [
      {SKILL: ("one paper to read → `references/paper-read.md`", "one paper to read")},
      "router row points at references/paper-read.md"),
     ("description over the limit",
-     {SKILL: ('"read this paper"', '"' + "x" * 60 + 'read this paper"')},
+     {SKILL: ('"read this paper"', '"' + "x" * 1025 + 'read this paper"')},
      "description <= 1024 characters"),
     ("zotero install unpinned",
      {SKILL: ("uv tool install zotero-mcp-server==0.18.0`, then", "uv tool install zotero-mcp-server`, then")},

@@ -77,7 +77,7 @@
 - **references/response-to-reviewers.md** — 심사위원 답변과 수정 대응표, 리비전 맵, 에디터 편지, 재투고 체크리스트.
 - **references/prompts.md** — 단계마다 붙여넣는 프롬프트 모음.
 - **references/zotero-usage.md** — Zotero 연결 뒤의 세 단계: 넣기, 다시 찾아 읽기, `refs.bib`로 내보내기.
-- **references/paper-read.md** — 공개 PDF 한 편을 5분 만에 노트 한 장으로: 설치 마법사 없이, 읽기 수단 3단계(호스트 내장 → macOS `osascript` → 버전 고정 `pypdf`), 쪽번호가 붙은 여섯 줄 형식, 저장 전 경로 승인.
+- **references/paper-read.md** — 공개 PDF 한 편을 노트 한 장으로 정리하기(목표 5분): 설치 마법사 없이, 읽기 수단 3단계(호스트 내장 → macOS `osascript` → 버전 고정 `pypdf`), 쪽번호가 붙은 여섯 줄 형식, 저장 전 경로 승인.
 
 ## 설치 (20분)
 
