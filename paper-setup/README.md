@@ -22,7 +22,7 @@ names above are the tools it works with.
 ## Before using private material
 
 Initialize the project before adding private files. Check the wizard receipt for both
-`AGENTS.md` and `CLAUDE.md`. Their first two lines must match. In a fresh session in that
+`AGENTS.md` and `CLAUDE.md`. Their first two lines must match and include all four notices. In a fresh session in that
 project, test with a synthetic PDF. Expect the fixed notice and a choice of full text,
 approved metadata only or no sharing before even a file listing or attribute check.
 Installing only the skill does not create these project files.

@@ -727,13 +727,15 @@ paper-project/
 ### Shared startup rules — required even when all installs were skipped
 
 Create the same two-line header in both `AGENTS.md` and `CLAUDE.md` at the project root.
-Resolve `{private opening}` once by copying the two sentences **verbatim** from the Start here
-table for the instruction language (EN/KO/JA/ZH). Preserve punctuation and inline code.
+Replace `{private opening}` with **all four** Start here pairs, regardless of setup language.
+Read the four table rows, take the language code and verbatim text without outer spaces,
+join each code to its text with `: `, then join the results with ` | ` in EN, KO, JA, ZH order.
+Preserve punctuation and inline code. This makes each notice available before skill loading.
 Keep the rest of the header literal. Never leave the placeholder or wrap line 2.
 
 ```markdown
 # Academic Paper Project
-For unpublished, internal, confidential or under-review work, start the first visible message before any plan or tool with this exact notice: {private opening} If the request language differs, copy its Start here pair from `paper-setup` instead. Offer (a) full text, (b) approved metadata only, no PDF or excerpts, (c) no sharing, no input or results. Stop for a later explicit choice. A path is not consent. Before consent forbid listings and metadata (ls, stat, file, pdfinfo), reading, external lookup and writing. Only (a) permits opening the manuscript. Never promise local-only processing. Use `paper-setup` for writing, drafting, analyzing or verifying papers. Warn before public PDF access too.
+For unpublished, internal, confidential or under-review work, start the first visible message before any plan or tool with the exact two sentences for the original request language. Copy only that pair without its label. Never translate or paraphrase. {private opening} Offer (a) full text, (b) approved metadata only, no PDF or excerpts, (c) no sharing, no input or results. Stop for a later explicit choice. A path is not consent. Before consent forbid listings and metadata (ls, stat, file, pdfinfo), reading, external lookup and writing. Only (a) permits opening the manuscript. Never promise local-only processing. Use `paper-setup` for writing, drafting, analyzing or verifying papers. Warn before public PDF access too.
 ```
 
 For a new project, `AGENTS.md` consists of just those two lines. Start `CLAUDE.md` with the

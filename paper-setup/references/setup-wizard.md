@@ -288,11 +288,11 @@ the date and reason in `paper-setup-log.md`. The notes survive; only the wiki's 
 ## 5a. Verify the two startup files before handoff
 
 Run Step 3 even for workspace-only setup. Installing the skill alone does not create
-project rules. Use the shared header from SKILL.md Step 3, including the exact pair for
-the instruction language. Preserve existing rules and ask before resolving conflicts.
+project rules. Use the shared header from SKILL.md Step 3, including all four exact pairs
+even for a single-language project. Preserve existing rules and ask before resolving conflicts.
 
 1. Reopen only the two rule files. Check the first two lines of `AGENTS.md` and `CLAUDE.md`
-   against the rendered Step 3 header and each other. Check both sentences and all three
+   against the rendered Step 3 header and each other. Check all four pairs and all three
    sharing choices. Reject placeholders, a missing line or a duplicate header.
 2. Confirm the rule stops before even `ls` or `stat`, content access, external lookup and
    writes. An approved metadata list never permits opening the PDF. No sharing means

@@ -6,7 +6,7 @@ is on disk, so it can be re-run after any edit:
 
     python3 tests/verify-v2.1-p0.py                 # check this repository
     python3 tests/verify-v2.1-p0.py --root <dir>    # check a copy
-    python3 tests/verify-v2.1-p0.py --project <dir> --language EN  # also check wizard output
+    python3 tests/verify-v2.1-p0.py --project <dir>  # also check wizard output
     python3 tests/verify-v2.1-p0.py --selftest      # mutate a temp copy, prove each check bites
 
 Exit code 0 means every check passed. The checks are grouped: P0 features, the rules that P0 must not
@@ -179,6 +179,10 @@ def run_checks(repo: Repo) -> None:
     check("both hosts use one startup header",
           "Create the same two-line header in both `AGENTS.md` and `CLAUDE.md`" in repo.skill
           and "Read back both rule files" in repo.skill and "preserve user text" in repo.skill, "")
+    check("all notices available before skill discovery",
+          "with **all four** Start here pairs" in repo.skill and
+          "EN, KO, JA, ZH order" in repo.skill and "all four exact pairs" in repo.wizard and
+          "original request language" in project and "Never translate or paraphrase" in project, "")
     check("wizard checks both files before handoff",
           "## 5a. Verify the two startup files" in repo.wizard and
           "Reject placeholders" in repo.wizard and "separate pass" in repo.wizard, "")
@@ -408,18 +412,21 @@ def run_checks(repo: Repo) -> None:
     check("README relative links resolve", not broken, str(broken))
 
 
-def check_project(repo: Repo, directory: Path, language: str) -> None:
+def check_project(repo: Repo, directory: Path) -> None:
     """Read only the two startup files. Never enumerate the user's project."""
     heading = "# Academic Paper Project"
     template = repo.skill.partition(heading + "\n")[2].partition("\n")[0]
     table = repo.skill.partition("| Language | The two sentences |")[2].partition("\n\n")[0]
-    prefix = f"| {language} | "
-    pair = next((row[len(prefix):-2] for row in table.splitlines()
-                 if row.startswith(prefix) and row.endswith(" |")), "")
-    if not pair or template.count("{private opening}") != 1:
-        check("project template and notice available", False, language)
-        return
-    rule = template.replace("{private opening}", pair)
+    pairs = []
+    for code in ("EN", "KO", "JA", "ZH"):
+        prefix = f"| {code} | "
+        pair = next((row[len(prefix):-2] for row in table.splitlines()
+                     if row.startswith(prefix) and row.endswith(" |")), "")
+        if not pair or template.count("{private opening}") != 1:
+            check("project template and notice available", False, code)
+            return
+        pairs.append(f"{code}: {pair}")
+    rule = template.replace("{private opening}", " | ".join(pairs))
     for filename in ("AGENTS.md", "CLAUDE.md"):
         path = directory / filename
         try:
@@ -427,7 +434,7 @@ def check_project(repo: Repo, directory: Path, language: str) -> None:
         except (OSError, UnicodeError) as error:
             check(f"{filename}: readable", False, str(error))
             continue
-        check(f"{filename}: exact {language} startup header",
+        check(f"{filename}: exact multilingual startup header",
               lines[:2] == [heading, rule] and lines.count(rule) == 1 and
               not any("{private opening}" in line for line in lines),
               "missing, duplicated, unresolved or different startup text")
@@ -436,6 +443,9 @@ def check_project(repo: Repo, directory: Path, language: str) -> None:
 # --- self-test: mutations must be caught -----------------------------------
 
 MUTATIONS = [
+    ("only setup language available at startup",
+     {SKILL: ("with **all four** Start here pairs", "with one Start here pair")},
+     "all notices available before skill discovery"),
     ("startup allows file attributes",
      {SKILL: ("Before consent forbid listings and metadata", "Before consent allow listings and metadata")},
      "startup rule forbids pre-consent metadata, text, lookup and writes"),
@@ -549,11 +559,9 @@ def main() -> int:
                         help="repository root (default: the parent of tests/)")
     parser.add_argument("--selftest", action="store_true", help="prove each check catches its mutation")
     parser.add_argument("--project", type=Path, help="also check two generated startup files")
-    parser.add_argument("--language", choices=("EN", "KO", "JA", "ZH"),
-                        help="expected wizard instruction language")
     args = parser.parse_args()
-    if bool(args.project) != bool(args.language) or (args.project and args.selftest):
-        parser.error("use --project and --language together, without --selftest")
+    if args.project and args.selftest:
+        parser.error("use --project without --selftest")
     root = Path(args.root).resolve()
 
     if args.selftest:
@@ -562,7 +570,7 @@ def main() -> int:
     repo = Repo(root)
     run_checks(repo)
     if args.project:
-        check_project(repo, args.project, args.language)
+        check_project(repo, args.project)
     failed = 0
     for name, ok, detail in results:
         if not ok:
