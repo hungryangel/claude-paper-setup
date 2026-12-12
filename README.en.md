@@ -223,3 +223,5 @@ CHANGELOG.md          what changed in each version
 ## License
 
 MIT. Change it for yourself, use it at work — just remember that you're responsible for what this tool helps you produce.
+
+<sub>*P.S. There is a [doodle](docs/figure-1.html) hidden in the margin of the manuscript.*</sub>

@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 1 — Manuscript draft (no. 3)</title>
+<meta name="description" content="Manuscript draft. Figure 1: cumulative submission effort under reviewer uncertainty.">
+<style>
+  :root{
+    --ink:#1d1b18;
+    --ink-soft:#4b463d;
+    --ink-faint:#7c766a;
+    --paper:#fffefb;
+    --paper-edge:#e9e5da;
+    --desk:#c9c5bb;
+    --rule:#d9d4c8;
+    --red:#b3261e;
+    --red-soft:#c8534b;
+    --serif:"Latin Modern Roman","Computer Modern","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --mono:"Latin Modern Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100%;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 50% -8%, #e7e3da 0%, rgba(231,227,218,0) 62%),
+      linear-gradient(180deg,#cdc9bf 0%, var(--desk) 40%, #c4c0b6 100%);
+    font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important}
+
+  .sheet{
+    position:relative;
+    width:min(940px, calc(100% - 28px));
+    margin:34px auto 56px;
+    padding:clamp(20px,3.4vw,54px) clamp(16px,4.4vw,72px) clamp(18px,2.6vw,34px);
+    background:var(--paper);
+    border-radius:2px;
+    box-shadow:0 1px 0 #fff inset, 0 20px 44px -24px rgba(20,18,14,.62), 0 2px 3px rgba(20,18,14,.10);
+    font-size:clamp(15px, .34vw + 12.6px, 17px);
+    line-height:1.66;
+  }
+  .runhead{
+    display:flex; justify-content:space-between; gap:12px;
+    font-size:.72em; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-faint); border-bottom:1px solid var(--rule); padding-bottom:.5em;
+    font-variant:small-caps;
+  }
+  .runhead span:last-child{text-transform:none; letter-spacing:.02em; font-variant:normal; font-family:var(--mono)}
+  .doi-line{font-family:var(--mono); font-size:.66em; color:var(--ink-faint); margin:.7em 0 0; letter-spacing:.01em}
+
+  .title{
+    font-size:1.42em; line-height:1.32; text-align:center; font-weight:700;
+    margin:1.5em auto .5em; max-width:30em; text-wrap:balance;
+  }
+  .authors{text-align:center; font-size:.92em; margin:.1em 0 .2em}
+  .authors sup{font-size:.72em}
+  .affil{text-align:center; font-size:.78em; color:var(--ink-soft); font-style:italic; margin:.35em 0 1.1em}
+  .abstract{
+    margin:1.4em auto .4em; max-width:34em; font-size:.92em; line-height:1.62;
+    padding:.9em 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  }
+  .abstract .lbl{font-variant:small-caps; letter-spacing:.08em; font-weight:700; margin-right:.5em}
+  h2{
+    font-size:1.02em; font-weight:700; margin:1.9em 0 .55em; letter-spacing:.005em;
+  }
+  h3{font-size:.96em; font-weight:700; font-style:italic; margin:1.3em 0 .4em}
+  p{margin:0 0 .85em; text-align:justify; hyphens:auto}
+  p.noindent{margin-top:.2em}
+  .eq{font-style:italic; text-align:center; margin:.9em 0 1em; letter-spacing:.01em}
+  .eq .num{font-style:normal; float:right; color:var(--ink-soft)}
+  .figure-note{font-size:.82em; color:var(--ink-soft)}
+
+  /* ---------- the figure ---------- */
+  .fig{margin:1.5em 0 1.4em}
+  .frame{
+    position:relative; width:100%; aspect-ratio:15 / 9;
+    background:#fffdf6; border:1px solid var(--rule);
+    box-shadow:inset 0 0 0 1px rgba(28,26,22,.035), 0 1px 0 #fff;
+    overflow:hidden; border-radius:1px;
+    touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+    cursor:grab;
+  }
+  .frame.pushing{cursor:grabbing}
+  .frame canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .figcap{font-size:.84em; line-height:1.55; margin:.6em .2em 0; color:var(--ink-soft); text-align:justify}
+  .figcap b{color:var(--ink)}
+
+  .hud{position:absolute; inset:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; z-index:3}
+  .hud-top{display:flex; align-items:center; gap:10px; padding:8px 10px 0}
+  .hud-bottom{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; padding:0 10px 9px; flex-wrap:wrap}
+  .hud button{pointer-events:auto}
+
+  .cup{color:#3a352d; display:flex; align-items:center; flex:0 0 auto; filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+  .cup svg{display:block}
+  .meter{flex:1 1 auto; min-width:70px; padding:0 2px}
+  .track{position:relative; height:7px; border-bottom:1px solid #bdb6a6; background:
+     repeating-linear-gradient(90deg, rgba(120,112,98,.42) 0 1px, transparent 1px 10%) bottom / 100% 4px no-repeat;}
+  .track .fill{position:absolute; left:0; bottom:0; height:6px; width:0%;
+     background:linear-gradient(180deg, rgba(60,54,44,.85), rgba(90,82,68,.75));
+     border-radius:1px 0 0 0; transition:width .08s linear}
+  .score{font-family:var(--mono); font-size:12.5px; letter-spacing:.02em; color:#2a2620; min-width:4.2ch; text-align:right; font-variant-numeric:tabular-nums}
+  .score::after{content:"/1000"; font-size:.72em; color:#8c8578; margin-left:1px}
+  .rej{font-size:13px; color:var(--red); letter-spacing:.02em; font-family:var(--mono); white-space:nowrap}
+  .rej b{font-weight:700}
+  .rej .x{opacity:.75; margin-right:1px}
+  .rej.bump{animation:bump .45s ease}
+  @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(-6deg)}100%{transform:scale(1)}}
+
+  .iconbtn{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:var(--serif); font-size:11.5px; line-height:1; letter-spacing:.01em;
+    color:#4c463c; background:rgba(255,253,246,.9);
+    border:1px solid #cdc6b6; border-radius:3px; padding:5px 7px 5px 6px;
+    cursor:pointer; white-space:nowrap; box-shadow:0 1px 0 rgba(255,255,255,.7) inset;
+  }
+  .iconbtn:hover{color:#221f1a; border-color:#a89f8c; background:#fffef9}
+  .iconbtn:active{transform:translateY(1px)}
+  .iconbtn:focus-visible{outline:1.5px solid #6b6252; outline-offset:1px}
+  .iconbtn svg{display:block; opacity:.85}
+  .iconbtn .gh-short{display:none}
+  .iconbtn.mute{font-size:11px; padding:5px 6px}
+  .iconbtn.mute svg{width:15px; height:15px}
+
+  .hint{
+    position:absolute; left:50%; bottom:46px; transform:translateX(-50%);
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:#6e675a;
+    background:rgba(255,253,246,.82); padding:3px 7px; border-radius:2px;
+    pointer-events:none; transition:opacity .8s ease; text-align:center; white-space:nowrap;
+  }
+  .hint.gone{opacity:0}
+
+  .toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%, 12px);
+    background:#26231e; color:#fdfbf4; font-size:12.5px; font-family:var(--mono);
+    padding:8px 13px; border-radius:3px; opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease; z-index:80; max-width:88vw; text-align:center;
+  }
+  .toast.on{opacity:.95; transform:translate(-50%,0)}
+
+  .pagefoot{
+    display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+    margin-top:2.4em; padding-top:.7em; border-top:1px solid var(--rule);
+    font-size:.7em; color:var(--ink-faint);
+  }
+  .pagefoot .pno{font-family:var(--mono); letter-spacing:.06em}
+  .credit{font-size:.64em; color:#9b9484; text-align:right}
+  .credit a{color:#8a8373; text-decoration:none; border-bottom:1px dotted #b6ae9c}
+  .credit a:hover{color:#5d5648}
+
+  /* ---------- boss page ---------- */
+  #boss .sheet{margin-top:34px}
+  #boss .sheet + .sheet{margin-top:22px}
+  .eschip{
+    position:fixed; right:14px; bottom:14px; z-index:60;
+    font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:#8a8374;
+    background:rgba(255,254,248,.94); border:1px solid #d2cbbb; border-radius:3px;
+    padding:4px 7px; cursor:pointer; opacity:.5; transition:opacity .2s;
+    box-shadow:0 1px 0 #fff inset, 0 2px 6px -3px rgba(0,0,0,.35);
+  }
+  .eschip:hover{opacity:.95}
+  .refs{font-size:.82em; padding-left:1.6em}
+  .refs li{margin:.35em 0; overflow-wrap:anywhere}
+  table.tb{width:100%; border-collapse:collapse; margin:.8em 0 1.2em; font-size:.82em}
+  table.tb caption{caption-side:top; text-align:left; font-size:.95em; margin-bottom:.4em; color:var(--ink)}
+  table.tb th,table.tb td{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:.32em .5em; text-align:left; vertical-align:top}
+  table.tb th{font-weight:700; font-variant:small-caps; letter-spacing:.03em}
+  table.tb td.n{font-family:var(--mono); text-align:right; font-variant-numeric:tabular-nums}
+  .fn{font-size:.78em; color:var(--ink-soft); border-top:1px solid var(--rule); padding-top:.5em; margin-top:1.2em}
+
+  /* ---------- record card ---------- */
+  #recordCard{
+    position:fixed; inset:0; z-index:70; display:grid; place-items:center; padding:18px;
+    background:radial-gradient(120% 90% at 50% 10%, rgba(30,28,24,.42), rgba(24,22,19,.62));
+    backdrop-filter:blur(1.5px);
+  }
+  .rcard{
+    width:min(430px, 100%); background:var(--paper); padding:26px 24px 18px;
+    box-shadow:0 24px 60px -26px rgba(0,0,0,.7), 0 2px 4px rgba(0,0,0,.16);
+    border:1px solid #e3ddcf; border-radius:2px; position:relative;
+    transform:rotate(-.5deg);
+  }
+  .rcard::before{
+    content:""; position:absolute; inset:6px; border:1px dashed rgba(179,38,30,.42); pointer-events:none; border-radius:1px;
+  }
+  .rstamp{
+    position:absolute; right:14px; top:12px; transform:rotate(9deg);
+    border:1.5px solid rgba(179,38,30,.55); color:rgba(179,38,30,.72);
+    font-family:var(--mono); font-size:10px; letter-spacing:.16em; padding:2px 5px; border-radius:2px; opacity:.9;
+  }
+  .rtitle{font-size:1.2em; font-weight:700; letter-spacing:.01em}
+  .rtitle span{display:block; font-weight:400; font-size:.62em; letter-spacing:.03em; color:var(--ink-faint); margin-top:.25em; font-family:var(--mono); text-transform:uppercase}
+  .rrows{margin:1.1em 0 1.2em; border-top:1px solid var(--rule)}
+  .rrow{display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding:.5em 0; border-bottom:1px solid var(--rule)}
+  .rk{font-size:.82em; color:var(--ink-soft); letter-spacing:.03em}
+  .rv{font-family:var(--mono); font-size:1.02em; font-variant-numeric:tabular-nums}
+  .rv b{font-weight:700}
+  .rv small{font-size:.68em; color:var(--ink-faint); margin-left:2px}
+  .rbtn{
+    width:100%; padding:10px 12px; font-family:var(--serif); font-size:.92em; letter-spacing:.02em;
+    color:#fdfbf4; background:#2b2721; border:none; border-radius:2px; cursor:pointer;
+  }
+  .rbtn:hover{background:#3a352c}
+  .rfoot{margin-top:.9em; font-size:.62em; color:#a29a89; text-align:center}
+  .rfoot a{color:#8d8574}
+
+  @media (max-width:560px){
+    .sheet{border-radius:1px; margin:12px auto 30px; width:calc(100% - 16px)}
+    .title{font-size:1.24em}
+    .hud-top{gap:7px; padding:6px 7px 0}
+    .hud-bottom{padding:0 7px 7px; gap:6px}
+    .iconbtn{font-size:10.5px; padding:4px 6px}
+    .iconbtn .gh-long{display:none}
+    .iconbtn .gh-short{display:inline}
+    .hint{bottom:42px; font-size:9.5px}
+    .score{font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rej.bump{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ page 1: manuscript with Figure 1 ============ -->
+<div class="sheet" id="sheet">
+  <div class="runhead">
+    <span>Journal of Reproducible Results &middot; Manuscript draft</span>
+    <span>rev. 3 &mdash; 12 Dec 2026</span>
+  </div>
+
+  <h1 class="title">The Marginal Cost of Revision: Effort Allocation under Reviewer Uncertainty in Single-Author Submissions</h1>
+  <div class="authors">Anonymous Author<sup>1</sup>, and a Very Tired Co-Author<sup>1,2</sup></div>
+  <div class="affil"><sup>1</sup>Department of Almost-Finished Science &nbsp;&middot;&nbsp; <sup>2</sup>Institute for Iterative Rejection</div>
+
+  <div class="abstract">
+    <span class="lbl">Abstract.</span>
+    We study how a single author allocates effort while revising a manuscript under stochastic
+    reviewer feedback. In a minimal one-action design (<i>n</i>&nbsp;=&nbsp;1) we observe that cumulative
+    effort grows with a saturating trajectory, that interruptions produce super-linear losses close to
+    the submission threshold, and that the probability of rejection is, to first order, independent of
+    the effort invested (Figure&nbsp;1). We discuss implications for the design of editorial
+    encouragement.
+  </div>
+
+  <h2>1&nbsp;&nbsp;Introduction</h2>
+  <p>Revision is usually modelled as a monotone process: more effort yields a better manuscript, and a
+  better manuscript yields a higher probability of acceptance. The model is attractive because it is
+  linear, and it is popular because it is flattering. It is also, as any author of a third revision will
+  confirm, wrong.</p>
+  <p>In practice the author pushes a bundle of accumulated revisions up an incline whose slope is set by
+  the reviewers, not by the author. Stamina is finite, coffee is distributed unevenly along the route,
+  and the incline steepens precisely where the submission box becomes visible. The present note
+  reports a single-subject study of this dynamic; the full protocol is given in &sect;3.</p>
+
+  <h2>2&nbsp;&nbsp;Design</h2>
+  <p>The subject was instructed to advance a manuscript bundle toward a submission box by sustained
+  pressure, releasing the bundle only to recover. Progress was recorded in manuscript units (MU) on a
+  scale from 0 to 1000; the threshold at 1000 corresponds to a complete submission. Reviewer feedback
+  arrived at random intervals in the form of marginal annotations, which introduced small backward
+  displacements, or of deadline announcements, which temporarily increased the subject's rate of
+  progress.</p>
+
+  <figure class="fig">
+    <div class="frame" id="frame">
+      <canvas id="cv"></canvas>
+      <div class="hud">
+        <div class="hud-top">
+          <div class="cup" id="cup" aria-hidden="true">
+            <svg viewBox="0 0 24 26" width="21" height="23">
+              <defs><clipPath id="cupClip"><path d="M4 5.6h13v10a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/></clipPath></defs>
+              <g clip-path="url(#cupClip)"><rect id="cupFill" x="4" y="6" width="13" height="0" fill="#6f5436"/></g>
+              <path d="M4 5.6h13v10a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="none" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M17.4 8.1h1.5a2.55 2.55 0 0 1 0 5.1h-1.5" fill="none" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M6.6 3.4c.75-.85.75-1.4 0-2.25M10.1 3.2c.75-.85.75-1.4 0-2.25" fill="none" stroke="currentColor" stroke-width=".95" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="meter"><div class="track"><div class="fill" id="barFill"></div></div></div>
+          <div class="score"><span id="score">0</span></div>
+          <div class="rej" id="rejWrap" title="REJECT"><span class="x">&#10005;</span><b id="rejN">0</b></div>
+          <button class="iconbtn mute" id="muteBtn" aria-label="소리 켜기" title="소리">
+            <svg id="muteIcon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9.5v5h3l4 3.5v-12L7 9.5Z"/><path d="M15.5 9.2 20 15.8M20 9.2l-4.5 6.6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hud-bottom">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="iconbtn" id="copyBtn" title="결과 복사">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.2"/><path d="M15.5 8.5v-3a1.2 1.2 0 0 0-1.2-1.2H5.7a1.2 1.2 0 0 0-1.2 1.2v8.6a1.2 1.2 0 0 0 1.2 1.2h2.8"/></svg>
+              <span>결과 복사</span>
+            </button>
+            <button class="iconbtn" id="ghBtn" title="GitHub에 기록 남기기">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 0 0-2.8 17.1c.44.08.6-.19.6-.42v-1.5c-2.45.53-2.97-1.18-2.97-1.18-.4-1.02-.98-1.29-.98-1.29-.8-.55.06-.54.06-.54.88.06 1.35.91 1.35.91.79 1.35 2.06.96 2.56.73.08-.57.31-.96.56-1.18-1.96-.22-4.02-.98-4.02-4.36 0-.96.34-1.75.9-2.37-.09-.22-.39-1.12.09-2.33 0 0 .73-.24 2.4.9a8.3 8.3 0 0 1 4.36 0c1.67-1.14 2.4-.9 2.4-.9.48 1.21.18 2.11.09 2.33.56.62.9 1.41.9 2.37 0 3.39-2.07 4.14-4.04 4.35.32.28.6.81.6 1.64v2.42c0 .23.16.51.61.42A8.8 8.8 0 0 0 12 3.2Z"/></svg>
+              <span><span class="gh-long">GitHub에 기록 남기기</span><span class="gh-short">기록</span></span>
+            </button>
+          </div>
+          <div id="hint" class="hint">꾹 눌러 밀기 &middot; SPACE / 연타</div>
+        </div>
+      </div>
+    </div>
+    <figcaption class="figcap"><b>Figure 1.</b> Cumulative submission effort of a single subject
+      (<i>n</i>&nbsp;=&nbsp;1) as a function of reviewer feedback. The horizontal axis gives progress in
+      manuscript units (MU); the incline is not to scale. Shaded region: reviewer pressure. Symbols in
+      the right margin follow the notation of &sect;2.2.</figcaption>
+  </figure>
+
+  <p class="figure-note">Note. The subject declined to be identified. Effort was self-reported and
+  independently verified by the subject.</p>
+
+  <div class="pagefoot">
+    <span>Received 3 March 2026 &middot; Revised 12 December 2026</span>
+    <span class="pno">1</span>
+  </div>
+  <div class="credit">Inspired by <a href="https://pini.ai" target="_blank" rel="noopener noreferrer">pini.ai</a>의 리젝 게임기</div>
+</div>
+
+<!-- ============ boss key: plain manuscript pages ============ -->
+<div id="boss" hidden>
+  <div class="sheet">
+    <div class="runhead">
+      <span>Author et al. &mdash; Marginal cost of revision</span>
+      <span>p. 2</span>
+    </div>
+    <h2 style="margin-top:1.6em">2&nbsp;&nbsp;Design (continued)</h2>
+    <h3>2.1&nbsp;&nbsp;What previous studies assume</h3>
+    <p>Studies of editorial workflow have long noted that the effort required to satisfy a review is not
+    a property of the manuscript alone but of the sequence of reports it receives. Each report resets the
+    revision clock, and the marginal return of a second revision is lower than that of the first, not
+    because the manuscript has improved but because the reviewer who asked for it has been replaced by
+    one with different priors. The pattern is documented in editorial correspondence
+    (Doe &amp; Roe, 2019) and, more colourfully, in the acknowledgements sections of revised
+    manuscripts.</p>
+    <p>Our design departs from the survey tradition in one respect: rather than asking authors how
+    burdensome revision felt, we measure how far they actually moved the manuscript. This avoids the
+    well-known tendency of retrospective accounts to compress long delays and exaggerate steep sections
+    of the route.</p>
+    <h3>2.2&nbsp;&nbsp;Reviewer feedback as a stochastic hazard</h3>
+    <p>Feedback arrives as a point process whose intensity depends on progress through the revision
+    cycle. Early annotations tend to be structural and brief (&ldquo;Fig.&nbsp;2?&rdquo;,
+    &ldquo;Ref.?&rdquo;); later annotations become shorter still, and by the final round consist
+    largely of punctuation. We model the waiting time to the next annotation as exponential with a
+    rate that is constant within a round, and we allow the annotation to displace the manuscript
+    backwards by a small amount.</p>
+    <p>Two features of the process matter for the analysis. First, displacements are bounded: an
+    annotation can undo an afternoon, not a year. Second, the displacement is multiplicative in the
+    hazard rather than additive, so that a subject who is nearly finished experiences proportionally
+    larger losses. This asymmetry is what makes the final section of the route the most expensive, and
+    it is the object of the estimators in &sect;3.3.</p>
+    <h3>2.3&nbsp;&nbsp;Effort decay and saturating returns</h3>
+    <p>Effort is depleted while it is applied and recovers while it is not. Because recovery is only
+    possible when the manuscript is not being pushed, and because the manuscript rolls back whenever it
+    is not being pushed, rest is never free. The trade-off is particularly severe where the incline is
+    steepest, giving the characteristic &ldquo;last hundred metres&rdquo; reported by every author we
+    have spoken with.</p>
+    <p class="eq">E[&Delta;<i>s</i>] = &mu; &minus; &lambda; <i>h</i>(<i>s</i>) &minus; &gamma; <i>r</i>(<i>s</i>)<span class="num">(1)</span></p>
+    <p>Here <i>s</i> denotes progress in MU, <i>h</i>(&middot;) the reviewer hazard, <i>r</i>(&middot;)
+    the rollback rate, and &mu; the effort supplied. Coffee enters the model as a boundary condition
+    rather than as a parameter, a choice we defend in &sect;5.</p>
+
+    <h2>3&nbsp;&nbsp;Method</h2>
+    <h3>3.1&nbsp;&nbsp;Participants and session</h3>
+    <p>The study is a single-subject, within-subject design. The participant (age 31, fourth year of a
+    doctoral programme) was instructed to advance a bundle of revisions toward a submission box using a
+    single continuous action, and to release the bundle whenever effort could no longer be sustained.
+    No incentives were offered beyond the possibility of graduating. The session was run in the
+    participant's office, after hours, with the participant's own coffee.</p>
+
+    <table class="tb">
+      <caption><b>Table 1.</b> Model parameters, point estimates and 95% intervals (bootstrap,
+        <i>B</i>&nbsp;=&nbsp;2000).</caption>
+      <thead><tr><th>Parameter</th><th>Description</th><th class="n">Estimate</th><th class="n">95% CI</th></tr></thead>
+      <tbody>
+        <tr><td><i>&mu;</i></td><td>effort supplied per unit time</td><td class="n">0.215</td><td class="n">0.201&ndash;0.229</td></tr>
+        <tr><td><i>&lambda;</i></td><td>reviewer hazard rate</td><td class="n">0.094</td><td class="n">0.071&ndash;0.118</td></tr>
+        <tr><td><i>&gamma;</i></td><td>rollback sensitivity</td><td class="n">1.90</td><td class="n">1.74&ndash;2.06</td></tr>
+        <tr><td><i>&delta;</i></td><td>coffee effect (per cup)</td><td class="n">0.45</td><td class="n">0.31&ndash;0.58</td></tr>
+        <tr><td><i>&theta;</i></td><td>threshold (MU)</td><td class="n">1000</td><td class="n">&mdash;</td></tr>
+      </tbody>
+    </table>
+    <p>The parameters in Table&nbsp;1 are estimated on a single trajectory and should be read as
+    descriptive rather than inferential. We report intervals for completeness and because reviewers
+    usually ask for them.</p>
+
+    <div class="pagefoot">
+      <span>Author et al. &mdash; Marginal cost of revision</span>
+      <span class="pno">2</span>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="runhead">
+      <span>Author et al. &mdash; Marginal cost of revision</span>
+      <span>p. 3</span>
+    </div>
+    <h3 style="margin-top:1.6em">3.2&nbsp;&nbsp;Measures</h3>
+    <p>Progress was sampled at 60&nbsp;Hz and aggregated to 0.1&nbsp;s intervals. Effort was measured
+    continuously and normalized to the interval [0,&nbsp;1]. Three quantities were extracted: the
+    maximum progress reached within an attempt, the number of attempts (each terminating in a
+    rejection), and the cumulative number of discrete pushes, which serves as a proxy for persistence
+    in the presence of interruptions. The last measure is intentionally coarse; it distinguishes an
+    author who leans on the manuscript from one who taps it repeatedly in frustration.</p>
+    <h3>3.3&nbsp;&nbsp;Estimation</h3>
+    <p>Because progress and effort are jointly determined, ordinary least squares is inconsistent. We
+    therefore fit the process as a deterministic dynamical system with stochastic shocks and estimate
+    the parameters by simulation-based indirect inference, using the empirical distribution of
+    first-passage times and displacement sizes as auxiliary statistics. The estimator is consistent
+    under correct specification and, more importantly, robust to misspecification of the coffee
+    process, which we do not observe directly.</p>
+    <p class="eq"><i>s</i><sub><i>t</i>+1</sub> = <i>s<sub>t</sub></i> + &mu;<i>a<sub>t</sub></i> &minus; &gamma;<i>r</i>(<i>s<sub>t</sub></i>)(1&minus;<i>a<sub>t</sub></i>) &minus; &Delta;<sub><i>t</i></sub><span class="num">(2)</span></p>
+    <p>where <i>a<sub>t</sub></i>&nbsp;&isin;&nbsp;{0,&nbsp;1} indicates whether pressure was applied at
+    time <i>t</i>, and &Delta;<sub><i>t</i></sub> is the displacement induced by reviewer activity.</p>
+
+    <h2>4&nbsp;&nbsp;Results</h2>
+    <p>Figure&nbsp;1 shows the trajectory of a representative attempt. Progress increases while pressure
+    is applied and declines when it is released; the decline accelerates with proximity to the
+    threshold, reaching roughly 100&nbsp;MU&nbsp;s<sup>&minus;1</sup> in the final decile. Coffee
+    pickups produce visible discontinuities in the effort series (marked by open circles) and account
+    for approximately 38% of the variance in attempt duration.</p>
+    <p>Of the attempts observed, all but one terminated in rejection at the threshold. The exception
+    terminated in rejection slightly before the threshold, which we attribute to the participant
+    misreading a margin annotation as encouragement. Rejection counts and total pushes are reported in
+    Table&nbsp;2.</p>
+
+    <table class="tb">
+      <caption><b>Table 2.</b> Descriptive statistics by attempt.</caption>
+      <thead><tr><th>Attempt</th><th class="n">Duration (s)</th><th class="n">Max progress</th><th class="n">Pushes</th><th class="n">Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="n">71.4</td><td class="n">1000</td><td class="n">212</td><td class="n">reject</td></tr>
+        <tr><td>2</td><td class="n">64.9</td><td class="n">1000</td><td class="n">168</td><td class="n">reject</td></tr>
+        <tr><td>3</td><td class="n">58.1</td><td class="n">1000</td><td class="n">97</td><td class="n">reject</td></tr>
+        <tr><td>4</td><td class="n">63.7</td><td class="n">986</td><td class="n">143</td><td class="n">reject</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5&nbsp;&nbsp;Discussion</h2>
+    <p>The results are consistent with the view that revision effort is not a means to acceptance but a
+    ritual performed in its vicinity. Two limitations deserve emphasis. First, the design cannot
+    distinguish fatigue from discouragement, since both reduce output and both are self-reported.
+    Second, and more seriously, the study was conducted after the deadline, which may have inflated the
+    observed rollback rate. Future work should replicate the design with a second participant, ideally
+    one who has not yet read this manuscript.</p>
+
+    <h2 style="font-size:.94em">Acknowledgements</h2>
+    <p style="font-size:.86em">The authors thank the anonymous reviewers for their comments, which were
+    not incorporated. This research received no external funding and no internal encouragement.</p>
+
+    <h2 style="font-size:.94em">References</h2>
+    <ol class="refs">
+      <li>Doe, J., &amp; Roe, R. (2019). Revision without end: a longitudinal study of editorial
+        correspondence. <i>Journal of Reproducible Results</i>, 7(2), 114&ndash;139.</li>
+      <li>Merton, R. K. (1968). The Matthew effect in science. <i>Science</i>, 159(3810), 56&ndash;63.</li>
+      <li>Popper, K. (1959). <i>The Logic of Scientific Discovery</i>. Hutchinson.</li>
+      <li>Sisyphus, S. (n.d.). <i>On the futility of repetition</i>. Unpublished manuscript,
+        Department of Classical Studies.</li>
+      <li>Author, A. (2026). Response to reviewers (R2). Unpublished correspondence, 41 pp.</li>
+    </ol>
+
+    <div class="pagefoot">
+      <span>Author et al. &mdash; Marginal cost of revision</span>
+      <span class="pno">3</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="eschip" id="escChip" role="button" tabindex="0" aria-label="Esc" title="Esc">esc</div>
+
+<!-- ============ shared record card ============ -->
+<div id="recordCard" hidden>
+  <div class="rcard" role="dialog" aria-modal="true" aria-label="시지프스 기록 카드">
+    <div class="rstamp">RECORD</div>
+    <div class="rtitle">논문 시지프스<span>Paper Sisyphus &mdash; submitted record</span></div>
+    <div class="rrows">
+      <div class="rrow"><span class="rk">REJECT</span><span class="rv"><b id="rcR">0</b><small>회</small></span></div>
+      <div class="rrow"><span class="rk">총 민 횟수</span><span class="rv"><b id="rcP">0</b></span></div>
+      <div class="rrow"><span class="rk">최고 진행도</span><span class="rv"><b id="rcB">0</b><small>/ 1000</small></span></div>
+    </div>
+    <button class="rbtn" id="rcPlay">밀어 보기</button>
+    <div class="rfoot">Inspired by <a href="https://pini.ai" target="_blank" rel="noopener noreferrer">pini.ai</a>의 리젝 게임기</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     0. small utilities
+     ============================================================ */
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x, a, b) { return x < a ? a : x > b ? b : x; };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var ease = function (t) { return t * t * (3 - 2 * t); };
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  var store = (function () {
+    try {
+      window.localStorage.setItem('__s_probe', '1');
+      window.localStorage.removeItem('__s_probe');
+      return window.localStorage;
+    } catch (e) {
+      var mem = {};
+      return {
+        getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+        setItem: function (k, v) { mem[k] = String(v); },
+        removeItem: function (k) { delete mem[k]; }
+      };
+    }
+  })();
+
+  var REC_KEY = 'sisyphus.record.v1';
+  var REPO = 'https://github.com/hungryangel/claude-paper-setup';
+  var LABEL = 'sisyphus-record';
+
+  var rec = (function () {
+    try {
+      var o = JSON.parse(store.getItem(REC_KEY) || '{}') || {};
+      return {
+        rejects: Math.max(0, parseInt(o.rejects, 10) || 0),
+        pushes: Math.max(0, parseInt(o.pushes, 10) || 0),
+        best: clamp(parseInt(o.best, 10) || 0, 0, 1000)
+      };
+    } catch (e) {
+      return { rejects: 0, pushes: 0, best: 0 };
+    }
+  })();
+
+  function saveRecord() {
+    try {
+      store.setItem(REC_KEY, JSON.stringify({ rejects: rec.rejects, pushes: rec.pushes, best: rec.best }));
+    } catch (e) { /* storage may be full or blocked; the game still runs */ }
+  }
+
+  var fmt = function (n) {
+    try { return Number(n).toLocaleString('ko-KR'); } catch (e) { return String(n); }
+  };
+
+  /* ============================================================
+     1. audio (synthesized; muted by default, Web Audio only)
+     ============================================================ */
+  var Sfx = (function () {
+    var ctx = null, master = null, noiseBuf = null, scratchGain = null, scratchSrc = null, on = false;
+
+    function buildNoise() {
+      var len = Math.floor(ctx.sampleRate * 1.6);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.random());
+      return buf;
+    }
+
+    function ensure() {
+      if (ctx) return true;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      try { ctx = new AC(); } catch (e) { return false; }
+      master = ctx.createGain();
+      master.gain.value = on ? 0.42 : 0.0;
+      master.connect(ctx.destination);
+      noiseBuf = buildNoise();
+
+      // continuous pencil scratch, gain driven by push effort
+      scratchSrc = ctx.createBufferSource();
+      scratchSrc.buffer = noiseBuf;
+      scratchSrc.loop = true;
+      var bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = 2100; bp.Q.value = 0.85;
+      var hp = ctx.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = 700;
+      scratchGain = ctx.createGain();
+      scratchGain.gain.value = 0;
+      scratchSrc.connect(bp); bp.connect(hp); hp.connect(scratchGain); scratchGain.connect(master);
+      try { scratchSrc.start(0); } catch (e) {}
+      return true;
+    }
+
+    function noiseHit(dur, type, freq, q, vol, sweepTo) {
+      if (!ctx || !on) return;
+      var src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      var f = ctx.createBiquadFilter();
+      f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
+      if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, ctx.currentTime + dur);
+      var g = ctx.createGain();
+      var t0 = ctx.currentTime;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(0.02, dur * 0.25));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + dur + 0.02);
+    }
+
+    function tone(freq, dur, type, vol, slideTo, delay) {
+      if (!ctx || !on) return;
+      var t0 = ctx.currentTime + (delay || 0);
+      var o = ctx.createOscillator();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master);
+      o.start(t0); o.stop(t0 + dur + 0.03);
+    }
+
+    return {
+      get enabled() { return on; },
+      setEnabled: function (v) {
+        on = !!v;
+        if (on) {
+          if (!ensure()) { on = false; return false; }
+          if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+          if (master) master.gain.setTargetAtTime(0.42, ctx.currentTime, 0.03);
+        } else if (master && ctx) {
+          master.gain.setTargetAtTime(0.0, ctx.currentTime, 0.04);
+          if (scratchGain) scratchGain.gain.setTargetAtTime(0, ctx.currentTime, 0.02);
+        }
+        return on;
+      },
+      scratch: function (level) {
+        if (!ctx || !on || !scratchGain) return;
+        scratchGain.gain.setTargetAtTime(level * 0.055, ctx.currentTime, 0.06);
+      },
+      sip: function () { noiseHit(0.18, 'bandpass', 780, 1.4, 0.14, 1500); tone(210, 0.12, 'sine', 0.06, 140); },
+      chime: function () { tone(880, 0.14, 'triangle', 0.10); tone(1320, 0.16, 'triangle', 0.07, null, 0.06); },
+      slip: function () { noiseHit(0.26, 'lowpass', 900, 0.7, 0.11, 220); },
+      stamp: function () {
+        tone(150, 0.30, 'sine', 0.34, 42);
+        noiseHit(0.16, 'lowpass', 380, 0.8, 0.30, 90);
+        tone(96, 0.42, 'triangle', 0.12, 40);
+      },
+      win: function () {
+        [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.30, 'triangle', 0.10, null, i * 0.085); });
+      },
+      milestone: function () { tone(1046, 0.10, 'sine', 0.07); tone(1568, 0.12, 'sine', 0.05, null, 0.05); }
+    };
+  })();
+
+  /* ============================================================
+     2. tuning
+     ============================================================ */
+  var MAX = 1000;
+  var P = {
+    spd0: 10,            // MU/s when nearly spent
+    spd1: 118,           // MU/s at full stamina
+    drain: 0.240,        // stamina / s while pushing
+    regen: 0.135,        // stamina / s while resting
+    roll0: 3,            // MU/s rollback when empty
+    roll1: 100,          // MU/s extra rollback at the peak
+    rollPow: 2.6,
+    tap: 11,             // MU per discrete press at full stamina (rapid tap support)
+    tapDrain: 0.012,     // stamina per discrete press
+    heal: 0.28,          // stamina per coffee
+    coffeeT: [0.20, 0.45, 0.70],
+    coffeeRespawn: 13,   // s before a drunk cup is replaced further up the road
+    eventMin: 6.2, eventMax: 11.6,
+    slipMin: 12, slipMax: 30,
+    boostDur: 4.5, boostMul: 1.5,
+    celebrate: 1.05,     // s of celebration before the stamp
+    stampFall: 0.13,
+    stampHold: 1.75,
+    rollDown: 1.15,
+    settle: 0.35
+  };
+
+  /* ============================================================
+     3. state
+     ============================================================ */
+  var state = {
+    p: 0, stamina: 1, pushing: false,
+    mode: 'play',              // play | win
+    winT: 0, winPhase: 0,      // 0 celebrate, 1 fall+hold, 2 roll down, 3 settle
+    nextEvent: 7, boost: 0,
+    coffees: [], bubbles: [], floaters: [],
+    pushes: 0,
+    time: 0,
+    frozen: false,
+    boss: false,
+    stampShake: 0, stampAlpha: 0, stampScale: 1,
+    celebration: 0,
+    rollFrom: 0,
+    started: false,
+    milestoneHit: {}
+  };
+
+  function resetCoffees() {
+    state.coffees = P.coffeeT.map(function (t) { return { t: t, taken: false, back: 0 }; });
+  }
+  resetCoffees();
+
+  /* ============================================================
+     4. canvas + drawing
+     ============================================================ */
+  var frame = $('frame');
+  var cv = $('cv');
+  var ctx = cv.getContext('2d');
+  var staticCv = document.createElement('canvas');
+  var sctx = staticCv.getContext('2d');
+  var W = 0, H = 0, DPR = 1, U = 1;
+  var cvW = 0, cvH = 0;
+
+  function syncSize() {
+    var r = frame.getBoundingClientRect();
+    var w = Math.max(120, Math.round(r.width));
+    var h = Math.max(90, Math.round(r.height));
+    if (w === cvW && h === cvH) return;
+    cvW = w; cvH = h;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+    staticCv.width = cv.width; staticCv.height = cv.height;
+    W = w; H = h; U = Math.min(W / 900, H / 560);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    paintStatic();
+  }
+
+  function layout() {
+    var narrow = window.innerWidth <= 560;
+    frame.style.aspectRatio = narrow ? '4 / 5' : '15 / 9';
+    var wide = window.innerWidth <= 400;
+    if (wide) frame.style.aspectRatio = '3 / 4';
+    syncSize();
+  }
+
+  /* ---------- pencil primitives ---------- */
+  function pencil(g, alpha, width) {
+    g.strokeStyle = 'rgba(38,35,30,' + (alpha === undefined ? 0.86 : alpha) + ')';
+    g.lineWidth = (width || 1.1) * Math.max(0.75, U * 1.15);
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+  }
+
+  function jline(g, pts, amp, rng, close) {
+    if (!pts.length) return;
+    g.beginPath();
+    var px = pts[0][0], py = pts[0][1];
+    g.moveTo(px + (rng() - 0.5) * amp, py + (rng() - 0.5) * amp);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1];
+      var d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      var n = Math.max(1, Math.min(18, Math.round(d / 7)));
+      for (var k = 1; k <= n; k++) {
+        var t = k / n;
+        g.lineTo(lerp(a[0], b[0], t) + (rng() - 0.5) * amp, lerp(a[1], b[1], t) + (rng() - 0.5) * amp);
+      }
+    }
+    if (close) g.closePath();
+    g.stroke();
+  }
+
+  function rectPts(x, y, w, h) {
+    return [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+  }
+
+  function circle(g, cx, cy, r, rng, amp) {
+    var pts = [], n = 22;
+    for (var i = 0; i <= n; i++) {
+      var a = (i / n) * Math.PI * 2 - 0.4;
+      var rr = r * (1 + (rng() - 0.5) * 0.10);
+      pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 1.02]);
+    }
+    jline(g, pts, (amp === undefined ? 0.8 : amp), rng);
+  }
+
+  function hatch(g, pts, gap, ang, amp, rng, alpha) {
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    pts.forEach(function (p) {
+      minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]);
+      minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
+    });
+    g.save();
+    g.beginPath();
+    g.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.closePath();
+    g.clip();
+    g.strokeStyle = 'rgba(60,55,46,' + (alpha || 0.22) + ')';
+    g.lineWidth = Math.max(0.5, 0.7 * U);
+    var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    var rad = Math.hypot(maxX - minX, maxY - minY) / 2 + 2;
+    var dx = Math.cos(ang), dy = Math.sin(ang);
+    for (var o = -rad; o <= rad; o += gap) {
+      var ox = cx + -dy * o, oy = cy + dx * o;
+      g.beginPath();
+      g.moveTo(ox - dx * rad + (rng() - 0.5) * amp, oy - dy * rad + (rng() - 0.5) * amp);
+      g.lineTo(ox + dx * rad + (rng() - 0.5) * amp, oy + dy * rad + (rng() - 0.5) * amp);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  function hand(g, text, x, y, size, rot, color, weight, family) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(rot || 0);
+    g.font = (weight || '') + ' ' + Math.round(size) + 'px ' +
+      (family || '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif');
+    g.fillStyle = color || 'rgba(42,38,32,.9)';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(text, 0, 0);
+    g.restore();
+  }
+
+  /* ---------- hill geometry (normalized) ---------- */
+  function hillXY(t) {
+    t = clamp(t, 0, 1.06);
+    var u = 0.105 + 0.755 * t;
+    var v = 0.845 - 0.545 * Math.pow(clamp(t, 0, 1), 0.92) + 0.012 * Math.sin(t * 9.4);
+    return [u * W, v * H];
+  }
+
+  /* terrain silhouette: shelf on the left, slope in the middle, cliff on the right */
+  function surfYAt(x) {
+    var u = x / W;
+    if (u < 0.105) return H * (0.848 + (0.105 - u) * 0.42);
+    if (u > 0.860) return H * (0.300 + (u - 0.860) * 2.60);
+    return hillXY((u - 0.105) / 0.755)[1];
+  }
+
+  function terrainPath(g) {
+    g.beginPath();
+    g.moveTo(-2, surfYAt(0));
+    for (var x = 0; x <= W + 0.5; x += 6) g.lineTo(x, surfYAt(x));
+    g.lineTo(W + 2, H + 2);
+    g.lineTo(-2, H + 2);
+    g.closePath();
+  }
+  function hillAngle(t) {
+    var a = hillXY(t - 0.01), b = hillXY(t + 0.01);
+    return Math.atan2(b[1] - a[1], b[0] - a[0]);
+  }
+
+  /* ---------- static scene ---------- */
+  function paintStatic() {
+    var g = sctx;
+    var rng = mulberry32(20261212);
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#fffdf6';
+    g.fillRect(0, 0, W, H);
+
+    // paper speckle
+    for (var i = 0; i < 900; i++) {
+      g.fillStyle = 'rgba(120,110,90,' + (0.012 + rng() * 0.03) + ')';
+      g.fillRect(rng() * W, rng() * H, 1, 1);
+    }
+
+    // faint margin rule (like a manuscript column guide)
+    g.strokeStyle = 'rgba(140,130,110,.16)';
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(W * 0.055, H * 0.06); g.lineTo(W * 0.055, H * 0.94); g.stroke();
+
+    // ---- terrain: a heap of journal issues under the slope
+    g.save();
+    terrainPath(g);
+    g.clip();
+    g.fillStyle = 'rgba(255,253,246,1)';
+    g.fillRect(0, 0, W, H);
+
+    // deep mass: just faint hatching, fading downward
+    var deep1 = [], deep2 = [];
+    for (var dx = 0; dx <= W; dx += 9) { deep1.push([dx, surfYAt(dx) + H * 0.12]); deep2.push([dx, surfYAt(dx) + H * 0.55]); }
+    hatch(g, deep1.concat(deep2.reverse()), 11, -0.95, 1.6, rng, 0.045);
+
+    // journal covers lying along the slope, in a few loose courses
+    var courses = [
+      { dy: 0.010, n: 15, s0: 0.075, s1: 0.130, jit: 0.055, al: 0.34, rot: 0.14 },
+      { dy: 0.085, n: 11, s0: 0.085, s1: 0.150, jit: 0.060, al: 0.24, rot: 0.18 },
+      { dy: 0.170, n: 7, s0: 0.095, s1: 0.160, jit: 0.070, al: 0.17, rot: 0.20 }
+    ];
+    courses.forEach(function (co) {
+      for (var i = 0; i < co.n; i++) {
+        var u = 0.03 + (i + rng() * 0.9) / co.n * 0.94;
+        var cx = u * W;
+        var cy = surfYAt(cx) + H * (co.dy + rng() * co.jit);
+        var jw = W * (co.s0 + rng() * (co.s1 - co.s0));
+        var jh = jw * (0.42 + rng() * 0.40);
+        var slope = hillAngle(clamp((u - 0.105) / 0.755, 0, 1));
+        var rot = slope + (rng() - 0.5) * co.rot;
+        g.save();
+        g.translate(cx, cy);
+        g.rotate(rot);
+        pencil(g, co.al + rng() * 0.10, 0.85);
+        jline(g, rectPts(-jw / 2, -jh / 2, jw, jh), U * 1.0, rng);
+        // page edges along the lower side
+        pencil(g, co.al * 0.7, 0.7);
+        for (var pe = 1; pe <= 2; pe++) {
+          jline(g, [[-jw / 2 + 2, jh / 2 - pe * 2.2 * Math.max(0.7, U)], [jw / 2 - 2, jh / 2 - pe * 2.2 * Math.max(0.7, U)]], 0.5, rng);
+        }
+        // spine
+        pencil(g, co.al * 0.75, 0.7);
+        jline(g, [[-jw / 2 + jw * 0.10, -jh / 2], [-jw / 2 + jw * 0.10, jh / 2]], 0.5, rng);
+        if (rng() < 0.45) hatch(g, rectPts(-jw / 2, -jh / 2, jw, jh), 4.6, -0.9, 1.0, rng, 0.05);
+        if (jw > W * 0.095 && rng() < 0.5) {
+          hand(g, ['J. REPRO. RES.', 'PEER REV. LETT.', 'ANN. REJECTION', 'REV. REP.', 'J. NULL RES.'][Math.floor(rng() * 5)],
+            0, jh * 0.18, Math.max(4.5, Math.min(W, H) * 0.0115), (rng() - 0.5) * 0.06,
+            'rgba(50,45,38,.7)', '', '"Courier New",monospace');
+        }
+        g.restore();
+      }
+    });
+
+    // fade the deepest part of the pile back into the page
+    var grd = g.createLinearGradient(0, H * 0.74, 0, H);
+    grd.addColorStop(0, 'rgba(255,253,246,0)');
+    grd.addColorStop(1, 'rgba(255,253,246,0.95)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, W, H);
+    g.restore();
+
+    // ---- shading just under the surface, then the surface line
+    var b1 = [], b2 = [];
+    for (var bx = 0; bx <= W; bx += 8) { b1.push([bx, surfYAt(bx)]); b2.push([bx, surfYAt(bx) + H * 0.072]); }
+    g.save();
+    terrainPath(g);
+    g.clip();
+    hatch(g, b1.concat(b2.reverse()), 4.2, -0.95, 1.0, rng, 0.11);
+    g.restore();
+
+    var sp = [];
+    for (var sxp = 0; sxp <= W; sxp += 7) sp.push([sxp, surfYAt(sxp)]);
+    pencil(g, 0.86, 1.9);
+    jline(g, sp, U * 1.9, rng);
+    pencil(g, 0.32, 0.9);
+    jline(g, sp.map(function (p) { return [p[0], p[1] + H * 0.009]; }), U * 1.2, rng);
+
+    // ---- submission box at the peak
+    drawSubmissionBox(g, rng);
+
+    // ---- milestone ticks + icons
+    drawMilestones(g, rng);
+
+    // ---- red pen annotations in the margins
+    drawRedPen(g, rng);
+
+    // ---- pencil "esc" scribble (the boss key)
+    g.save();
+    var ex = W * 0.935, ey = H * 0.945;
+    pencil(g, 0.42, 0.9);
+    jline(g, rectPts(ex - 15 * Math.max(0.8, U), ey - 9 * Math.max(0.8, U), 30 * Math.max(0.8, U), 18 * Math.max(0.8, U)), 1.2, rng);
+    hand(g, 'esc', ex, ey, Math.max(7, H * 0.021), -0.06, 'rgba(60,55,46,.55)', '', '"Courier New",monospace');
+    g.restore();
+  }
+
+  function drawSubmissionBox(g, rng) {
+    var bw = W * 0.082, bh = H * 0.086;
+    var x = W * 0.868, yb = H * 0.322;
+    var top = yb - bh;
+    var depth = W * 0.020;
+    // front face
+    pencil(g, 0.85, 1.4);
+    jline(g, rectPts(x, top, bw, bh), 1.2, rng);
+    // top and side faces
+    jline(g, [[x, top], [x + depth, top - depth * 0.9], [x + bw + depth, top - depth * 0.9], [x + bw, top]], 1.1, rng);
+    jline(g, [[x + bw, top], [x + bw + depth, top - depth * 0.9], [x + bw + depth, yb - depth * 0.9], [x + bw, yb]], 1.1, rng);
+    // slot
+    pencil(g, 0.9, 2.3);
+    jline(g, [[x + bw * 0.13, top + bh * 0.24], [x + bw * 0.87, top + bh * 0.22]], 0.7, rng);
+    // label
+    hand(g, 'SUBMIT', x + bw * 0.5, top + bh * 0.66, Math.max(6, Math.min(W, H) * 0.015), -0.01,
+      'rgba(60,55,46,.62)', '', '"Courier New",monospace');
+    // an envelope already in the slot
+    pencil(g, 0.7, 1.0);
+    jline(g, rectPts(x + bw * 0.30, top + bh * 0.05, bw * 0.38, bh * 0.18), 0.9, rng);
+  }
+
+  var ICONS = {
+    doc: function (g, x, y, s, rng) {
+      pencil(g, 0.8, 1.1);
+      jline(g, rectPts(x - s * 0.62, y - s, s * 1.24, s * 2), 1.0, rng);
+      for (var i = 0; i < 4; i++) {
+        jline(g, [[x - s * 0.40, y - s * 0.55 + i * s * 0.42], [x + s * 0.36, y - s * 0.55 + i * s * 0.42]], 0.9, rng);
+      }
+    },
+    graph: function (g, x, y, s, rng) {
+      pencil(g, 0.8, 1.1);
+      jline(g, [[x - s * 0.7, y - s], [x - s * 0.7, y + s]], 0.9, rng);
+      jline(g, [[x - s * 0.7, y + s], [x + s * 0.8, y + s]], 0.9, rng);
+      jline(g, [[x - s * 0.45, y + s * 0.55], [x - s * 0.1, y - s * 0.1], [x + s * 0.3, y + s * 0.2], [x + s * 0.72, y - s * 0.75]], 1.0, rng);
+      jline(g, [[x - s * 0.45, y + s * 0.55], [x - s * 0.45, y + s]], 0.6, rng);
+    },
+    bubble: function (g, x, y, s, rng) {
+      pencil(g, 0.8, 1.1);
+      var pts = [[x - s, y - s * 0.8], [x + s, y - s * 0.8], [x + s, y + s * 0.25], [x - s * 0.1, y + s * 0.25],
+        [x - s * 0.45, y + s * 0.85], [x - s * 0.4, y + s * 0.25], [x - s, y + s * 0.25], [x - s, y - s * 0.8]];
+      jline(g, pts, 1.0, rng, false);
+      hand(g, '...', x, y - s * 0.28, s * 0.9, 0, 'rgba(50,45,38,.75)');
+    },
+    envelope: function (g, x, y, s, rng) {
+      pencil(g, 0.85, 1.2);
+      jline(g, rectPts(x - s, y - s * 0.62, s * 2, s * 1.24), 1.0, rng);
+      jline(g, [[x - s, y - s * 0.62], [x, y + s * 0.18], [x + s, y - s * 0.62]], 1.0, rng);
+    }
+  };
+
+  function drawMilestones(g, rng) {
+    var marks = [
+      { t: 0.25, n: '250', icon: 'doc' },
+      { t: 0.50, n: '500', icon: 'graph' },
+      { t: 0.75, n: '750', icon: 'bubble' }
+    ];
+    marks.forEach(function (m) {
+      var p = hillXY(m.t);
+      var s = Math.min(W, H) * 0.016;
+      var ix = p[0], iy = p[1] - H * 0.062;
+      ICONS[m.icon](g, ix, iy, s, rng);
+      hand(g, m.n, ix, p[1] - H * 0.018, Math.max(6, Math.min(W, H) * 0.016), 0,
+        'rgba(70,64,54,.5)', '', '"Courier New",monospace');
+    });
+    var pk = hillXY(1);
+    ICONS.envelope(g, pk[0] + W * 0.045, pk[1] - H * 0.135, Math.min(W, H) * 0.018, rng);
+    hand(g, '1000', pk[0] + W * 0.045, pk[1] - H * 0.088, Math.max(6, Math.min(W, H) * 0.016), 0,
+      'rgba(70,64,54,.5)', '', '"Courier New",monospace');
+  }
+
+  function drawRedPen(g, rng) {
+    g.save();
+    g.strokeStyle = 'rgba(179,38,30,.62)';
+    g.fillStyle = 'rgba(179,38,30,.72)';
+    g.lineWidth = Math.max(0.9, 1.15 * U);
+    g.lineCap = 'round';
+
+    var rf = function (txt, x, y, s, rot) {
+      g.save(); g.translate(x, y); g.rotate(rot || 0);
+      g.font = 'italic ' + Math.round(s) + 'px "Iowan Old Style",Palatino,Georgia,serif';
+      g.fillText(txt, 0, 0);
+      g.restore();
+    };
+
+    // top-left: Fig. 2 ?
+    rf('Fig. 2 ?', W * 0.085, H * 0.105, Math.max(10, H * 0.040), -0.09);
+    jline(g, [[W * 0.135, H * 0.128], [W * 0.20, H * 0.165], [W * 0.265, H * 0.195]], 1.2, rng);
+    // arrow head
+    jline(g, [[W * 0.265, H * 0.195], [W * 0.249, H * 0.182]], 0.8, rng);
+    jline(g, [[W * 0.265, H * 0.195], [W * 0.251, H * 0.200]], 0.8, rng);
+
+    // right margin: Ref. ?
+    g.save();
+    g.translate(W * 0.968, H * 0.44);
+    g.rotate(Math.PI / 2);
+    rf('Ref. ?', 0, 0, Math.max(9, H * 0.032), 0);
+    g.restore();
+
+    // left margin: n = 1 ?!
+    g.save();
+    g.translate(W * 0.040, H * 0.60);
+    g.rotate(-Math.PI / 2);
+    rf('n = 1 ?!', 0, 0, Math.max(9, H * 0.030), 0.02);
+    g.restore();
+
+    // circled threshold
+    g.beginPath();
+    g.ellipse(W * 0.902, H * 0.275, W * 0.070, H * 0.070, -0.2, 0, Math.PI * 2);
+    g.strokeStyle = 'rgba(179,38,30,.36)';
+    g.lineWidth = Math.max(1, 1.2 * U);
+    g.stroke();
+    g.restore();
+  }
+
+  /* ---------- dynamic drawing ---------- */
+  function drawCoffee(g, x, y, k, rng) {
+    pencil(g, 0.85, 1.14);
+    var w = k * 0.40, h = k * 0.36;
+    // body
+    jline(g, [[x - w, y - h], [x - w * 0.82, y + h * 0.72], [x + w * 0.82, y + h * 0.72], [x + w, y - h]], 1.0, rng);
+    jline(g, [[x - w, y - h], [x + w, y - h]], 0.8, rng);
+    // handle
+    jline(g, [[x + w * 0.95, y - h * 0.55], [x + w * 1.45, y - h * 0.35], [x + w * 1.40, y + h * 0.25], [x + w * 0.9, y + h * 0.42]], 0.9, rng);
+    // saucer
+    jline(g, [[x - w * 1.05, y + h * 0.84], [x + w * 1.05, y + h * 0.84]], 0.7, rng);
+    // steam
+    g.strokeStyle = 'rgba(70,64,54,.38)';
+    for (var i = 0; i < 2; i++) {
+      var sx = x - w * 0.35 + i * w * 0.7;
+      g.beginPath();
+      g.moveTo(sx, y - h * 1.12);
+      g.bezierCurveTo(sx + 3 * U, y - h * 1.55, sx - 3 * U, y - h * 1.85, sx + 1 * U, y - h * 2.2);
+      g.stroke();
+    }
+    // fluid line
+    g.strokeStyle = 'rgba(120,90,55,.55)';
+    g.beginPath();
+    g.moveTo(x - w * 0.72, y - h * 0.25);
+    g.lineTo(x + w * 0.72, y - h * 0.25);
+    g.stroke();
+  }
+
+  function drawEmptyCup(g, x, y, k, rng) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(0.9);
+    pencil(g, 0.5, 1.0);
+    var w = k * 0.34, h = k * 0.30;
+    jline(g, [[-w, -h], [-w * 0.82, h * 0.72], [w * 0.82, h * 0.72], [w, -h]], 1.0, rng);
+    jline(g, [[-w, -h], [w, -h]], 0.8, rng);
+    g.restore();
+  }
+
+  function drawPusher(g, t, pushAmt, stamina, rng, phase) {
+    var tp = clamp(t - 0.090, 0, 1);
+    var foot = hillXY(tp);
+    var ang = hillAngle(tp);
+    var k = Math.min(W * 0.150, H * 0.250);
+    var tilt = clamp(ang, -0.9, 0.05) * 0.50;
+
+    // where the bundle rests on the slope
+    var bworld = hillXY(t);
+    var bundleBottom = bworld[1] - H * 0.006;
+
+    // bundle centre expressed in the student's local frame, so the arms reach it
+    var owx = bworld[0] - foot[0];
+    var owy = (bundleBottom - k * 0.122) - (foot[1] - H * 0.004);
+    var c = Math.cos(-tilt), s = Math.sin(-tilt);
+    var lx = owx * c - owy * s;
+    var ly = owx * s + owy * c;
+
+    g.save();
+    g.translate(foot[0], foot[1] - H * 0.004);
+    g.rotate(tilt);
+
+    var bob = Math.sin(phase * 9.0) * k * 0.012 * pushAmt;
+    var stepA = Math.sin(phase * 11.0) * k * 0.055 * pushAmt;
+
+    // legs
+    pencil(g, 0.9, 1.7);
+    jline(g, [[0.02 * k, -0.42 * k + bob], [-0.06 * k - stepA * 0.4, -0.22 * k], [-0.15 * k - stepA, 0]], 1.4, rng);
+    pencil(g, 0.72, 1.5);
+    jline(g, [[0.07 * k, -0.42 * k + bob], [0.14 * k + stepA * 0.4, -0.21 * k], [0.20 * k + stepA, 0]], 1.4, rng);
+    // feet
+    pencil(g, 0.85, 1.8);
+    jline(g, [[-0.15 * k - stepA, 0], [-0.23 * k - stepA, 0]], 1.1, rng);
+    jline(g, [[0.20 * k + stepA, 0], [0.28 * k + stepA, 0]], 1.1, rng);
+
+    // torso and shoulders
+    pencil(g, 0.9, 1.8);
+    jline(g, [[0.04 * k, -0.42 * k + bob], [0.08 * k, -0.64 * k + bob], [0.10 * k, -0.80 * k + bob]], 1.1, rng);
+    jline(g, [[0.03 * k, -0.78 * k + bob], [0.16 * k, -0.80 * k + bob]], 1.0, rng);
+
+    // head
+    var hx = 0.145 * k, hy = -0.94 * k + bob;
+    pencil(g, 0.92, 1.6);
+    circle(g, hx, hy, 0.100 * k, rng, 0.8);
+    pencil(g, 0.72, 1.1);
+    jline(g, [[hx - 0.075 * k, hy - 0.06 * k], [hx - 0.03 * k, hy - 0.125 * k], [hx + 0.035 * k, hy - 0.11 * k], [hx + 0.075 * k, hy - 0.10 * k]], 0.45, rng);
+    g.fillStyle = 'rgba(40,36,30,.85)';
+    g.beginPath(); g.arc(hx - 0.033 * k, hy - 0.005 * k, Math.max(0.8, 0.0095 * k), 0, 6.3); g.fill();
+    g.beginPath(); g.arc(hx + 0.033 * k, hy - 0.005 * k, Math.max(0.8, 0.0095 * k), 0, 6.3); g.fill();
+    pencil(g, 0.78, 1.0);
+    if (pushAmt > 0.4) {
+      circle(g, hx, hy + 0.048 * k, 0.016 * k, rng, 0.4);
+    } else {
+      jline(g, [[hx - 0.028 * k, hy + 0.048 * k], [hx + 0.028 * k, hy + 0.048 * k]], 0.45, rng);
+    }
+
+    // arms reaching the bundle
+    var handX = lx - k * 0.168, handY = ly;
+    pencil(g, 0.9, 1.7);
+    jline(g, [[0.10 * k, -0.80 * k + bob], [0.21 * k, -0.63 * k + bob], [handX, handY - 0.055 * k]], 1.2, rng);
+    jline(g, [[0.07 * k, -0.73 * k + bob], [0.17 * k, -0.55 * k + bob], [handX - 0.008 * k, handY + 0.065 * k]], 1.2, rng);
+    g.fillStyle = 'rgba(40,36,30,.7)';
+    g.beginPath(); g.arc(handX, handY - 0.02 * k, Math.max(1.2, 0.016 * k), 0, 6.3); g.fill();
+
+    // sweat drops when exhausted
+    if (stamina < 0.40) {
+      g.strokeStyle = 'rgba(60,55,46,.5)';
+      var n = stamina < 0.2 ? 3 : 2;
+      for (var i = 0; i < n; i++) {
+        var sx = hx + 0.115 * k + i * 0.04 * k;
+        var sy = hy - 0.05 * k + Math.sin(phase * 7 + i) * 0.02 * k;
+        g.beginPath();
+        g.moveTo(sx, sy);
+        g.quadraticCurveTo(sx + 0.02 * k, sy + 0.028 * k, sx, sy + 0.05 * k);
+        g.quadraticCurveTo(sx - 0.02 * k, sy + 0.028 * k, sx, sy);
+        g.stroke();
+      }
+    }
+    g.restore();
+
+    // the tied manuscript bundle, resting against the hands
+    drawBundle(g, bworld[0], bundleBottom - k * 0.122, ang * 0.30, k, rng, phase, pushAmt);
+  }
+
+  function drawBundle(g, x, y, ang, k, rng, phase, pushAmt) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(ang + Math.sin(phase * 6.2) * 0.013 * (0.4 + pushAmt));
+    var w = k * 0.165, h = k * 0.115;
+
+    // silhouette of the tied stack
+    pencil(g, 0.9, 1.4);
+    jline(g, [[-w, -h * 0.96], [w * 0.94, -h], [w, -h * 0.90], [w * 0.99, h], [-w * 0.97, h * 0.97], [-w, h * 0.88], [-w, -h * 0.96]], 1.1, rng);
+
+    // page lines inside the stack
+    pencil(g, 0.34, 0.8);
+    for (var i = 1; i <= 5; i++) {
+      var yy = -h * 0.96 + i * (h * 1.9 / 6);
+      jline(g, [[-w * 0.95, yy + (rng() - 0.5) * 1.2], [w * 0.94, yy + (rng() - 0.5) * 1.2]], 0.5, rng);
+    }
+
+    // a couple of pages peeking over the top edge
+    pencil(g, 0.72, 1.0);
+    jline(g, [[-w * 0.55, -h], [-w * 0.62, -h - k * 0.022], [w * 0.08, -h - k * 0.026], [w * 0.58, -h]], 0.8, rng);
+
+    // string: two verticals, a band, a knot with two loose ends
+    pencil(g, 0.92, 1.45);
+    jline(g, [[-w * 0.42, -h], [-w * 0.46, h]], 0.7, rng);
+    jline(g, [[w * 0.38, -h], [w * 0.42, h]], 0.7, rng);
+    jline(g, [[-w * 0.99, 0], [w * 0.99, 0]], 0.7, rng);
+    g.beginPath();
+    g.ellipse(0, 0, k * 0.030, k * 0.022, 0.2, 0, 6.3);
+    g.stroke();
+    jline(g, [[k * 0.006, 0], [k * 0.062, -k * 0.052], [k * 0.104, -k * 0.020]], 0.6, rng);
+    jline(g, [[-k * 0.010, 0], [-k * 0.055, k * 0.045]], 0.5, rng);
+    g.restore();
+  }
+
+  function drawBubbles(g, rng) {
+    var now = state.time;
+    state.bubbles.forEach(function (b) {
+      var age = now - b.born;
+      var life = b.life || 1.9;
+      if (age > life) return;
+      var k = 1 - Math.pow(age / life, 3);
+      var alpha = age < 0.1 ? age / 0.1 : k;
+      var y = b.y - age * H * 0.05;
+      g.save();
+      g.globalAlpha = clamp(alpha, 0, 1);
+      var fs = Math.max(9, H * 0.030);
+      g.font = 'italic ' + Math.round(fs) + 'px "Iowan Old Style",Palatino,Georgia,serif';
+      var tw = g.measureText(b.text).width;
+      var pad = fs * 0.5;
+      var bw = tw + pad * 2, bh = fs * 1.7;
+      g.strokeStyle = b.color || 'rgba(179,38,30,.85)';
+      g.fillStyle = 'rgba(255,253,246,.9)';
+      g.lineWidth = Math.max(0.9, 1.1 * U);
+      var x0 = b.x - bw / 2, y0 = y - bh;
+      g.beginPath();
+      g.moveTo(x0, y0); g.lineTo(x0 + bw, y0); g.lineTo(x0 + bw, y0 + bh); g.lineTo(x0 + bw * 0.52, y0 + bh);
+      g.lineTo(x0 + bw * 0.44, y0 + bh + fs * 0.55);
+      g.lineTo(x0 + bw * 0.40, y0 + bh);
+      g.lineTo(x0, y0 + bh); g.closePath();
+      g.fill(); g.stroke();
+      g.fillStyle = b.color || 'rgba(179,38,30,.9)';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(b.text, b.x, y - bh / 2);
+      g.restore();
+    });
+  }
+
+  function drawFloaters(g) {
+    var now = state.time;
+    state.floaters.forEach(function (f) {
+      var age = now - f.born;
+      if (age > 1.1) return;
+      var a = 1 - age / 1.1;
+      g.save();
+      g.globalAlpha = a;
+      g.fillStyle = f.color || 'rgba(60,54,44,.9)';
+      g.font = '700 ' + Math.max(10, H * 0.032) + 'px "Iowan Old Style",Palatino,Georgia,serif';
+      g.textAlign = 'center';
+      g.fillText(f.text, f.x, f.y - age * H * 0.08);
+      g.restore();
+    });
+  }
+
+  function drawCelebration(g, amt, rng) {
+    if (amt <= 0) return;
+    var peak = hillXY(1);
+    var cx = peak[0] - W * 0.265, cy = Math.max(H * 0.16, peak[1] - H * 0.045);
+    g.save();
+    g.globalAlpha = clamp(amt * 1.4, 0, 1);
+    var fs = Math.min(W * 0.098, H * 0.080) * (0.9 + 0.1 * Math.sin(state.time * 9));
+    g.font = '700 ' + Math.round(fs) + 'px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(38,34,28,.92)';
+    g.fillText('논문 완성!', cx, cy);
+    // radiating strokes
+    g.strokeStyle = 'rgba(50,45,38,.55)';
+    g.lineWidth = Math.max(1, 1.2 * U);
+    for (var i = 0; i < 12; i++) {
+      var a = (i / 12) * Math.PI * 2 + 0.2;
+      var r0 = fs * 1.15, r1 = fs * 1.55 + Math.sin(state.time * 12 + i) * fs * 0.1;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+      g.stroke();
+    }
+    // confetti ticks
+    for (var j = 0; j < 22; j++) {
+      var ax = cx + (rng() - 0.5) * W * 0.5;
+      var ay = cy - H * 0.10 + (rng() - 0.5) * H * 0.24;
+      g.strokeStyle = 'rgba(50,45,38,' + (0.25 + rng() * 0.35) + ')';
+      g.beginPath();
+      g.moveTo(ax, ay);
+      g.lineTo(ax + (rng() - 0.5) * 6 * U, ay + (rng() - 0.5) * 6 * U);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  function drawStamp(g, scale, alpha, rng) {
+    if (alpha <= 0.003) return;
+    g.save();
+    g.translate(W * 0.50 + (rng() - 0.5) * 3, H * 0.44 + (rng() - 0.5) * 3);
+    g.rotate(-0.17);
+    g.scale(scale, scale);
+    g.globalAlpha = alpha;
+    var w = Math.min(W * 0.62, H * 0.86), h = Math.min(H * 0.28, W * 0.32);
+    g.strokeStyle = 'rgba(168,28,22,.92)';
+    g.fillStyle = 'rgba(168,28,22,.92)';
+    g.lineWidth = Math.max(3, h * 0.055);
+    jline(g, rectPts(-w / 2, -h / 2, w, h), 2.4, rng);
+    g.lineWidth = Math.max(1.4, h * 0.026);
+    jline(g, rectPts(-w / 2 + h * 0.09, -h / 2 + h * 0.09, w - h * 0.18, h - h * 0.18), 1.8, rng);
+    g.font = '900 ' + Math.round(h * 0.50) + 'px "Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('REJECT', 0, h * 0.03);
+    // ink splatter
+    for (var i = 0; i < 26; i++) {
+      var a = rng() * Math.PI * 2, r = Math.max(w, h) * (0.28 + rng() * 0.30);
+      var rr = (0.4 + rng() * 1.6) * Math.max(1, U);
+      g.beginPath();
+      g.arc(Math.cos(a) * r, Math.sin(a) * r * 0.52, rr, 0, 6.3);
+      g.fill();
+    }
+    g.restore();
+  }
+
+  /* ---------- frame paint ---------- */
+  var frameSeed = 0, boilSeed = -1;
+
+  function paint() {
+    if (!W || !H) return;
+    var now = state.time;
+    frameSeed = Math.floor(now * 12);
+
+    // static layer with a tiny "boil" offset, like a redrawn pencil frame
+    var b = Math.floor(now * 8);
+    if (b !== boilSeed) { boilSeed = b; }
+    var br = mulberry32(b * 7919 + 13);
+    var ox = (br() - 0.5) * 1.1, oy = (br() - 0.5) * 1.1;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fffdf6';
+    ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(staticCv, 0, 0, staticCv.width, staticCv.height, ox, oy, W, H);
+
+    var rng = mulberry32(frameSeed * 9176 + 41);
+    var t = clamp(state.p / MAX, 0, 1);
+    var pushAmt = state.pushAmt || 0;
+
+    // coffee cups
+    var cupK = Math.min(W, H) * 0.070;
+    state.coffees.forEach(function (c) {
+      var p = hillXY(c.t);
+      var x = p[0] + W * 0.010, y = p[1] - H * 0.012;
+      if (c.taken) drawEmptyCup(ctx, x + W * 0.012, y + H * 0.02, cupK, rng);
+      else drawCoffee(ctx, x, y, cupK, rng);
+    });
+
+    // progress trail (pencil line along the hill up to current t)
+    if (t > 0.01) {
+      var trail = [];
+      for (var s = 0; s <= t; s += Math.max(0.01, t / 40)) {
+        var q = hillXY(s);
+        trail.push([q[0], q[1] + H * 0.018]);
+      }
+      var qt = hillXY(t);
+      trail.push([qt[0], qt[1] + H * 0.018]);
+      ctx.save();
+      ctx.setLineDash([3, 4]);
+      pencil(ctx, 0.30, 1.0);
+      jline(ctx, trail, 0.8, rng);
+      ctx.restore();
+    }
+
+    drawPusher(ctx, t, pushAmt, state.stamina, rng, now);
+    drawBubbles(ctx, rng);
+    drawFloaters(ctx);
+
+    if (state.celebration > 0) drawCelebration(ctx, state.celebration, rng);
+    if (state.stampAlpha > 0.003) drawStamp(ctx, state.stampScale, state.stampAlpha, rng);
+
+    // deadline boost doodle
+    if (state.boost > 0) {
+      var bp = hillXY(t);
+      ctx.save();
+      ctx.globalAlpha = clamp(state.boost / P.boostDur, 0, 1) * 0.9;
+      hand(ctx, '>>', bp[0] + W * 0.10, bp[1] - H * 0.10, Math.max(11, H * 0.05), -0.15, 'rgba(30,90,50,.8)');
+      ctx.restore();
+    }
+  }
+
+  /* ============================================================
+     5. game logic
+     ============================================================ */
+  function setPush(on) {
+    if (state.boss) return;
+    if (state.mode !== 'play') { state.pushing = false; return; }
+    if (on && !state.pushing) {
+      state.pushes++;
+      rec.pushes++;
+      if (rec.pushes % 25 === 0) saveRecord();
+      $('hint').classList.add('gone');
+      state.p = Math.min(MAX, state.p + P.tap * (0.22 + 0.78 * state.stamina));
+      state.stamina = Math.max(0, state.stamina - P.tapDrain);
+      state.started = true;
+      $('hint').classList.add('gone');
+    }
+    state.pushing = !!on;
+    frame.classList.toggle('pushing', state.pushing);
+    Sfx.scratch(state.pushing ? 1 : 0);
+  }
+
+  function rollbackRate(p) {
+    var r = p / MAX;
+    return P.roll0 + P.roll1 * Math.pow(r, P.rollPow);
+  }
+
+  function addBubble(text, color) {
+    var t = clamp(state.p / MAX, 0, 1);
+    var p = hillXY(t);
+    state.bubbles.push({ x: p[0] + W * 0.02, y: p[1] - H * 0.30, text: text, color: color, born: state.time, life: 1.9 });
+    if (state.bubbles.length > 6) state.bubbles.shift();
+  }
+
+  function floater(text, color) {
+    var t = clamp(state.p / MAX, 0, 1);
+    var p = hillXY(t);
+    state.floaters.push({ x: p[0] + W * 0.06, y: p[1] - H * 0.16, text: text, color: color, born: state.time });
+    if (state.floaters.length > 6) state.floaters.shift();
+  }
+
+  function startWin() {
+    state.mode = 'win';
+    state.winT = 0;
+    state.winPhase = 0;
+    state.pushing = false;
+    state.p = MAX;
+    state.celebration = 0;
+    state.stampAlpha = 0;
+    state.stampScale = 1.9;
+    Sfx.scratch(0);
+    Sfx.win();
+    if (rec.best < MAX) { rec.best = MAX; saveRecord(); }
+  }
+
+  function finishAttempt() {
+    rec.rejects += 1;
+    saveRecord();
+    var el = $('rejWrap');
+    $('rejN').textContent = String(rec.rejects);
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+  }
+
+  function restartAttempt() {
+    state.mode = 'play';
+    state.p = 0;
+    state.stamina = 1;
+    state.boost = 0;
+    state.celebration = 0;
+    state.stampAlpha = 0;
+    state.bubbles.length = 0;
+    state.floaters.length = 0;
+    resetCoffees();
+    state.nextEvent = P.eventMin + Math.random() * (P.eventMax - P.eventMin);
+    state.milestoneHit = {};
+    state.winT = 0;
+    Sfx.scratch(0);
+  }
+
+  var MILESTONES = [0.25, 0.5, 0.75];
+
+  function update(dt) {
+    state.time += dt;
+    var targetPush = state.pushing ? 1 : 0;
+    state.pushAmt = lerp(state.pushAmt || 0, targetPush, Math.min(1, dt * 12));
+
+    if (state.mode === 'play') {
+      var prev = state.p;
+      if (state.pushing && state.stamina > 0.004) {
+        var speed = (P.spd0 + P.spd1 * state.stamina) * (state.boost > 0 ? P.boostMul : 1);
+        state.p += speed * dt;
+        state.stamina = Math.max(0, state.stamina - P.drain * dt);
+      } else if (state.pushing) {
+        // spent: straining in place, the bundle still creeps back
+        state.p -= rollbackRate(state.p) * 0.42 * dt;
+      } else {
+        state.p -= rollbackRate(state.p) * dt;
+        state.stamina = Math.min(1, state.stamina + P.regen * dt);
+      }
+      if (state.boost > 0) state.boost = Math.max(0, state.boost - dt);
+      state.p = clamp(state.p, 0, MAX);
+
+      // coffee pickups
+      for (var i = 0; i < state.coffees.length; i++) {
+        var c = state.coffees[i];
+        if (!c.taken && prev < c.t * MAX && state.p >= c.t * MAX) {
+          c.taken = true;
+          c.back = state.time + P.coffeeRespawn;
+          state.stamina = Math.min(1, state.stamina + P.heal);
+          floater('+커피', 'rgba(110,80,45,.95)');
+          Sfx.sip();
+        }
+        if (c.taken && c.back && state.time >= c.back) {
+          c.taken = false;
+          c.back = 0;
+          c.t = clamp(state.p / MAX + 0.10 + Math.random() * 0.10, 0.06, 0.98);
+        }
+      }
+
+      // milestone ticks
+      MILESTONES.forEach(function (m) {
+        if (!state.milestoneHit[m] && state.p >= m * MAX) {
+          state.milestoneHit[m] = true;
+          Sfx.milestone();
+        }
+      });
+
+      // reviewer events
+      state.nextEvent -= dt;
+      if (state.nextEvent <= 0) {
+        state.nextEvent = P.eventMin + Math.random() * (P.eventMax - P.eventMin);
+        if (state.p > MAX * 0.06) {
+          if (Math.random() < 0.62) {
+            var d = P.slipMin + Math.random() * (P.slipMax - P.slipMin);
+            state.p = Math.max(0, state.p - d);
+            addBubble(['Fig.2 ?', 'Ref.?', '×', '…'][Math.floor(Math.random() * 4)], 'rgba(179,38,30,.9)');
+            Sfx.slip();
+          } else {
+            state.boost = P.boostDur;
+            addBubble('⏰', 'rgba(34,92,58,.9)');
+            Sfx.chime();
+          }
+        }
+      }
+
+      if (rec.best < Math.floor(state.p)) rec.best = Math.floor(state.p);
+
+      if (state.p >= MAX) startWin();
+
+    } else if (state.mode === 'win') {
+      state.winT += dt;
+      var w = state.winT;
+
+      if (w < P.celebrate) {
+        state.winPhase = 0;
+        state.celebration = clamp(w / 0.22, 0, 1) * (1 - clamp((w - P.celebrate + 0.28) / 0.28, 0, 1));
+      } else if (w < P.celebrate + P.stampFall + 0.10) {
+        state.winPhase = 1;
+        state.celebration = 0;
+        var f = clamp((w - P.celebrate) / P.stampFall, 0, 1);
+        if (!state.stampSounded) { state.stampSounded = true; Sfx.stamp(); }
+        state.stampScale = lerp(1.9, 1, ease(f));
+        state.stampAlpha = clamp(f * 1.25, 0, 0.93);
+        state.stampShake = (1 - f) * 1.0;
+      } else if (w < P.celebrate + P.stampFall + P.stampHold) {
+        state.winPhase = 1;
+        state.stampShake = Math.max(0, state.stampShake - dt * 3);
+        state.stampScale = 1 + Math.sin((w) * 18) * 0.004 * state.stampShake;
+        state.stampAlpha = 0.92;
+        if (!state.stampCounted) { state.stampCounted = true; finishAttempt(); }
+      } else if (w < P.celebrate + P.stampFall + P.stampHold + P.rollDown) {
+        state.winPhase = 2;
+        var rl = clamp((w - (P.celebrate + P.stampFall + P.stampHold)) / P.rollDown, 0, 1);
+        state.p = MAX * (1 - ease(rl));
+        state.stampAlpha = 0.92 * (1 - clamp((rl - 0.45) / 0.55, 0, 1));
+      } else {
+        state.winPhase = 3;
+        state.stampAlpha = 0;
+        state.stampSounded = false;
+        state.stampCounted = false;
+        state.stampShake = 0;
+        restartAttempt();
+      }
+    }
+  }
+
+  /* ============================================================
+     6. HUD
+     ============================================================ */
+  var elScore = $('score'), elFill = $('barFill'), elCup = $('cupFill'), elRej = $('rejN');
+  var lastShown = -1, lastFill = -1, lastCup = -1;
+
+  function updateHUD() {
+    var v = Math.floor(state.p);
+    if (v !== lastShown) { elScore.textContent = String(v); lastShown = v; }
+    var pct = clamp(state.p / MAX * 100, 0, 100);
+    if (Math.abs(pct - lastFill) > 0.2) { elFill.style.width = pct.toFixed(1) + '%'; lastFill = pct; }
+    var h = 14.4 * clamp(state.stamina, 0, 1);
+    if (Math.abs(h - lastCup) > 0.2) {
+      elCup.setAttribute('height', h.toFixed(2));
+      elCup.setAttribute('y', (20.5 - h).toFixed(2));
+      lastCup = h;
+    }
+  }
+
+  /* ============================================================
+     7. loop
+     ============================================================ */
+  var lastT = 0;
+  function loop(now) {
+    if (!lastT) lastT = now;
+    var dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    if (!state.frozen && !state.boss && !state.recordOpen && !document.hidden) {
+      update(dt);
+      updateHUD();
+    }
+    if (!state.boss) paint();
+    setTimeout(function () { $('hint').classList.add('gone'); }, 9000);
+
+  requestAnimationFrame(loop);
+  }
+
+  /* ============================================================
+     8. boss key
+     ============================================================ */
+  var sheetEl = $('sheet'), bossEl = $('boss');
+  var docTitle = document.title;
+
+  function setBoss(on) {
+    if (state.boss === on) return;
+    state.boss = on;
+    if (on) {
+      state.pushing = false;
+      frame.classList.remove('pushing');
+      Sfx.scratch(0);
+      sheetEl.hidden = true;
+      bossEl.hidden = false;
+      document.title = 'Marginal Cost of Revision — pp. 2–3';
+      window.scrollTo(0, 0);
+    } else {
+      bossEl.hidden = true;
+      sheetEl.hidden = false;
+      document.title = docTitle;
+      lastT = 0;
+    }
+  }
+
+  $('escChip').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (state.recordOpen) { startFromRecord(); return; }
+    setBoss(!state.boss);
+  });
+  $('escChip').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setBoss(!state.boss); }
+  });
+
+  /* ============================================================
+     9. input
+     ============================================================ */
+  var isBtn = function (el) {
+    while (el && el !== document.body) {
+      var tag = el.tagName;
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA') return true;
+      el = el.parentElement;
+    }
+    return false;
+  };
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (state.recordOpen) { startFromRecord(); return; }
+      setBoss(!state.boss);
+      return;
+    }
+    if (e.code === 'Space' || e.key === ' ') {
+      if (state.boss) return;
+      if (isBtn(e.target)) return;
+      e.preventDefault();
+      if (!e.repeat) setPush(true);
+    }
+  }, { passive: false });
+
+  window.addEventListener('keyup', function (e) {
+    if (e.code === 'Space' || e.key === ' ') {
+      if (isBtn(e.target)) return;
+      e.preventDefault();
+      setPush(false);
+    }
+  }, { passive: false });
+
+  window.addEventListener('blur', function () { setPush(false); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { setPush(false); saveRecord(); }
+    else lastT = 0;
+  });
+
+  function onDown(e) {
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    if (state.boss || state.recordOpen) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    $('hint').classList.add('gone');
+    try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+    setPush(true);
+  }
+  function onUp(e) {
+    if (e) e.preventDefault();
+    setPush(false);
+  }
+
+  frame.addEventListener('pointerdown', onDown, { passive: false });
+  frame.addEventListener('pointerup', onUp, { passive: false });
+  frame.addEventListener('pointercancel', onUp, { passive: false });
+  frame.addEventListener('lostpointercapture', function () { setPush(false); });
+  frame.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* ============================================================
+     10. record: copy, github issue, shared card
+     ============================================================ */
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+
+  function gameBaseUrl() {
+    if (location.protocol === 'file:') return REPO + '/blob/main/docs/figure-1.html';
+    return location.origin + location.pathname.replace(/index\.html?$/i, '');
+  }
+  function recordHash() { return '#r=' + rec.rejects + '-' + rec.pushes + '-' + rec.best; }
+  function recordUrl() { return gameBaseUrl().replace(/#.*$/, '') + recordHash(); }
+
+  function shareText() {
+    return '논문 시지프스 — REJECT ' + rec.rejects + '회 · ' + fmt(rec.pushes) + '번 밀기 · 최고 ' + fmt(rec.best) + '/1000\n' + recordUrl();
+  }
+
+  function copyResult() {
+    var text = shareText();
+    var done = function () { toast('결과를 복사했습니다'); };
+    var fail = function () { toast('복사가 막혀 있습니다 — 주소창의 링크를 복사해 주세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : fail(); });
+    } else {
+      legacyCopy(text) ? done() : fail();
+    }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function issueUrl() {
+    var title = '[시지프스] REJECT ' + rec.rejects + '회 · ' + fmt(rec.pushes) + '번 밀기 · 최고 ' + fmt(rec.best) + '/1000';
+    var body = [
+      '**논문 시지프스 기록**',
+      '',
+      '| 항목 | 값 |',
+      '| --- | --- |',
+      '| REJECT | ' + rec.rejects + '회 |',
+      '| 총 민 횟수 | ' + fmt(rec.pushes) + ' |',
+      '| 최고 진행도 | ' + fmt(rec.best) + ' / 1000 |',
+      '',
+      '게임: ' + recordUrl(),
+      '',
+      '<sub>`GitHub에 기록 남기기` 버튼으로 만들어진 자기 신고 기록입니다.</sub>'
+    ].join('\n');
+    return REPO + '/issues/new?' + [
+      'title=' + encodeURIComponent(title),
+      'body=' + encodeURIComponent(body),
+      'labels=' + encodeURIComponent(LABEL)
+    ].join('&');
+  }
+
+  $('copyBtn').addEventListener('click', function (e) {
+    e.currentTarget.blur();
+    copyResult();
+  });
+  $('ghBtn').addEventListener('click', function (e) {
+    e.currentTarget.blur();
+    window.open(issueUrl(), '_blank', 'noopener,noreferrer');
+    toast('새 탭에서 기록 페이지를 열었습니다');
+  });
+
+  /* ---- shared record card ---- */
+  var rcEl = $('recordCard');
+  state.recordOpen = false;
+
+  function showRecord(r, p, b) {
+    $('rcR').textContent = fmt(r);
+    $('rcP').textContent = fmt(p);
+    $('rcB').textContent = fmt(b);
+    rcEl.hidden = false;
+    state.recordOpen = true;
+    state.pushing = false;
+  }
+  function startFromRecord() {
+    rcEl.hidden = true;
+    state.recordOpen = false;
+    if (location.hash) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+    }
+    lastT = 0;
+  }
+  $('rcPlay').addEventListener('click', startFromRecord);
+
+  function readHash() {
+    var m = /^#r=(\d{1,6})-(\d{1,7})-(\d{1,4})$/.exec(location.hash || '');
+    if (!m) return null;
+    return {
+      r: parseInt(m[1], 10) || 0,
+      p: parseInt(m[2], 10) || 0,
+      b: clamp(parseInt(m[3], 10) || 0, 0, 1000)
+    };
+  }
+
+  window.addEventListener('hashchange', function () {
+    var h = readHash();
+    if (h) showRecord(h.r, h.p, h.b);
+    else if (state.recordOpen) startFromRecord();
+  });
+
+  /* ============================================================
+     11. mute toggle
+     ============================================================ */
+  var muteBtn = $('muteBtn');
+  var ICON_OFF = '<path d="M4 9.5v5h3l4 3.5v-12L7 9.5Z"/><path d="M15.5 9.2 20 15.8M20 9.2l-4.5 6.6"/>';
+  var ICON_ON = '<path d="M4 9.5v5h3l4 3.5v-12L7 9.5Z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/>';
+  muteBtn.addEventListener('click', function () {
+    var want = !Sfx.enabled;
+    var got = Sfx.setEnabled(want);
+    $('muteIcon').innerHTML = Sfx.enabled ? ICON_ON : ICON_OFF;
+    muteBtn.setAttribute('aria-label', Sfx.enabled ? '소리 끄기' : '소리 켜기');
+    muteBtn.style.opacity = Sfx.enabled ? '1' : '';
+    if (want && !got) toast('이 브라우저에서는 소리를 켤 수 없습니다');
+    muteBtn.blur();
+  });
+
+  /* ============================================================
+     12. boot
+     ============================================================ */
+  $('rejN').textContent = String(rec.rejects);
+  state.nextEvent = P.eventMin + Math.random() * (P.eventMax - P.eventMin);
+  layout();
+  window.addEventListener('resize', layout);
+  window.addEventListener('orientationchange', function () { setTimeout(layout, 120); });
+
+  var h0 = readHash();
+  if (h0) showRecord(h0.r, h0.p, h0.b);
+
+  setTimeout(function () { $('hint').classList.add('gone'); }, 9000);
+
+  requestAnimationFrame(loop);
+
+  // small, additive note for screen readers / no-pointer environments
+  if (!('pointerdown' in window)) frame.setAttribute('tabindex', '0');
+
+  /* ============================================================
+     13. tiny test hook (used by the local verification script)
+     ============================================================ */
+  window.__sisyphus = {
+    get: function () {
+      return {
+        p: state.p, stamina: state.stamina, mode: state.mode, pushes: state.pushes, pushing: state.pushing,
+        rejects: rec.rejects, best: rec.best, totalPushes: rec.pushes,
+        coffees: state.coffees.map(function (c) { return c.taken; }),
+        stamp: state.stampAlpha, celebration: state.celebration, boss: state.boss,
+        recordOpen: state.recordOpen, boost: state.boost
+      };
+    },
+    push: function (v) { setPush(!!v); },
+    freeze: function () { state.frozen = true; },
+    thaw: function () { state.frozen = false; },
+    advance: function (sec) {
+      var left = Math.max(0, sec);
+      while (left > 0) { var d = Math.min(0.04, left); update(d); updateHUD(); left -= d; }
+    },
+    setP: function (v) { state.p = clamp(Number(v) || 0, 0, MAX); },
+    tune: function (k, v) { if (k in P) { P[k] = v; if (k === 'coffeeT') resetCoffees(); } return P[k]; },
+    setStamina: function (v) { state.stamina = clamp(Number(v) || 0, 0, 1); },
+    share: function () { return { text: shareText(), issue: issueUrl(), url: recordUrl() }; },
+    reset: function () {
+      rec.rejects = 0; rec.pushes = 0; rec.best = 0; saveRecord();
+      restartAttempt(); state.pushes = 0;
+      $('rejN').textContent = '0';
+    }
+  };
+})();
+</script>
+</body>
+</html>
