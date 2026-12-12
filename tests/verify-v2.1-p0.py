@@ -6,6 +6,7 @@ is on disk, so it can be re-run after any edit:
 
     python3 tests/verify-v2.1-p0.py                 # check this repository
     python3 tests/verify-v2.1-p0.py --root <dir>    # check a copy
+    python3 tests/verify-v2.1-p0.py --project <dir> --language EN  # also check wizard output
     python3 tests/verify-v2.1-p0.py --selftest      # mutate a temp copy, prove each check bites
 
 Exit code 0 means every check passed. The checks are grouped: P0 features, the rules that P0 must not
@@ -172,6 +173,15 @@ def run_checks(repo: Repo) -> None:
     check("project pointer limits metadata and zero sharing",
           "(b) approved metadata only, no PDF or excerpts" in project and
           "(c) no sharing, no input or results" in project, "")
+    check("startup rule forbids pre-consent metadata, text, lookup and writes",
+          "Before consent forbid listings and metadata (ls, stat, file, pdfinfo), reading, external lookup and writing." in project
+          and "Only (a) permits opening the manuscript." in project, "")
+    check("both hosts use one startup header",
+          "Create the same two-line header in both `AGENTS.md` and `CLAUDE.md`" in repo.skill
+          and "Read back both rule files" in repo.skill and "preserve user text" in repo.skill, "")
+    check("wizard checks both files before handoff",
+          "## 5a. Verify the two startup files" in repo.wizard and
+          "Reject placeholders" in repo.wizard and "separate pass" in repo.wizard, "")
     check("metadata and zero-sharing boundaries before skill load",
           "approved metadata only, never open PDF" in repo.description and
           "zero sharing: no input, paste, or results" in repo.description, "")
@@ -398,9 +408,43 @@ def run_checks(repo: Repo) -> None:
     check("README relative links resolve", not broken, str(broken))
 
 
+def check_project(repo: Repo, directory: Path, language: str) -> None:
+    """Read only the two startup files. Never enumerate the user's project."""
+    heading = "# Academic Paper Project"
+    template = repo.skill.partition(heading + "\n")[2].partition("\n")[0]
+    table = repo.skill.partition("| Language | The two sentences |")[2].partition("\n\n")[0]
+    prefix = f"| {language} | "
+    pair = next((row[len(prefix):-2] for row in table.splitlines()
+                 if row.startswith(prefix) and row.endswith(" |")), "")
+    if not pair or template.count("{private opening}") != 1:
+        check("project template and notice available", False, language)
+        return
+    rule = template.replace("{private opening}", pair)
+    for filename in ("AGENTS.md", "CLAUDE.md"):
+        path = directory / filename
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeError) as error:
+            check(f"{filename}: readable", False, str(error))
+            continue
+        check(f"{filename}: exact {language} startup header",
+              lines[:2] == [heading, rule] and lines.count(rule) == 1 and
+              not any("{private opening}" in line for line in lines),
+              "missing, duplicated, unresolved or different startup text")
+
+
 # --- self-test: mutations must be caught -----------------------------------
 
 MUTATIONS = [
+    ("startup allows file attributes",
+     {SKILL: ("Before consent forbid listings and metadata", "Before consent allow listings and metadata")},
+     "startup rule forbids pre-consent metadata, text, lookup and writes"),
+    ("startup header missing in one host",
+     {SKILL: ("two-line header in both `AGENTS.md` and `CLAUDE.md`", "header in `AGENTS.md` only")},
+     "both hosts use one startup header"),
+    ("wizard leaves notice unresolved",
+     {WIZARD: ("Reject placeholders", "Permit placeholders")},
+     "wizard checks both files before handoff"),
     ("project pointer invites excerpts",
      {SKILL: ("(b) approved metadata only, no PDF or excerpts", "(b) paste selected excerpts")},
      "project pointer limits metadata and zero sharing"),
@@ -504,13 +548,21 @@ def main() -> int:
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent),
                         help="repository root (default: the parent of tests/)")
     parser.add_argument("--selftest", action="store_true", help="prove each check catches its mutation")
+    parser.add_argument("--project", type=Path, help="also check two generated startup files")
+    parser.add_argument("--language", choices=("EN", "KO", "JA", "ZH"),
+                        help="expected wizard instruction language")
     args = parser.parse_args()
+    if bool(args.project) != bool(args.language) or (args.project and args.selftest):
+        parser.error("use --project and --language together, without --selftest")
     root = Path(args.root).resolve()
 
     if args.selftest:
         return selftest(root)
 
-    run_checks(Repo(root))
+    repo = Repo(root)
+    run_checks(repo)
+    if args.project:
+        check_project(repo, args.project, args.language)
     failed = 0
     for name, ok, detail in results:
         if not ok:

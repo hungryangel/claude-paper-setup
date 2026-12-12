@@ -114,7 +114,7 @@ A first setup takes 25–40 minutes; if you already have a manuscript, about 5.
 
 ### Any of them — Claude Code · Codex · Cursor
 
-The skill is Markdown with no executable scripts, so the host does not change what it does.
+The same Markdown skill works across hosts. When each host loads project instructions can vary.
 
 | Agent | How to start |
 | --- | --- |
@@ -123,8 +123,8 @@ The skill is Markdown with no executable scripts, so the host does not change wh
 | Cursor | The same: open the folder and point at `SKILL.md` |
 
 - A host that does not look for a skills folder still works: **naming the path once** carries the setup and every later stage.
-- The project folder gets both rule files, `CLAUDE.md` and `AGENTS.md`, so a later session reads the same rules whichever host opens it.
-- All three hosts read **the same `SKILL.md` and the same references**, so stages, rules and markers do not drift between them.
+- Before working with private material, **initialize an empty project**. Even if you skip tool installs, the wizard writes the same two-line privacy header to `AGENTS.md` and `CLAUDE.md` and checks each file.
+- In a fresh session at the project root, test with a synthetic PDF first. Expect two fixed sentences in the request language, then a choice of full text, approved metadata only or no sharing. Before the choice there should be no file inspection (even `ls` or `stat`), reading, external lookup or writing. Copying the skill alone does not create these startup rules. Withhold private material if the host accesses files early.
 
 When the installs finish, the wizard shows you **what is actually there** as one table — item, version, state (installed / connected / skipped / failed) — and the same table is written to `paper-setup-log.md` in your project folder. Anything missing or not connected comes with its one next step.
 

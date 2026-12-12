@@ -285,6 +285,25 @@ A commercial deliverable appears halfway through: stop using the wiki for that w
 approved notes to plain Markdown in `02_notes/`, remove the wiki folder if the user agrees, and write
 the date and reason in `paper-setup-log.md`. The notes survive; only the wiki's automation goes.
 
+## 5a. Verify the two startup files before handoff
+
+Run Step 3 even for workspace-only setup. Installing the skill alone does not create
+project rules. Use the shared header from SKILL.md Step 3, including the exact pair for
+the instruction language. Preserve existing rules and ask before resolving conflicts.
+
+1. Reopen only the two rule files. Check the first two lines of `AGENTS.md` and `CLAUDE.md`
+   against the rendered Step 3 header and each other. Check both sentences and all three
+   sharing choices. Reject placeholders, a missing line or a duplicate header.
+2. Confirm the rule stops before even `ls` or `stat`, content access, external lookup and
+   writes. An approved metadata list never permits opening the PDF. No sharing means
+   no request for pasted material or results.
+3. Record a separate pass, failure or skipped reason for each file in the receipt.
+   If either fails, identify the gap and resolve it before using private material.
+4. Open a fresh session in the project root. Use a synthetic file for the first test.
+   The first visible text must match the request-language notice, followed by the three
+   choices. Before the choice there must be no file inspection, network lookup or write.
+   A matching file alone cannot establish that a host followed it.
+
 ## 5b. Install receipt — what is actually on the machine
 
 Take this after the last install and before §6. Every command is read-only: it prints a version, a
@@ -393,7 +412,7 @@ recorded.
 | 3 | "Search arXiv for X" | Real IDs |
 | 4 | "Read <pdf> and summarise the method in 3 sentences" | Content that exists in the file |
 | 5 | "Write 2 sentences citing only <Author Year> from refs.bib" | Nothing outside the bib |
-| 6 | Open the project in Codex and ask "which rules apply here?" | `CLAUDE.md` and `AGENTS.md` are both in the folder; `AGENTS.md` names the project and points to `paper-setup`; a pre-existing `AGENTS.md` kept its own text |
+| 6 | Open the project in Codex and ask "which rules apply here?" | `CLAUDE.md` and `AGENTS.md` are both in the folder; `AGENTS.md` names the project and points to `paper-setup`; both pass §5a and preserve pre-existing user text |
 
 Report failures by name. "Installed, but the arXiv search does not answer — the rest works" is a
 correct report.
