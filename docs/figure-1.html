@@ -126,6 +126,16 @@
   .iconbtn.mute{font-size:11px; padding:5px 6px}
   .iconbtn.mute svg{width:15px; height:15px}
 
+  .revision, .cue {
+    position:absolute; left:10px; font: bold clamp(10px,1.6vw,12px) var(--mono);
+    color:var(--ink); background:#fffdf6ec; padding:3px 5px;
+  }
+  .revision{top:38px; border-left:2px solid var(--red)}
+  .revision.hot{color:#245934; border-color:currentColor}
+  .cue{top:32%; color:var(--red); border:1.5px solid; border-radius:12px 9px 12px 2px;
+    transform:rotate(-3deg); box-shadow:1px 2px 0 #84321226}
+  .cue.ready{color:#fffdf6; background:#992e25; border-color:#992e25}
+  .cue.sip{color:#614221; border-color:#876337}
   .hint{
     position:absolute; left:50%; bottom:46px; transform:translateX(-50%);
     font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:#6e675a;
@@ -148,9 +158,6 @@
     font-size:.7em; color:var(--ink-faint);
   }
   .pagefoot .pno{font-family:var(--mono); letter-spacing:.06em}
-  .credit{font-size:.64em; color:#9b9484; text-align:right}
-  .credit a{color:#8a8373; text-decoration:none; border-bottom:1px dotted #b6ae9c}
-  .credit a:hover{color:#5d5648}
 
   /* ---------- boss page ---------- */
   #boss .sheet{margin-top:34px}
@@ -205,11 +212,12 @@
     color:#fdfbf4; background:#2b2721; border:none; border-radius:2px; cursor:pointer;
   }
   .rbtn:hover{background:#3a352c}
-  .rfoot{margin-top:.9em; font-size:.62em; color:#a29a89; text-align:center}
-  .rfoot a{color:#8d8574}
 
   @media (max-width:560px){
     .sheet{border-radius:1px; margin:12px auto 30px; width:calc(100% - 16px)}
+    #boss .sheet{overflow-wrap:anywhere}
+    #boss .tb{table-layout:fixed}
+    .eschip{min-width:44px; min-height:44px; display:grid; place-items:center; bottom:max(14px, env(safe-area-inset-bottom))}
     .title{font-size:1.24em}
     .hud-top{gap:7px; padding:6px 7px 0}
     .hud-bottom{padding:0 7px 7px; gap:6px}
@@ -288,6 +296,8 @@
             </svg>
           </button>
         </div>
+        <div id="revision" class="revision" hidden></div>
+        <div id="cue" class="cue" role="status" hidden></div>
         <div class="hud-bottom">
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="iconbtn" id="copyBtn" title="결과 복사">
@@ -299,7 +309,7 @@
               <span><span class="gh-long">GitHub에 기록 남기기</span><span class="gh-short">기록</span></span>
             </button>
           </div>
-          <div id="hint" class="hint">꾹 눌러 밀기 &middot; SPACE / 연타</div>
+          <div id="hint" class="hint">꾹 밀기 · 박자 맞춰 연타 · 반박은 탭 / R</div>
         </div>
       </div>
     </div>
@@ -316,7 +326,6 @@
     <span>Received 3 March 2026 &middot; Revised 12 December 2026</span>
     <span class="pno">1</span>
   </div>
-  <div class="credit">Inspired by <a href="https://pini.ai" target="_blank" rel="noopener noreferrer">pini.ai</a>의 리젝 게임기</div>
 </div>
 
 <!-- ============ boss key: plain manuscript pages ============ -->
@@ -481,7 +490,6 @@
       <div class="rrow"><span class="rk">최고 진행도</span><span class="rv"><b id="rcB">0</b><small>/ 1000</small></span></div>
     </div>
     <button class="rbtn" id="rcPlay">밀어 보기</button>
-    <div class="rfoot">Inspired by <a href="https://pini.ai" target="_blank" rel="noopener noreferrer">pini.ai</a>의 리젝 게임기</div>
   </div>
 </div>
 
@@ -670,8 +678,8 @@
     heal: 0.28,          // stamina per coffee
     coffeeT: [0.20, 0.45, 0.70],
     coffeeRespawn: 13,   // s before a drunk cup is replaced further up the road
-    eventMin: 6.2, eventMax: 11.6,
-    slipMin: 12, slipMax: 30,
+    eventMin: 3.5, eventMax: 5,
+    rebuttalBonus: 36,
     boostDur: 4.5, boostMul: 1.5,
     celebrate: 1.05,     // s of celebration before the stamp
     stampFall: 0.13,
@@ -687,7 +695,8 @@
     p: 0, stamina: 1, pushing: false,
     mode: 'play',              // play | win
     winT: 0, winPhase: 0,      // 0 celebrate, 1 fall+hold, 2 roll down, 3 settle
-    nextEvent: 7, boost: 0,
+    nextEvent: 3, boost: 0, review: null, reviewer: 0,
+    combo: 0, lastBeat: -1, sipUntil: 0, guard: 0,
     coffees: [], bubbles: [], floaters: [],
     pushes: 0,
     time: 0,
@@ -1412,8 +1421,78 @@
   /* ============================================================
      5. game logic
      ============================================================ */
+  // Reviewer pressure rises over the first three revisions, then levels off.
+  function pressure() { return Math.min(3, rec.rejects); }
+
+  function scheduleReview() {
+    state.review = null;
+    state.nextEvent = P.eventMin + Math.random() * (P.eventMax - P.eventMin) - pressure() * 0.35;
+  }
+
+  function updateReview(dt) {
+    if (state.review) {
+      state.review.left -= dt;
+      if (state.review.left <= 0) {
+        var loss = 24 + pressure() * 5;
+        state.p = Math.max(0, state.p - loss);
+        state.combo = 0;
+        floater('−' + loss, '#a03229');
+        Sfx.slip();
+        scheduleReview();
+      }
+    } else if (state.p > 60 && state.sipUntil <= state.time) {
+      state.nextEvent -= dt;
+      if (state.nextEvent <= 0) {
+        var questions = ['Fig. 2 ?', 'Ref.?', 'n=1 ?!'];
+        var windowSec = 0.76 - pressure() * 0.075;
+        state.review = {
+          text: questions[state.reviewer++ % questions.length],
+          left: 0.85 + windowSec, windowSec: windowSec
+        };
+      }
+    }
+  }
+
+  function gainCombo(points) {
+    state.combo += points;
+    state.lastBeat = state.time;
+    if (state.combo >= 5) {
+      state.combo = 0;
+      state.boost = P.boostDur;
+      state.stamina = Math.min(1, state.stamina + 0.24);
+      addBubble('FEVER!', '#235e3c');
+      Sfx.milestone();
+    }
+  }
+
+  function strike(rebuttalOnly) {
+    var beat = state.time - state.lastBeat;
+    if (state.review && state.review.left <= state.review.windowSec) {
+      scheduleReview();
+      state.p = Math.min(MAX, state.p + P.rebuttalBonus);
+      state.guard = 1.2;
+      state.stamina = Math.min(1, state.stamina + 0.14);
+      gainCombo(2);
+      floater('반박 +' + P.rebuttalBonus, '#235e3c');
+      Sfx.chime();
+    } else if (!rebuttalOnly && state.sipUntil > state.time) {
+      state.sipUntil = 0;
+      state.p = Math.min(MAX, state.p + 22);
+      gainCombo(2);
+      floater('Perfect +22', '#694629');
+      Sfx.chime();
+    } else if (!rebuttalOnly) {
+      if (beat >= 0.25 && beat <= 0.70) gainCombo(1);
+      else {
+        state.combo = 0;
+        state.lastBeat = state.time;
+      }
+    }
+    if (state.p >= MAX) startWin();
+  }
+
   function setPush(on) {
-    if (state.boss) return;
+    if (state.boss || state.recordOpen) return;
     if (state.mode !== 'play') { state.pushing = false; return; }
     if (on && !state.pushing) {
       state.pushes++;
@@ -1423,7 +1502,8 @@
       state.p = Math.min(MAX, state.p + P.tap * (0.22 + 0.78 * state.stamina));
       state.stamina = Math.max(0, state.stamina - P.tapDrain);
       state.started = true;
-      $('hint').classList.add('gone');
+      strike(false);
+      if (state.mode !== 'play') return;
     }
     state.pushing = !!on;
     frame.classList.toggle('pushing', state.pushing);
@@ -1451,6 +1531,9 @@
 
   function startWin() {
     state.mode = 'win';
+    state.review = null;
+    state.sipUntil = 0;
+    frame.classList.remove('pushing');
     state.winT = 0;
     state.winPhase = 0;
     state.pushing = false;
@@ -1478,12 +1561,19 @@
     state.p = 0;
     state.stamina = 1;
     state.boost = 0;
+    state.combo = 0;
+    state.guard = 0;
+    state.lastBeat = -1;
+    state.sipUntil = 0;
+    state.pushing = false;
+    state.started = false;
+    state.stampSounded = state.stampCounted = false;
     state.celebration = 0;
     state.stampAlpha = 0;
     state.bubbles.length = 0;
     state.floaters.length = 0;
     resetCoffees();
-    state.nextEvent = P.eventMin + Math.random() * (P.eventMax - P.eventMin);
+    scheduleReview();
     state.milestoneHit = {};
     state.winT = 0;
     Sfx.scratch(0);
@@ -1497,16 +1587,18 @@
     state.pushAmt = lerp(state.pushAmt || 0, targetPush, Math.min(1, dt * 12));
 
     if (state.mode === 'play') {
-      var prev = state.p;
+      state.guard = Math.max(0, state.guard - dt);
+      if (state.time - state.lastBeat > 0.95) state.combo = 0;
+      var rollback = state.guard > 0 ? 0 : rollbackRate(state.p);
       if (state.pushing && state.stamina > 0.004) {
         var speed = (P.spd0 + P.spd1 * state.stamina) * (state.boost > 0 ? P.boostMul : 1);
         state.p += speed * dt;
         state.stamina = Math.max(0, state.stamina - P.drain * dt);
       } else if (state.pushing) {
         // spent: straining in place, the bundle still creeps back
-        state.p -= rollbackRate(state.p) * 0.42 * dt;
+        state.p -= rollback * 0.42 * dt;
       } else {
-        state.p -= rollbackRate(state.p) * dt;
+        state.p -= rollback * dt;
         state.stamina = Math.min(1, state.stamina + P.regen * dt);
       }
       if (state.boost > 0) state.boost = Math.max(0, state.boost - dt);
@@ -1515,8 +1607,9 @@
       // coffee pickups
       for (var i = 0; i < state.coffees.length; i++) {
         var c = state.coffees[i];
-        if (!c.taken && prev < c.t * MAX && state.p >= c.t * MAX) {
+        if (!c.taken && state.p >= c.t * MAX) {
           c.taken = true;
+          state.sipUntil = state.time + 0.95;
           c.back = state.time + P.coffeeRespawn;
           state.stamina = Math.min(1, state.stamina + P.heal);
           floater('+커피', 'rgba(110,80,45,.95)');
@@ -1537,23 +1630,7 @@
         }
       });
 
-      // reviewer events
-      state.nextEvent -= dt;
-      if (state.nextEvent <= 0) {
-        state.nextEvent = P.eventMin + Math.random() * (P.eventMax - P.eventMin);
-        if (state.p > MAX * 0.06) {
-          if (Math.random() < 0.62) {
-            var d = P.slipMin + Math.random() * (P.slipMax - P.slipMin);
-            state.p = Math.max(0, state.p - d);
-            addBubble(['Fig.2 ?', 'Ref.?', '×', '…'][Math.floor(Math.random() * 4)], 'rgba(179,38,30,.9)');
-            Sfx.slip();
-          } else {
-            state.boost = P.boostDur;
-            addBubble('⏰', 'rgba(34,92,58,.9)');
-            Sfx.chime();
-          }
-        }
-      }
+      if (state.p < MAX) updateReview(dt);
 
       if (rec.best < Math.floor(state.p)) rec.best = Math.floor(state.p);
 
@@ -1602,7 +1679,30 @@
   var elScore = $('score'), elFill = $('barFill'), elCup = $('cupFill'), elRej = $('rejN');
   var lastShown = -1, lastFill = -1, lastCup = -1;
 
+  function updateRhythm() {
+    var label = $('revision'), cue = $('cue');
+    label.hidden = state.mode !== 'play' || (!state.started && !rec.rejects);
+    var round = rec.rejects === 0 ? 'Draft' : 'Reviewer #' + (rec.rejects + 1);
+    var rhythm = state.boost > 0 ? 'FEVER ' + Math.ceil(state.boost) + 's' :
+      'Combo ' + '●'.repeat(state.combo) + '○'.repeat(5 - state.combo);
+    var line = round + ' · ' + rhythm;
+    if (label.textContent !== line) label.textContent = line;
+    label.classList.toggle('hot', state.boost > 0);
+    var review = state.review;
+    var ready = review && review.left <= review.windowSec;
+    var sip = state.sipUntil > state.time;
+    cue.hidden = !review && !sip;
+    if (cue.hidden) return;
+    var message = review ? review.text + (ready ? '  반박! 탭 / R' : '  …') : '커피! 한 번 더 탭';
+    if (cue.textContent !== message) cue.textContent = message;
+    cue.classList.toggle('ready', !!ready);
+    cue.classList.toggle('sip', !review);
+    var fall = review ? clamp((0.85 + review.windowSec - review.left) / 0.85, 0, 1) : 1;
+    cue.style.top = (31 + 10 * fall) + '%';
+  }
+
   function updateHUD() {
+    updateRhythm();
     var v = Math.floor(state.p);
     if (v !== lastShown) { elScore.textContent = String(v); lastShown = v; }
     var pct = clamp(state.p / MAX * 100, 0, 100);
@@ -1628,9 +1728,7 @@
       updateHUD();
     }
     if (!state.boss) paint();
-    setTimeout(function () { $('hint').classList.add('gone'); }, 9000);
-
-  requestAnimationFrame(loop);
+    requestAnimationFrame(loop);
   }
 
   /* ============================================================
@@ -1659,12 +1757,17 @@
   }
 
   $('escChip').addEventListener('click', function (e) {
+    e.currentTarget.blur();
     e.preventDefault();
     if (state.recordOpen) { startFromRecord(); return; }
     setBoss(!state.boss);
   });
   $('escChip').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setBoss(!state.boss); }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      setBoss(!state.boss);
+    }
   });
 
   /* ============================================================
@@ -1686,8 +1789,12 @@
       setBoss(!state.boss);
       return;
     }
+    if (state.boss || state.recordOpen || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'KeyR' && !e.repeat && state.mode === 'play' && !isBtn(e.target)) {
+      strike(true);
+      return;
+    }
     if (e.code === 'Space' || e.key === ' ') {
-      if (state.boss) return;
       if (isBtn(e.target)) return;
       e.preventDefault();
       if (!e.repeat) setPush(true);
@@ -1713,6 +1820,7 @@
     if (state.boss || state.recordOpen) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
+    $('escChip').blur();
     $('hint').classList.add('gone');
     try { frame.setPointerCapture(e.pointerId); } catch (err) {}
     setPush(true);
@@ -1865,7 +1973,8 @@
      12. boot
      ============================================================ */
   $('rejN').textContent = String(rec.rejects);
-  state.nextEvent = P.eventMin + Math.random() * (P.eventMax - P.eventMin);
+  scheduleReview();
+  updateHUD();
   layout();
   window.addEventListener('resize', layout);
   window.addEventListener('orientationchange', function () { setTimeout(layout, 120); });
@@ -1890,13 +1999,16 @@
         rejects: rec.rejects, best: rec.best, totalPushes: rec.pushes,
         coffees: state.coffees.map(function (c) { return c.taken; }),
         stamp: state.stampAlpha, celebration: state.celebration, boss: state.boss,
-        recordOpen: state.recordOpen, boost: state.boost
+        recordOpen: state.recordOpen, boost: state.boost,
+        combo: state.combo, guard: state.guard, sip: state.sipUntil > state.time,
+        review: state.review && Object.assign({}, state.review)
       };
     },
     push: function (v) { setPush(!!v); },
     freeze: function () { state.frozen = true; },
     thaw: function () { state.frozen = false; },
     advance: function (sec) {
+      if (state.boss || state.recordOpen) return;
       var left = Math.max(0, sec);
       while (left > 0) { var d = Math.min(0.04, left); update(d); updateHUD(); left -= d; }
     },
