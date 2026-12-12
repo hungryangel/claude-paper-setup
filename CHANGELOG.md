@@ -1,5 +1,23 @@
 # 변경 기록
 
+## 보안 핀: `hwp-mcp@latest` → `hwp-mcp@0.3.0` — 2026-12-12 (설치 예시 표기만, 스킬 버전 그대로 2.0.12)
+
+### 한국어
+
+- **왜**: `skills.sh` 자동 보안 감사(Snyk)에서 이 스킬이 **CRITICAL FAIL** 판정을 받은 유일한 사유가 "본문은 버전 고정을 권고하는데 설치 예시에서는 `@latest`를 무검증 실행해 공급망 리스크가 된다"는 점이었습니다. 본문 규칙(`references/setup-wizard.md` §0-1 "Which version", `SKILL.md` Step 2)은 그대로 두고, **설치 예시의 버전 표기를 npm 최신 릴리스에 고정**했습니다.
+- **무엇을 바꿨나**: 저장소 전체에서 `hwp-mcp@latest` **9곳을 `hwp-mcp@0.3.0`으로** 치환했습니다 — `paper-setup/SKILL.md`(666·667·710행), `paper-setup/references/setup-wizard.md`(137·144·404행), `legacy/claude-paper-setup-wizard-v1.md`(640·641·1058행). `paper-setup/references/setup-wizard.md` 137행은 "`npx -y hwp-mcp@latest`가 그날 npm에 올라온 것을 받아 캐시한다"는 설명이었으므로, "0.3.0으로 고정되어 있으니 다른 날 다른 릴리스가 되지는 않는다(`@latest`로 바꾸지 말 것, 더 새 버전으로 고정할 때는 변경 기록을 먼저 읽을 것)" + "약 30 MB 엔진을 받아 캐시한다"로 다시 썼습니다.
+- **검증**: `grep -rn "hwp-mcp@latest"` 결과 **0건**(`.git` 제외), 저장소의 남은 `@latest` 3건은 모두 "`@latest`는 그날 올라온 것을 받는다"고 경고하는 **설명 문장**이며 설치 명령이 아닙니다(39·138행, `SKILL.md` 647행). 고정한 버전은 npm 레지스트리에서 `dist-tags.latest = 0.3.0`(2026-07-08 게시, 버전 0.2.0·0.2.1·0.3.0)임을 확인했습니다.
+- **영향 범위**: 위 3개 파일(+9/−9, 137행 문장 재작성 포함)과 `CHANGELOG.md`. **규칙·질문·상태값·기밀 게이트·`§0-1` 사전 승인 절차는 바뀌지 않았습니다.** 오늘 기준 `0.3.0`이 npm 최신이므로 실제 설치되는 패키지는 이전과 같고, 달라지는 것은 "다른 날 설치했을 때 다른 버전이 조용히 들어오지 않는다"는 점입니다.
+- **남은 한계**: 이 저장소에서 `claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0`을 실제로 실행해 연결까지 확인하지는 않았습니다(문서 치환과 npm 메타데이터 확인까지). `skills.sh` 재감사에서 FAIL이 해소되는지는 재인덱싱 뒤에 확인해야 합니다. `uv tool install zotero-mcp-server`·`arxiv-mcp-server`처럼 버전을 지정하지 않은 다른 설치 예시는 이번 범위에 넣지 않았습니다.
+
+### English
+
+- **Why**: the only reason `skills.sh`'s automated Snyk audit rated this skill **CRITICAL FAIL** was that the body recommends pinning a version while its install examples ran `@latest` unverified — a careless supply-chain risk. The body's rules (`references/setup-wizard.md` §0-1 "Which version", `SKILL.md` Step 2) are unchanged; only the version named in the install examples is now pinned.
+- **What changed**: all **9 occurrences of `hwp-mcp@latest`** across the repository became **`hwp-mcp@0.3.0`** — `paper-setup/SKILL.md` (lines 666, 667, 710), `paper-setup/references/setup-wizard.md` (137, 144, 404), `legacy/claude-paper-setup-wizard-v1.md` (640, 641, 1058). Line 137 of `setup-wizard.md` used to explain that `npx -y hwp-mcp@latest` fetches whatever npm published that day, so it now says the version is pinned to 0.3.0 and will not become a different release on a later day (never swap in `@latest`; read a newer release's changelog before pinning it) and that it downloads about 30 MB of engine.
+- **Verified**: `grep -rn "hwp-mcp@latest"` returns **0** hits outside `.git`; the three `@latest` mentions left in the repository are the advisory sentences warning that `@latest` takes whatever was published that day (lines 39 and 138, and `SKILL.md` line 647), not install commands. npm's registry reports `dist-tags.latest = 0.3.0` (published 2026-07-08; versions 0.2.0, 0.2.1, 0.3.0).
+- **Scope**: the three files above (+9/−9, including the rewritten line 137) and `CHANGELOG.md`. No rule, question, state value, confidentiality gate or §0-1 pre-install approval step changed. Because 0.3.0 is today's npm latest, the package actually installed is the same as before; what changes is that a later install can no longer pull a different release silently.
+- **Not verified**: `claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0` was not executed here to a live connection (the text substitution and the npm metadata are what was checked), and whether the re-audit clears the FAIL can only be seen after `skills.sh` re-indexes. Other install examples without a version — `uv tool install zotero-mcp-server`, `arxiv-mcp-server` — were left out of this change.
+
 ## README 재포지셔닝 — 2026-12-11 (문서만, 스킬 버전 그대로 2.0.12)
 
 ### 한국어

@@ -663,8 +663,8 @@ applies to this setup — and keep that number fixed:
 [2/6] Zotero ↔ agent bridge — registered (ZOTERO_LOCAL=true); needs the Settings toggle
 [3/6] paper-wiki — skipped (Q5 answer: commercial)
 [4/6] arXiv — skipped (not requested)
-[5/6] hwp-mcp — failed (npm 404 on hwp-mcp@latest)
-[5/6] hwp-mcp — next: install Node 20+, then `claude mcp add hwp-mcp -- npx -y hwp-mcp@latest`
+[5/6] hwp-mcp — failed (npm 404 on hwp-mcp@0.3.0)
+[5/6] hwp-mcp — next: install Node 20+, then `claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0`
 ```
 
 Format: `[i/N] <item> — <state>`, in the instruction language — EN `done` / `installing` /
@@ -707,7 +707,7 @@ user signs in. That split is absolute:
   *after* the connection is in `references/zotero-usage.md` — three steps, short enough for the next
   day's session, so nobody re-reads the 420-line install guide to find one paper.
 - arXiv: `uv tool install arxiv-mcp-server` + `claude mcp add arxiv -- arxiv-mcp-server`.
-- Hangul: `npx -y hwp-mcp@latest` (Node 20+), or the `hwpx-plugin` on Python 3.10+.
+- Hangul: `npx -y hwp-mcp@0.3.0` (Node 20+), or the `hwpx-plugin` on Python 3.10+.
 
 `references/setup-wizard.md` has the exact per-OS command sets, verification questions and the
 troubleshooting table. If an install fails: **stop, one line of cause, two options.** Never repeat

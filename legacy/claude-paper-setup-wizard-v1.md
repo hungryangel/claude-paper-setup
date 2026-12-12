@@ -637,8 +637,8 @@ winget install -e --id astral-sh.uv --accept-source-agreements --accept-package-
 `rhwp`(Rust+WebAssembly) 엔진 기반이다. `.hwp`를 `.hwpx`로 바꾸지 않고 직접 고칠 수 있고, 엔진이 WASM이라 한컴오피스가 없어도 OS를 가리지 않는다. 에이전트가 자연어로 부르는 도구 36개(엔진 도구까지 기본 51개)를 준다.
 
 ```bash
-claude mcp add hwp-mcp -- npx -y hwp-mcp@latest
-claude mcp list | grep hwp-mcp      # hwp-mcp: npx -y hwp-mcp@latest - ✓ Connected
+claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0
+claude mcp list | grep hwp-mcp      # hwp-mcp: npx -y hwp-mcp@0.3.0 - ✓ Connected
 ```
 - `✓ Connected`가 안 뜨면 **세션을 재시작**한 뒤 다시 확인한다(MCP 도구는 세션 시작 때 로드된다).
 - 첫 호출 때 엔진(`rhwp` 바이너리, 약 30MB)을 한 번 내려받는다. 그동안은 로컬 도구 36개만 보이고, 준비가 끝나면 도구 목록이 자동으로 늘어난다.
@@ -1055,7 +1055,7 @@ results/ 를 보고, 내가 쓰려는 다음 주장이 데이터로 뒷받침되
 | winget 설치가 UAC에서 멈춤 | 관리자 권한 요구(모든 사용자 설치) | 사용자가 "예"를 누른다. 안 되면 공식 다운로드 페이지로 대체 |
 | `open -a Zotero` 가 안 됨 | 앱 이름·경로 차이 | `open -a /Applications/Zotero.app` 또는 Finder에서 직접 실행 |
 | 드라이브 로그인했는데 폴더가 안 보임 | 로그인 창을 닫았거나 동기화 미설정 | 메뉴 막대·트레이에서 다시 로그인, 스트리밍/미러링 선택 확인 |
-| `hwp-mcp` `✗ Failed to connect` | v0.2.0 bin 버그 또는 npx 캐시 | `claude mcp remove hwp-mcp` 후 `claude mcp add hwp-mcp -- npx -y hwp-mcp@latest` (또는 `npm cache clean --force`) |
+| `hwp-mcp` `✗ Failed to connect` | v0.2.0 bin 버그 또는 npx 캐시 | `claude mcp remove hwp-mcp` 후 `claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0` (또는 `npm cache clean --force`) |
 | `hwp-mcp` 도구가 안 보임 | 세션을 안 꺼다 켰다 함 | Claude Code 세션 재시작(MCP 도구는 세션 시작 때 로드된다) |
 | `npx: command not found` / ESM 에러 | Node 18 이하 | Node 20 이상 설치(§2.5) 후 새 터미널에서 재시도 |
 | `hwp_engine_status`가 계속 `downloading` | rhwp 바이너리(약 30MB) 다운로드 중 또는 방화벽 | 1~2분 기다린다. 막히면 `HWP_MCP_NO_DOWNLOAD=1`로 로컬 도구만 쓰고 그 사실을 보고 |

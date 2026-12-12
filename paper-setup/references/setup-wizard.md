@@ -134,14 +134,15 @@ three seconds; on a timeout, wait a minute and narrow the query instead of retry
 ## 4. Hangul documents (.hwp / .hwpx)
 
 Only when the user submits to a Korean institution form. Pick **one** of the two — and run the §0-1
-gate first: `npx -y hwp-mcp@latest` fetches whatever npm publishes that day and caches it on the
-machine, so name the version it resolved to, say that the only change is one entry in the agent's MCP
-list (plus a download cache), and get a yes before running it.
+gate first: `npx -y hwp-mcp@0.3.0` (the version is pinned here, so it does not become a different
+release on a later day — never swap in `@latest`, and read a newer release's changelog before pinning
+it) downloads about 30 MB of engine and caches it on the machine. Name the version, say that the only
+change is one entry in the agent's MCP list (plus a download cache), and get a yes before running it.
 
 ```bash
 # Option A — hwp-mcp (read, edit text, fill templates; no Hangul Office needed)
 # Node 20+
-claude mcp add hwp-mcp -- npx -y hwp-mcp@latest
+claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0
 
 # Option B — hwpx-plugin (Markdown ↔ HWPX, label-based form filling, format checks)
 # Python 3.10+, uv
@@ -401,7 +402,7 @@ here after its row said `connected` corrects that row.
 | `zotero-mcp` command missing | Old package name installed | `pip uninstall zotero-mcp`, then `uv tool install zotero-mcp-server` |
 | Drive folder missing after sign-in | Sign-in window closed, sync not chosen | Re-open from the menu bar, choose stream or mirror |
 | `open -a Zotero` fails | App name differs | `open -a /Applications/Zotero.app` |
-| `hwp-mcp` "Failed to connect" | v0.2.0 bin bug or npx cache | `claude mcp remove hwp-mcp`, then `claude mcp add hwp-mcp -- npx -y hwp-mcp@latest` |
+| `hwp-mcp` "Failed to connect" | v0.2.0 bin bug or npx cache | `claude mcp remove hwp-mcp`, then `claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0` |
 | Hangul tools missing in session | MCP tools load at session start | Restart the agent session |
 | `npx: command not found` / ESM error | Node below 20 | Install Node 20+, new terminal |
 | `hwp_engine_status` stuck at `downloading` | ~30 MB engine download | Wait 1–2 minutes; if blocked, set `HWP_MCP_NO_DOWNLOAD=1` and say so |
