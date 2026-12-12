@@ -164,11 +164,14 @@ def run_checks(repo: Repo) -> None:
           f"never translate: {en_notice}" in repo.description and
           f"| EN | {en_notice} |" in private.splitlines(), "")
     check("privacy precedes progress before skill load",
-          repo.description.startswith("Unpublished/internal/confidential/under review: FIRST visible text")
-          and "BEFORE tools or skill announcements" in repo.description
-          and "No local-only claim" in repo.description, "")
+          repo.description.startswith("Unpublished/internal/confidential/under review: no tools or local-only claim.")
+          and "First progress message = notice. No preamble" in repo.description, "")
+    project = repo.skill.partition("# Academic Paper Project\n")[2].split("\n", 1)[0]
     check("project pointer includes startup notice",
-          "before progress or tools" in repo.skill and "{private opening}" in repo.skill, "")
+          "before any plan or tool" in project and "{private opening}" in project, "")
+    check("project pointer limits metadata and zero sharing",
+          "(b) approved metadata only, no PDF or excerpts" in project and
+          "(c) no sharing, no input or results" in project, "")
     check("metadata and zero-sharing boundaries before skill load",
           "approved metadata only, never open PDF" in repo.description and
           "zero sharing: no input, paste, or results" in repo.description, "")
@@ -398,11 +401,14 @@ def run_checks(repo: Repo) -> None:
 # --- self-test: mutations must be caught -----------------------------------
 
 MUTATIONS = [
+    ("project pointer invites excerpts",
+     {SKILL: ("(b) approved metadata only, no PDF or excerpts", "(b) paste selected excerpts")},
+     "project pointer limits metadata and zero sharing"),
     ("discovery opening paraphrased",
      {SKILL: ("and its citations stay", "and citations are")},
      "exact EN opening at discovery and in router"),
     ("preliminary announcement allowed",
-     {SKILL: ("BEFORE tools or skill announcements", "after a progress message")},
+     {SKILL: ("First progress message = notice. No preamble", "Announce a plan first")},
      "privacy precedes progress before skill load"),
     ("no-sharing requests a paste",
      {SKILL: ("zero sharing: no input, paste, or results", "zero sharing: paste an excerpt")},
