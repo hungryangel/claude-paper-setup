@@ -141,6 +141,8 @@ def run_checks(repo: Repo) -> None:
               "Before any progress message or tool", "under review", "unpublished", "no sharing",
               "심사 중", "미발표", "무공유", "査読中", "未発表", "共有しない", "审稿中", "未发表", "不共享",
               "later user reply", "No file access", "END THE TURN", "(a)", "(b)", "(c)")), "")
+    check("notice language follows original request",
+          "ORIGINAL user request" in private and "English request → copy EN verbatim" in private, "")
     for lang, opening in (("EN", "External search and DOI lookup are stopped"),
                           ("KO", "이 원고는 외부 검색과 DOI 조회를 중단했고"),
                           ("JA", "査読中のため外部検索もDOI照会も行っておらず"),
@@ -149,6 +151,8 @@ def run_checks(repo: Repo) -> None:
               any(line.startswith(f"| {lang} | {opening}") and "not checked" in line
                   and line.count("。" if lang in ("JA", "ZH") else ".") == 2
                   for line in private.splitlines()), "")
+    check("public notice before any Read",
+          "before calling Read" in router and "send it NOW before the next tool call" in repo.paper_read, "")
     check("public preview stops until later approval",
           "Turn 1 is preview only" in router and "new user reply approving that path" in router, "")
 

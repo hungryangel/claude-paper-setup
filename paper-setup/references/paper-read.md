@@ -5,6 +5,9 @@ or no-sharing request stops here. Output the exact two sentences first, then the
 choices and stop. A path or an attachment never selects (a). Only a later explicit (a)
 permits reading the private PDF. Do not request input for (c). No external lookup.
 
+**Public path preflight.** Check the visible chat history now. If you have not already
+sent the §1 hosting notice as assistant text, send it NOW before the next tool call.
+Thinking, a tool description, or a notice in the final note does not count.
 For a public paper, aim for a six-field preview within five minutes. Defer every write
 until a separate reply approves the displayed path.
 
