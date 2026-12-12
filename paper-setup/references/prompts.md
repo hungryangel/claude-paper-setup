@@ -71,6 +71,9 @@ Read 01_papers/<file>.pdf and report:
 Mark anything not in the paper as [needs check].
 ```
 
+Five minutes instead of twenty, and no project folder needed, is `paper-read.md`: six lines, a page
+number on each, and the tool that read the PDF written in the note.
+
 **2-3. Cluster by theme, not by paper**
 
 ```text

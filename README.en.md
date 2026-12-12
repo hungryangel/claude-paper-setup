@@ -12,7 +12,13 @@ Setup is one link. Paste it into Claude Code and it builds your paper folder, yo
 [![release](https://img.shields.io/github/v/release/hungryangel/claude-paper-setup?label=release)](https://github.com/hungryangel/claude-paper-setup/releases) [![license](https://img.shields.io/github/license/hungryangel/claude-paper-setup)](LICENSE)
 
 > [!NOTE]
-> This is a free tool built by one person. It is not affiliated with Anthropic, and the files the AI reads are sent to the model provider. If your manuscript is under review, it tells you that up front and lets you decide whether to share the original.
+> This independent, free tool is unaffiliated with Anthropic. Files the AI reads are sent to the model provider.
+
+> [!WARNING]
+> **For confidential, unpublished or under-review work, run the wizard in an empty project first.**
+> Codex CLI 0.177.3 omits skill descriptions at startup by default (`omit_skill_descriptions = true`). If you copy only the skill without project rules, Codex may inspect file metadata or read the manuscript before asking what you agree to share. It cannot enforce a first-response notice in this setup.
+>
+> In our English-language tests in projects initialized with `AGENTS.md` and `CLAUDE.md`, Codex gave the two-sentence notice first and waited for a sharing choice. These instructions do not block file access. Test with a synthetic PDF in a fresh session before adding private files.
 
 ## Why start from the reviewer response
 
@@ -50,7 +56,7 @@ This tool was designed backwards from that stretch. What a reviewer response dem
 
 ## Who this is for
 
-- **Anyone sitting on a major revision with a response letter to write** — twenty reviewer comments, no time, and no clear record of what changed for which comment. An existing manuscript never goes through the setup wizard again; it goes straight to the reviewer-response stage.
+- **Anyone sitting on a major revision with a response letter to write** — twenty reviewer comments, no time, and no clear record of what changed for which comment. If you have already initialized the project, go straight to the reviewer-response stage.
 - **A new graduate student or researcher whose desk is already buried in papers** — the PDFs have piled up and there is no obvious place to start. It builds the paper folder and the literature-note structure first, so you can open with "read these three PDFs and pull out the research gap."
 - **Anyone who worries an AI will invent a citation** — every citation you attach to a draft is checked in three passes (exists → metadata → page), and anything it cannot confirm stays `[unverified]`. Not inventing is the rule it works by.
 - **Someone who thinks in Korean and writes in English** — instructions in Korean, manuscript in English, with the register and notation rules in `references/languages.md`.
@@ -66,7 +72,7 @@ A normal AI chat forgets the paper you read yesterday, does not remember what a 
 | **Memory** | Starts from a blank page every session | Your paper folder, working rules, and bibliography carry over to the next session |
 | **Numbers and citations** | Plausible-sounding sentences | Three-step check — existence → metadata → page number — with `[unverified]` when it can't confirm |
 | **Submission** | Formatting each journal by hand | Journal formatting and a reviewer response table in the same flow |
-| **Confidentiality** | Paste first, think later | A manuscript under review is flagged in its first two sentences, and outside lookups stop |
+| **Confidentiality** | Paste first, think later | Project instructions require a disclosure, a sharing choice and a pause on external lookups |
 | **Language** | Mostly English instructions | Instructions in Korean with an English manuscript; four languages under the same rules |
 
 ## What's inside
@@ -79,6 +85,7 @@ A normal AI chat forgets the paper you read yesterday, does not remember what a 
 - **references/response-to-reviewers.md** — reviewer replies and a point-by-point table, the revision map, the editor's letter, the resubmission checklist.
 - **references/prompts.md** — ready-to-paste prompts for each stage.
 - **references/zotero-usage.md** — the three steps after the Zotero connection: put in, find and read, export to `refs.bib`.
+- **references/paper-read.md** — one public PDF into a one-page note (five-minute target): no wizard, three reading routes in order (host reader → macOS `osascript` → pinned `pypdf`), six lines each with a page number, and the path approved before anything is written.
 
 ## Install (20 minutes)
 
@@ -103,7 +110,7 @@ https://github.com/hungryangel/claude-paper-setup
 
 ### Method B — download it yourself
 
-1. Grab `paper-setup-v2.0.12.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
+1. Grab `paper-setup-v2.1.0.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
 2. Unzip it and put the `paper-setup` folder here.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
@@ -111,11 +118,25 @@ https://github.com/hungryangel/claude-paper-setup
 
 A first setup takes 25–40 minutes; if you already have a manuscript, about 5.
 
+### Any of them — Claude Code · Codex · Cursor
+
+The same Markdown skill works across hosts. When each host loads project instructions can vary.
+
+| Agent | How to start |
+| --- | --- |
+| Claude Code | Put it at `~/.claude/skills/paper-setup` and it is picked up by folder name; if not, type `/paper-setup` and repeat the request |
+| Codex | Put the folder anywhere and name the path to `SKILL.md` in the chat — the same wizard runs |
+| Cursor | The same: open the folder and point at `SKILL.md` |
+
+- A host that does not look for a skills folder still works: **naming the path once** carries the setup and every later stage.
+- Before working with private material, **initialize an empty project**. Even if you skip tool installs, the wizard writes the same two-line privacy header with all four language versions to `AGENTS.md` and `CLAUDE.md` and checks each file.
+- In a fresh session at the project root, test with a synthetic PDF first. Expect two fixed sentences in the request language, then a choice of full text, approved metadata only or no sharing. Before the choice there should be no file inspection (even `ls` or `stat`), reading, external lookup or writing. Copying the skill alone does not create these startup rules. Withhold private material if the host accesses files early.
+
 When the installs finish, the wizard shows you **what is actually there** as one table — item, version, state (installed / connected / skipped / failed) — and the same table is written to `paper-setup-log.md` in your project folder. Anything missing or not connected comes with its one next step.
 
 ## Your first message
 
-When the setup ends — or when the manuscript is already out for review — paste one of these. Right after a setup the wizard offers **one of them** as the next action; a manuscript whose reviews have come back goes straight to the first line. Change only the file name or the folder.
+After setup, check that the privacy notice appears before you use confidential material. Choose a request below. If you have received reviews, start with the first one.
 
 ```text
 Read this decision letter and build a point-by-point table and a draft response — with the location in the revised manuscript
@@ -128,7 +149,7 @@ Pick one paper I added to Zotero recently and summarise it by bibliography, abst
 - The second opens on papers you have not read yet; the third checks the citations in something you already wrote.
 - The fourth needs a connected Zotero library. If the install receipt says `skipped` or `failed` for Zotero, take that row's one next step first.
 - All four run under the same rule: no invented evidence, and a citation that could not be confirmed stays `[unverified]`.
-- With a manuscript under review, that first line **opens with the two confidentiality sentences before anything else** and stops external search and DOI lookup (citations stay `not checked`). Whether the original goes to the model provider is your choice.
+- During review, the instructions require the agent to pause external searches and DOI lookups and keep citations marked `not checked`. Stop if the notice and sharing choices do not appear first.
 
 ## Say it in plain language — no commands
 
@@ -140,6 +161,7 @@ No slash commands and no special phrasing: say what you are trying to do, and it
 | The tool that fits this stage | `Which tool should I use at this stage?` |
 | A proposal skeleton, or the gap | `Draft a proposal skeleton` · `find the research gap` |
 | The papers you put into Zotero, sorted out | `I added a paper to Zotero — summarise and organise it` |
+| One PDF read into a one-page note | `Read this paper and make a note` · `이 PDF 읽고 노트 한 장 만들어 줘` |
 | A figure or a number checked against the data | `Check my paper's figure against the underlying data` |
 | Whether the citations are real | `Check whether these citations are right` (it asks once whether you mean DOI, numbers or a reviewer point) |
 | Formatted for a journal | `Format this for the journal's submission rules` |
@@ -168,13 +190,20 @@ To run the code on your own machine, open the Claude desktop app → Settings �
 
 Running inside Claude Code, Codex or Cursor does not mean this session can call Claude Science; that is a different question from whether you can open the page. It is offered once when confirmed, and when it is not, the work proceeds with local Python/R and is not offered again. Claude Science is not HIPAA eligible, so clinical and protected material is not attached to it.
 
+## Read a public paper in v2.1.0
+
+Try `Read this public PDF and show me a one-page note with page references.` The `paper-read` workflow skips setup and aims to preview six fields in five minutes. To save the note, check the proposed path and approve it in a follow-up message.
+
+- The first 240 lines of `SKILL.md` cover disclosure to the model provider, sharing choices for private work, the `[number unverified]` label for values read from images and approval before saving. These instructions apply once the host reads the skill.
+- The installation examples pin `arxiv-mcp-server==0.8.2` and `zotero-mcp-server==0.18.0`.
+
 ## What's new in v2
 
 - **Reviewer responses** — the decision letter becomes a point-by-point table, with the location, status and revision map built alongside the letter.
 - **Four languages** — no more Korean-only guidance while you write in English.
 - **Journal formatting** — you no longer have to match each journal's style by hand.
 - **Citation checks** — existence, metadata, and page numbers are cross-checked, and anything unconfirmed stays `[unverified]`.
-- **Confidentiality gate** — a manuscript under review is flagged in the first two sentences and outside lookups stop.
+- **Private manuscripts** — The wizard writes notices in four languages and the sharing rules to both project instruction files.
 - **Install receipt** — each install is reported as it runs, and when they finish you get the list, the versions and the state in one table, saved to the log. A first setup is less likely to hide a gap until later.
 - **A stage router** — the current stage (question, literature, analysis, draft, verification) decides the tool and the one next action. The first setup screen offers one action; the rest open on request.
 - **Zotero after the connection** — putting one paper in, finding it again and exporting it live in a short reference of their own.
@@ -187,14 +216,14 @@ Running inside Claude Code, Codex or Cursor does not mean this session can call 
 
 - **It runs on your computer** — the files live in `~/.claude/skills/paper-setup`, and there are no executables.
 - **Your manuscript stays in your folder** — your working folder and bibliography stay on your machine or in your own Google Drive.
-- **The files the AI reads, though** — are sent to the model provider. A manuscript under review is told this first, and you decide whether to share the original.
+- **What the model provider receives** — Files and metadata the AI reads and any text you paste into chat. Check your sharing permissions first.
 - **A reviewer response never leaves on its own** — nothing is submitted until you send it, and a change that is not in the file is never written up as revised.
 - **Non-commercial** — `paper-wiki` is free for non-commercial research and study only.
 
 ## FAQ
 
 **What if I only need the reviewer response?**
-That works. An already-submitted manuscript skips the setup wizard and goes straight to the reviewer-response stage. Point it at the decision letter and the manuscript, say `Write my response to the reviewers`, and it runs the point-by-point table → location checks → response in R-A-C form → revision map → resubmission checklist. Because the manuscript is under review, the two confidentiality sentences come first and external search and DOI lookup stay stopped meanwhile.
+Yes. In an initialized project, check the notice and choose what to share. Ask `Write my response to the reviewers`. Using the material you approved, the agent prepares a response table, manuscript locations, a draft letter, a revision map and a resubmission checklist.
 
 **Do I need Python?**
 No. Literature work, the paper folder, the Zotero connection and the three-pass citation check run without it. Python 3.10+ is only for the optional tools — `paper-wiki`, statistics and charts, `hwpx-plugin` — and when it is missing those rows say `skipped` while everything else continues.
@@ -214,7 +243,7 @@ The skill is MIT and free. You need a Claude Code Pro subscription or higher, an
 ## Repository layout
 
 ```
-paper-setup/          the skill itself (SKILL.md + 7 references)
+paper-setup/          the skill itself (SKILL.md + 8 references)
 assets/               flow diagram images
 legacy/               the v1 wizard (for reference)
 CHANGELOG.md          what changed in each version

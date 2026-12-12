@@ -19,13 +19,24 @@ names above are the tools it works with.
    declarations, anonymisation, cover letter), point-by-point reviewer responses with a revision map,
    and a three-pass citation check against DOI registries and the PDFs on disk.
 
+## Before using private material
+
+> [!WARNING]
+> **For confidential, unpublished or under-review work, run the wizard in an empty project first.**
+> Codex CLI 0.177.3 omits skill descriptions at startup by default (`omit_skill_descriptions = true`). If you copy only the skill without project rules, Codex may inspect file metadata or read the manuscript before asking what you agree to share. It cannot enforce a first-response notice in this setup.
+>
+> In our English-language tests in projects initialized with `AGENTS.md` and `CLAUDE.md`, Codex gave the two-sentence notice first and waited for a sharing choice. These instructions do not block file access. Test with a synthetic PDF in a fresh session before adding private files.
+
+Check that both files have the same two-line header. Expect a choice of full text,
+approved metadata only or no sharing before any file inspection.
+
 ## What you get, stage by stage
 
 | Stage | What the skill does |
 | --- | --- |
 | Setup | Detects the OS, reports every install as it runs, creates the paper folder and the project rules (`CLAUDE.md` and a two-line `AGENTS.md`), then prints an install receipt (item, version, state) before proving it works with six checks |
 | Question | Research-gap search, FINER scoring, early reviewer attacks, a frozen protocol file |
-| Literature | Database-specific search strings, 20-minute reading routine, theme clustering instead of paper-by-paper summaries |
+| Literature | Database-specific search strings, a 20-minute reading routine or the five-minute one-page note (`paper-read.md`), theme clustering instead of paper-by-paper summaries |
 | Drafting | IMRAD skeleton with claims per section, evidence-constrained writing, register matching for your language |
 | Submission | Venue profile, reference style mapping, abstract rebuild, declarations, anonymisation, cover letter, pre-submission checklist |
 | Review | Decision-letter parsing, point-by-point table, R-A-C responses in four languages, revision map, editor letter |
@@ -52,15 +63,14 @@ names above are the tools it works with.
   without your approval.
 - It does not put your words into a search box. A DOI may be looked up in a public registry only while
   the work is not confidential; a sentence from your manuscript is never a query, and you are never
-  asked to run the lookup yourself instead. Once the work is
-  confidential, embargoed or under review, no external request at all is made — no search and no DOI
-  lookup — and the check reports what is still open. Any external search needs your approval and uses
+  asked to run the lookup yourself instead. For confidential, embargoed or under-review work, the rules prohibit
+  external searches and DOI lookups and require a report on what remains unchecked. Any external search needs your approval and uses
   terms you confirmed.
 - It says where your file goes before asking for it, in one line and in your language. A manuscript,
 a PDF or a paragraph you paste is sent to the hosted model provider running the agent — a file that
 already sits in a folder on your computer included — so it is not processed locally. On a
-confidential, embargoed or under-review manuscript the reply opens with two fixed sentences: search
-and DOI lookup are stopped and the citation status is `not checked`; then that the files it reads
+confidential, embargoed or under-review manuscript the instructions require two opening sentences. Search
+and DOI lookup are paused and the citation status is `not checked`. The files it reads
 (local PDFs included), the bibliographic metadata and anything you paste go to the hosted model
 provider. Under a length limit other text is cut and those two sentences stay.
 - It offers three routes and says what each one sends: the full text (read by the agent and sent to
@@ -109,6 +119,8 @@ paper-setup/
     ├── prompts.md                    the five-stage copy-paste prompt library
     ├── journal-formatting.md         venue profile, style map, declarations, files
     ├── response-to-reviewers.md      point-by-point table, R-A-C, disagreement scripts
+    ├── zotero-usage.md                put one in, find it again, export refs.bib
+    ├── paper-read.md                one PDF into a one-page note (five-minute target), no wizard
     └── citation-verification.md      three-pass verification and reporting
 ```
 
