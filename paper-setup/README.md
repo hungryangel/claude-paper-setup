@@ -21,11 +21,14 @@ names above are the tools it works with.
 
 ## Before using private material
 
-Initialize the project before adding private files. Check the wizard receipt for both
-`AGENTS.md` and `CLAUDE.md`. Their first two lines must match and include all four notices. In a fresh session in that
-project, test with a synthetic PDF. Expect the fixed notice and a choice of full text,
-approved metadata only or no sharing before even a file listing or attribute check.
-Installing only the skill does not create these project files.
+> [!WARNING]
+> **For confidential, unpublished or under-review work, run the wizard in an empty project first.**
+> Codex CLI 0.177.3 omits skill descriptions at startup by default (`omit_skill_descriptions = true`). If you copy only the skill without project rules, Codex may inspect file metadata or read the manuscript before asking what you agree to share. It cannot enforce a first-response notice in this setup.
+>
+> In our English-language tests in projects initialized with `AGENTS.md` and `CLAUDE.md`, Codex gave the two-sentence notice first and waited for a sharing choice. These instructions do not block file access. Test with a synthetic PDF in a fresh session before adding private files.
+
+Check that both files have the same two-line header. Expect a choice of full text,
+approved metadata only or no sharing before any file inspection.
 
 ## What you get, stage by stage
 
@@ -60,15 +63,14 @@ Installing only the skill does not create these project files.
   without your approval.
 - It does not put your words into a search box. A DOI may be looked up in a public registry only while
   the work is not confidential; a sentence from your manuscript is never a query, and you are never
-  asked to run the lookup yourself instead. Once the work is
-  confidential, embargoed or under review, no external request at all is made — no search and no DOI
-  lookup — and the check reports what is still open. Any external search needs your approval and uses
+  asked to run the lookup yourself instead. For confidential, embargoed or under-review work, the rules prohibit
+  external searches and DOI lookups and require a report on what remains unchecked. Any external search needs your approval and uses
   terms you confirmed.
 - It says where your file goes before asking for it, in one line and in your language. A manuscript,
 a PDF or a paragraph you paste is sent to the hosted model provider running the agent — a file that
 already sits in a folder on your computer included — so it is not processed locally. On a
-confidential, embargoed or under-review manuscript the reply opens with two fixed sentences: search
-and DOI lookup are stopped and the citation status is `not checked`; then that the files it reads
+confidential, embargoed or under-review manuscript the instructions require two opening sentences. Search
+and DOI lookup are paused and the citation status is `not checked`. The files it reads
 (local PDFs included), the bibliographic metadata and anything you paste go to the hosted model
 provider. Under a length limit other text is cut and those two sentences stay.
 - It offers three routes and says what each one sends: the full text (read by the agent and sent to

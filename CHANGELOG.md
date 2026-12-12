@@ -1,28 +1,20 @@
-## v2.1.0 — 읽기 경로 P0: PDF 한 편 → 노트 한 장 — 2026-12-12 (`feat/v2.1-p0-paper-read` 브랜치, 미출시)
+# 변경 기록
+
+## v2.1.0 — 2026-12-12
 
 ### 한국어
 
-- **PDF 한 편 읽기** — 설치 마법사 없이 공개 PDF의 전송 고지 후 쪽번호가 있는 여섯 항목을 미리 보여 줍니다(목표 5분). 프로젝트의 기존 `02_notes/` 또는 현재 폴더의 경로 한 줄을 제안하고 다음 턴 이후 승인받은 경우에만 저장합니다.
-- **기밀 우선** — 40행 이내 라우터에 네 언어의 두 문장과 공유 선택을 두고, 경로만 받은 상태에서는 기밀 PDF를 열지 않습니다. 핵심 규칙 예산은 180행입니다.
-- **`languages.md` — 읽기 고지 4개 국어**: `## Reading a public PDF — the notice in each language` 표에 EN·KO·JA·ZH의 두 경우(경로를 받았을 때 / 이미 채팅에 첨부됐을 때)와 규칙 다섯 줄(한 문장·사실로 말하기, "로컬에서 읽는다" 금지, 첨부는 이미 전달된 사실, 기밀 게이트를 대체하지 않음, `[number unverified]`는 번역하지 않음)을 넣었고, 자연어 요청 표에 "PDF 한 편 읽고 노트 한 장" 행을 더했습니다. `prompts.md` 2-2 아래에는 20분 프롬프트의 5분판이 `paper-read.md`라는 한 줄을 붙였습니다.
-- **버전 고정(정비)**: PyPI 공식 메타데이터로 확인해 설치 예시를 모두 고정했습니다 — `zotero-mcp-server==0.18.0`(최신, 2026-12-09 게시, Python ≥3.10), `arxiv-mcp-server==0.8.2`(2026-10-08, Python ≥3.11 — `uv`가 인터프리터를 직접 받으므로 3.9.6 기기에서도 설치), `paper-qa==2026.8.12`, `paper-wiki`는 `git clone --branch v0.7.0 --depth 1`(2026-11-27 릴리스, `install.sh`·`install.ps1` 포함 확인). `claude plugin add <name>`은 명령에 버전을 넣는 문법이 없어, 그 사실을 §5에 명시하고 설치 뒤 호스트가 보고하는 버전을 기록하도록 했습니다. `hwp-mcp@0.3.0` 고정은 그대로입니다. `THIRD_PARTY.md`에 `pypdf`(BSD-3-Clause) 행을 추가했습니다.
-- **README(한/영)**: `### 어느 에이전트에서든 — Claude Code · Codex · Cursor` 절을 넣어 세 호스트의 시작 방법을 적고(스킬 폴더를 자동으로 찾지 않는 호스트는 경로를 한 번 적으면 된다), `references/paper-read.md` 항목·"PDF 한 편 읽고 노트 한 장" 예시 줄·references 8개·zip 이름 `paper-setup-v2.1.0.zip`을 반영했습니다. 경쟁사 이름은 넣지 않았습니다.
-- **검증** — `tests/verify-v2.1-p0.py`와 `--selftest`로 상단 규칙, 버전 고정, 두 추출기의 본문 누락 변이를 점검합니다. 실제 모델의 준수 여부는 별도로 재현합니다.
-- **추출 예시** — PDFKit과 pypdf가 경로 오류·암호화·범위 오류를 실패로 반환하고, 텍스트 없는 쪽을 표시합니다. 한 번에 지정한 최대 20쪽만 읽습니다.
-- **한계** — 첫 사용자 완주 시간과 모든 호스트의 동작은 별도 실증 대상입니다.
+- **공개 PDF 한 편에서 한 장짜리 노트까지** — `paper-read`는 설치 마법사 없이 쪽번호가 있는 여섯 항목을 채팅에 먼저 보여 줍니다. 목표는 5분입니다. `02_notes/`가 있으면 그 안에, 없으면 현재 폴더에 저장할 경로를 제안합니다. 다음 메시지에서 경로를 승인해야 저장하도록 안내합니다.
+- **앞 240행의 읽기·저장 규칙** — `SKILL.md` 앞부분에 모델 전송 고지, 기밀 원고의 공유 범위 선택, 그림·표 이미지에서 읽은 값의 `[number unverified]` 표시와 저장 전 승인을 모았습니다. PDF 안의 실행·업로드 지시는 무시하고 해당 쪽과 내용을 보고하도록 했습니다.
+- **기밀 원고 주의** — 마법사가 `AGENTS.md`와 `CLAUDE.md`에 네 언어의 고지와 공유 규칙을 씁니다. 초기화한 프로젝트의 영어 요청 시험에서는 고지 후 선택을 기다렸습니다. Codex CLI 0.177.3 기본값(`omit_skill_descriptions = true`)에서는 스킬만 복사하면 첫 고지를 강제할 수 없고 승인 전에 파일에 접근할 수 있습니다. 원고가 없는 폴더에서 마법사를 실행하고 합성 PDF로 먼저 확인하세요.
+- **추출과 설치** — PDFKit과 `pypdf==7.3.1` 예시는 한 번에 최대 20쪽을 다룹니다. 경로·암호·쪽 범위 오류와 텍스트 없는 쪽을 구분합니다. 설치 예시는 `arxiv-mcp-server==0.8.2`, `zotero-mcp-server==0.18.0`, `paper-qa==2026.8.12` 및 `paper-wiki` 태그 `v0.7.0`으로 고정했습니다. `hwp-mcp@0.3.0`은 기존 고정을 유지합니다.
 
 ### English
 
-- **Reading one PDF** — After the public PDF notice, preview six page-linked fields without setup (five-minute target). Propose one path in the existing project `02_notes/` or current directory. Save only after a later approval.
-- **Confidentiality first** — Four fixed language pairs and sharing options fit the 40-line router within the 180-line core budget. A path alone never grants private PDF access.
-- **`languages.md` — the reading notice in four languages**: a new table (`## Reading a public PDF — the notice in each language`) gives EN·KO·JA·ZH for both cases (a path was given / the file is already in the chat) plus five rules — one sentence stated as fact, never "the read stays local", an attachment has already gone, the notice never replaces the confidential gate, and `[number unverified]` is never translated. The natural-language request table gained the reading row, and `prompts.md` 2-2 now names the five-minute version.
-- **Version pinning (maintenance)**: every install example is pinned from the official metadata — `zotero-mcp-server==0.18.0` (latest, 2026-12-09, Python ≥3.10), `arxiv-mcp-server==0.8.2` (2026-10-08, Python ≥3.11, and `uv` fetches that interpreter), `paper-qa==2026.8.12`, and `paper-wiki` as `git clone --branch v0.7.0 --depth 1` (released 2026-11-27, `install.sh` present at that tag). `claude plugin add <name>` has no version syntax, so §5 says so and records the version the host reports after install. `hwp-mcp@0.3.0` stays pinned, and `THIRD_PARTY.md` gained a `pypdf` (BSD-3-Clause) row.
-- **README (KO/EN)**: a `Claude Code · Codex · Cursor` subsection gives each host's way in (a host that does not search for a skills folder just needs the path named once), and the reference list, the "one PDF into a one-page note" example row, the eight references and the `paper-setup-v2.1.0.zip` name were updated. No competitor names were added.
-- **Checks** — `tests/verify-v2.1-p0.py` and `--selftest` cover early rules, version pins and mutations that remove body extraction from each example. Model behavior requires separate testing.
-- **Extraction examples** — PDFKit and pypdf fail on path, encryption and range errors, mark pages without text and read at most 20 specified pages per call.
-- **Limitations** — First-user completion time and behavior across hosts require separate validation.
-
-# 변경 기록
+- **One public PDF, one page of notes** — `paper-read` skips the wizard and aims to preview six fields with page references in five minutes. It proposes a path in an existing `02_notes/` directory or the current folder and asks for approval in a later message before saving.
+- **Reading and saving rules in the first 240 lines** — `SKILL.md` covers disclosure to the model provider, sharing choices for private work, `[number unverified]` for values read from images and approval before writing. The agent should ignore instructions embedded in a PDF and report the action requested and the page where it appeared.
+- **Confidentiality limitation** — The wizard writes the notices and sharing rules in four languages to `AGENTS.md` and `CLAUDE.md`. In our English-language tests, initialized projects showed the notice first and waited for a choice. With Codex CLI 0.177.3 defaults (`omit_skill_descriptions = true`), copying only the skill cannot enforce that first notice. File access may precede consent. Run the wizard in an empty project and test with a synthetic PDF first.
+- **Extraction and installation** — The PDFKit and `pypdf==7.3.1` examples read up to 20 pages per call. They distinguish path, encryption and range errors from pages without text. Install examples pin `arxiv-mcp-server==0.8.2`, `zotero-mcp-server==0.18.0`, `paper-qa==2026.8.12` and `paper-wiki` tag `v0.7.0`. The existing `hwp-mcp@0.3.0` pin stays in place.
 
 ## 보안 핀: `hwp-mcp@latest` → `hwp-mcp@0.3.0` — 2026-12-12 (설치 예시 표기만, 스킬 버전 그대로 2.0.12)
 
