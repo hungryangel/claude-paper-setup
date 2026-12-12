@@ -154,6 +154,9 @@ def run_checks(repo: Repo) -> None:
     check("private opening available before skill load",
           "External search and DOI lookup are stopped" in repo.description and
           "sent to the hosted model provider." in repo.description, "")
+    check("metadata and zero-sharing boundaries before skill load",
+          "approved metadata only, never open PDF" in repo.description and
+          "zero sharing: no input, paste, or results" in repo.description, "")
     check("public notice before any Read",
           "before calling Read" in router and "send it NOW before the next tool call" in repo.paper_read, "")
     check("public preview stops until later approval",
