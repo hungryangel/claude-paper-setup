@@ -152,6 +152,12 @@ claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0
 claude plugin add hwpx-plugin
 ```
 
+On a host that prohibits npx, skip that command. If policy permits an already installed
+`hwp-mcp@0.3.0` package, use a session-only stdio connection with the absolute Node executable
+and the package's `dist/server.js` as its argument. Restrict access to the sample and the
+two readers. Do not edit a persistent config or start a background server. End the session
+and verify that the child process exited. Otherwise use the manual check.
+
 Verify A with `read_hwp_text` and `read_hwp_tables` on an authorized public sample after the
 model notice. Compare a known sentence and cell. A registered server or a text error is no proof
 of success. Verify B separately with its format checker. Never create a file for this smoke test.
@@ -432,8 +438,8 @@ here after its row said `connected` corrects that row.
 | `zotero-mcp` command missing | Old package name installed | `pip uninstall zotero-mcp`, then `uv tool install zotero-mcp-server==0.18.0` |
 | Drive folder missing after sign-in | Sign-in window closed, sync not chosen | Re-open from the menu bar, choose stream or mirror |
 | `open -a Zotero` fails | App name differs | `open -a /Applications/Zotero.app` |
-| `hwp-mcp` "Failed to connect" | v0.2.0 bin bug or npx cache | `claude mcp remove hwp-mcp`, then `claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0` |
-| Hangul tools missing in session | MCP tools load at session start | Restart the agent session |
+| `hwp-mcp` "Failed to connect" | registration, runtime or host policy | Keep existing settings. During explicit setup, check the reported error and use the steps in section 4 only if permitted. Never remove or re-register automatically. |
+| Hangul tools missing in session | readers unavailable | In review, stop with a manual check. During setup, verify both tools on the next session. |
 | `npx: command not found` / ESM error | Node below 20 | Install Node 20+, new terminal |
 | Hangul reader missing or returns an error string | unavailable tool or unsupported file | Report the gap and give a manual check. Do not auto-install or convert. |
 | `hwpx-plugin` install fails | uv missing | `brew install uv` / `winget install -e --id astral-sh.uv` |

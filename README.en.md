@@ -29,7 +29,7 @@ The stable download remains v2.1.0. This branch includes a [manuscript review gu
 Start with one finding and two quoted locations. For the same group, a rise from 40% to 60% is 20 percentage points or a 50% relative increase. Review the suggestion in chat, edit the file yourself, then ask for a fresh check. Moved or duplicated sentences require manual confirmation. The review writes neither the original nor a copy.
 
 - DOCX uses the Python 3.9+ standard library for ordinary paragraphs and simple tables. Tracked changes, merged cells and footnotes may be missed.
-- HWP and HWPX need the existing `hwp-mcp@0.3.0` readers. We tested package functions on synthetic text and tables. Host MCP registration and layout fidelity remain untested.
+- HWP and HWPX need the existing `hwp-mcp@0.3.0` readers. We read text and tables from synthetic HWP and HWPX documents in Claude Code on macOS with a session-only MCP connection. If either reader is unavailable, review stops with a manual check. Inspect merged cells and layout in the original application.
 - Supply a public KCI record to compare against OpenAlex. Matching metadata without the passage stays `full-text unverified`. Private manuscripts skip external lookups and KCI comparison even after full-text sharing.
 
 ## Why start from the reviewer response

@@ -242,7 +242,8 @@ Show a diff. Apply only the sentences I approve.
 
 ```text
 Simulate a review for <journal>. Label it a simulation. Use only the permitted manuscript.
-For DOCX/HWP/HWPX, apply the word-review.md gate and reader first.
+For DOCX/HWP/HWPX, apply the word-review.md gate and reader first. Give its document check
+once, in the final answer only. Never repeat it in progress, the table or the closing summary.
 Use three lenses (methods, statistics, logic), at most one supported finding per lens.
 Skip unsupported criticisms. No other agents, acceptance predictions or invented experiments.
 Return one table with lens, severity (A) fatal flaws / (B) fixable flaws / (C) minor points,
