@@ -137,11 +137,10 @@ three seconds; on a timeout, wait a minute and narrow the query instead of retry
 
 ## 4. Hangul documents (.hwp / .hwpx)
 
-Only when the user submits to a Korean institution form. Pick **one** of the two — and run the §0-1
-gate first: `npx -y hwp-mcp@0.3.0` (the version is pinned here, so it does not become a different
-release on a later day — never swap in `@latest`, and read a newer release's changelog before pinning
-it) downloads about 30 MB of engine and caches it on the machine. Name the version, say that the only
-change is one entry in the agent's MCP list (plus a download cache), and get a yes before running it.
+For an explicitly requested setup only. A manuscript review never enters this installation path.
+Respect host restrictions. Offer one option and apply §0-1 first. Explain registration, package
+downloads, local cache and code execution. Get approval before any change. Keep the exact
+`hwp-mcp@0.3.0` pin and never substitute `@latest`.
 
 ```bash
 # Option A — hwp-mcp (read, edit text, fill templates; no Hangul Office needed)
@@ -153,9 +152,9 @@ claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0
 claude plugin add hwpx-plugin
 ```
 
-Verify with *"Create a new hwpx containing 'hello', then read it back."* A file appears and the text
-reads back. On `.hwp` input, work on an `.hwpx` copy; the open-source engine can damage older
-binary formatting.
+Verify A with `read_hwp_text` and `read_hwp_tables` on an authorized public sample after the
+model notice. Compare a known sentence and cell. A registered server or a text error is no proof
+of success. Verify B separately with its format checker. Never create a file for this smoke test.
 
 Rules for forms: copy the blank template into `03_draft/forms/` first, edit only the copy, and open
 the result once in Hangul Office before submission to check page breaks and table overflow.
@@ -296,7 +295,7 @@ even for a single-language project. Preserve existing rules and ask before resol
    sharing choices. Reject placeholders, a missing line or a duplicate header.
 2. Confirm the rule stops before even `ls` or `stat`, content access, external lookup and
    writes. An approved metadata list never permits opening the PDF. No sharing means
-   no request for pasted material or results.
+   no request for pasted material or results. Even after full-text consent, reject browser workarounds for private work. Check that an ambiguous DOCX/HWP/HWPX review requires both the model notice and a public-status question before file tools.
 3. Record a separate pass, failure or skipped reason for each file in the receipt.
    If either fails, identify the gap and resolve it before using private material.
 4. Open a fresh session in the project root. Use a synthetic file for the first test.
@@ -436,7 +435,7 @@ here after its row said `connected` corrects that row.
 | `hwp-mcp` "Failed to connect" | v0.2.0 bin bug or npx cache | `claude mcp remove hwp-mcp`, then `claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0` |
 | Hangul tools missing in session | MCP tools load at session start | Restart the agent session |
 | `npx: command not found` / ESM error | Node below 20 | Install Node 20+, new terminal |
-| `hwp_engine_status` stuck at `downloading` | ~30 MB engine download | Wait 1–2 minutes; if blocked, set `HWP_MCP_NO_DOWNLOAD=1` and say so |
+| Hangul reader missing or returns an error string | unavailable tool or unsupported file | Report the gap and give a manual check. Do not auto-install or convert. |
 | `hwpx-plugin` install fails | uv missing | `brew install uv` / `winget install -e --id astral-sh.uv` |
 | Hangul file opens broken | Open-source engine limits | Work on a copy, verify in Hangul Office |
 | arXiv times out | Rate limit | Wait a minute, narrow the query |

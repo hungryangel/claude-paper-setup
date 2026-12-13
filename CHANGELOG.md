@@ -1,5 +1,10 @@
 # 변경 기록
 
+## v2.2.0-dev — 미출시 / Unreleased
+
+- 원고를 변경하지 않고 DOCX·HWP·HWPX의 두 위치를 대조합니다. 저자가 수정한 문장은 현재 파일에서 다시 확인합니다. 공개 KCI 서지 대조와 세 관점의 모의 심사를 추가했습니다. 단일 404는 문헌 부재로 판정하지 않습니다.
+- Read-only manuscript comparisons link two passages and support rechecks after manual edits. Compare supplied public KCI records and simulate three review perspectives. A single registry miss no longer determines the final citation state.
+
 ## v2.1.0 — 2026-12-12
 
 ### 한국어

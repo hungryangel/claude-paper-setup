@@ -24,6 +24,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+EXPECTED_VERSION = "2.2.0-dev"
+STABLE_ZIP = "paper-setup-v2.1.0.zip"
 SKILL = "paper-setup/SKILL.md"
 PAPER_READ = "paper-setup/references/paper-read.md"
 LANGUAGES = "paper-setup/references/languages.md"
@@ -107,7 +109,7 @@ def run_checks(repo: Repo) -> None:
     check("frontmatter: name/description/summary/version present",
           all(key in repo.frontmatter for key in ("name: paper-setup", "description: >-", "summary:", "version:")),
           "one of the four YAML keys is missing")
-    check("version is 2.1.0", repo.version == "2.1.0", f"found {repo.version!r}")
+    check(f"version is {EXPECTED_VERSION}", repo.version == EXPECTED_VERSION, f"found {repo.version!r}")
     desc_len = len(repo.description)
     check("description <= 1024 characters", 0 < desc_len <= 1024, f"{desc_len} chars")
     reading_triggers = ['"read this paper"', '"이 PDF 읽고 노트"', '"この論文を読んで"', '"读这篇论文"']
@@ -381,17 +383,17 @@ def run_checks(repo: Repo) -> None:
         check(f"{name}: multi-agent note", all(word in text for word in words), "")
     check("README.md: paper-read.md documented", "references/paper-read.md" in repo.readme_ko, "")
     check("README.en.md: paper-read.md documented", "references/paper-read.md" in repo.readme_en, "")
-    check("README.md: release zip renamed", "paper-setup-v2.1.0.zip" in repo.readme_ko, "")
-    check("README.en.md: release zip renamed", "paper-setup-v2.1.0.zip" in repo.readme_en, "")
+    check("README.md: release zip renamed", STABLE_ZIP in repo.readme_ko, "")
+    check("README.en.md: release zip renamed", STABLE_ZIP in repo.readme_en, "")
 
     # 11. Package promises -------------------------------------------------
     allowed = {".md", ".png", ".jpg"}
     executables = [p for p in (repo.root / "paper-setup").rglob("*")
                    if p.is_file() and p.suffix.lower() not in allowed and p.name not in {"LICENSE"}]
     check("package: paper-setup/ is Markdown only", not executables, str(executables))
-    corpus = "\n".join(repo.root.joinpath(p).read_text(encoding="utf-8")
-                       for p in (SKILL, PAPER_READ, LANGUAGES, PROMPTS, README_KO, README_EN))
-    found = [name for name in COMPETITORS if name in corpus]
+    public_docs = list((repo.root / "paper-setup").rglob("*.md")) + list(repo.root.glob("*.md"))
+    corpus = "\n".join(p.read_text(encoding="utf-8") for p in public_docs)
+    found = [name for name in COMPETITORS if name.casefold() in corpus.casefold()]
     check("no competitor names in the public text", not found, str(found))
 
     # 11b. Every reference named in SKILL.md exists -------------------------

@@ -25,6 +25,7 @@ table is the routing source for SKILL.md's stage router.
 | A proposal skeleton, or the gap | 프로포절 뼈대 잡아 줘 · 연구 공백 찾아 줘 | Draft a proposal skeleton · find the research gap | 研究計画書の骨子を作って · 研究のギャップを探して | 帮我搭开题报告框架 · 找出研究空白 | 1 Question |
 | One paper summarised out of Zotero | 조테로에 논문 넣었어, 요약하고 정리해 줘 | I added a paper to Zotero — summarise and organise it | Zoteroに論文を入れたので、要約して整理して | 我把论文放进 Zotero 了，帮我总结并整理 | 2 Literature (`zotero-usage.md`) |
 | One PDF read into a one-page note, no setup | 이 PDF 읽고 노트 한 장 만들어 줘 | Read this paper and make a note | この論文を読んでノートにまとめて | 读这篇论文，做一页笔记 | 2 Literature (`paper-read.md`) |
+| Manuscript consistency | 이 공개 DOCX의 초록과 결과를 대조해 줘 | Compare results and abstract in this public DOCX | 公開原稿の要旨と結果を照合して | 核对公开文稿的摘要与结果 | 5 Verify → `word-review.md` |
 | A figure or a number checked against the data | 논문 그래프 값을 원자료와 대조해 줘 | Check my paper's figure against the underlying data | 論文の図の値を元データと照合して | 请把论文图中的数值与原始数据核对 | 3 Data · 5 Verify |
 | Citations checked | 인용 맞는지 검증해 줘 | Check whether these citations are right | 引用が正しいか確認して | 帮我核对引用是否正确 | 5c — ask DOI, number or reviewer point if unsaid |
 | Formatted for a journal | 이 저널 투고 규격에 맞춰 줘 | Format this for the journal's submission rules | この雑誌の投稿規定に合わせて | 按这个期刊的投稿格式排版 | 5a |

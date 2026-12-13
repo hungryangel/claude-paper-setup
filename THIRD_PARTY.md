@@ -13,7 +13,7 @@
 | zotero-mcp | Zotero ↔ AI 연결 | MIT | https://github.com/54yyyu/zotero-mcp |
 | arxiv-mcp-server | arXiv 검색·LaTeX 읽기 | Apache-2.0 | https://github.com/blazickjp/arxiv-mcp-server |
 | superpower-writing | IMRAD·인용 검증 플러그인 | MIT | https://github.com/SipengXie2024/superpower-writing |
-| hwp-mcp | 한글(.hwp/.hwpx) 읽기·수정 | MIT | https://github.com/treesoop/hwp-mcp |
+| hwp-mcp | 한글(.hwp/.hwpx) 원고 대조는 0.3.0 읽기 전용, 양식 편집은 별도 | MIT | https://github.com/treesoop/hwp-mcp |
 | python-hwpx-automation | .hwpx 양식·Markdown 변환 | Apache-2.0 | https://github.com/airmang/python-hwpx-automation |
 
 ## 주의

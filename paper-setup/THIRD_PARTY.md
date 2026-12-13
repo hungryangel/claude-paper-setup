@@ -14,7 +14,7 @@ under its own author's licence, and this skill neither redistributes nor warrant
 | **`paper-wiki`** | **Citation wiki: a quote enters only after approval** | **PolyForm Noncommercial 1.0.0** | **Not allowed — non-commercial research only** |
 | `arxiv-mcp-server` (optional) | arXiv search, LaTeX source reading | Apache-2.0 | Allowed |
 | `superpower-writing` (optional) | IMRAD discipline and citation checks | MIT | Allowed |
-| `hwp-mcp` (optional) | Korean `.hwp` / `.hwpx` read and edit | MIT | Allowed |
+| `hwp-mcp` (optional) | Korean `.hwp` / `.hwpx` review uses 0.3.0 readers only. Form editing is separate. | MIT | Allowed |
 | `python-hwpx-automation` / `hwpx-plugin` (optional) | `.hwpx` forms, Markdown ↔ HWPX | Apache-2.0 | Allowed |
 | Better BibTeX (optional Zotero add-on) | Stable citation keys | MIT | Allowed |
 | `paper-qa` (optional) | Questions across a folder of PDFs | MIT | Allowed; may need a paid API key, which is the user's decision |
