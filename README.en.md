@@ -20,6 +20,18 @@ Setup is one link. Paste it into Claude Code and it builds your paper folder, yo
 >
 > In our English-language tests in projects initialized with `AGENTS.md` and `CLAUDE.md`, Codex gave the two-sentence notice first and waited for a sharing choice. These instructions do not block file access. Test with a synthetic PDF in a fresh session before adding private files.
 
+## Review a manuscript in v2.2.0
+
+Compare numbers in the abstract with the results table without overwriting your manuscript. After you edit a sentence, ask the agent to check it again. [Manuscript review guide](paper-setup/references/word-review.md)
+
+> Compare the abstract and discussion in the public paper.docx against its results table.
+
+Start with one finding and two quoted locations. For the same group, a rise from 40% to 60% is 20 percentage points or a 50% relative increase. Review the suggestion in chat, edit the file yourself, then ask for a fresh check. Moved or duplicated sentences require manual confirmation. The review writes neither the original nor a copy.
+
+- DOCX uses the Python 3.9+ standard library for ordinary paragraphs and simple tables. Tracked changes, merged cells and footnotes may be missed.
+- HWP and HWPX need the existing `hwp-mcp@0.3.0` readers. We read text and tables from synthetic HWP and HWPX documents in Claude Code on macOS with a session-only MCP connection. If either reader is unavailable, review stops with a manual check. Inspect merged cells and layout in the original application.
+- Supply a public KCI record to compare against OpenAlex. Matching metadata without the passage stays `full-text unverified`. Private manuscripts skip external lookups and KCI comparison even after full-text sharing.
+
 ## Why start from the reviewer response
 
 Tools that produce a draft are everywhere. Papers are rarely won or lost there. They are decided in the stretch afterwards — a major revision, a pile of reviewer comments that each need a change and a piece of evidence matched to them, and a response letter plus a revised manuscript due by a date. The clock is running, the comments overlap, and a sentence saying "we have revised" that is not actually in the file cannot be taken back.
@@ -96,6 +108,7 @@ A normal AI chat forgets the paper you read yesterday, does not remember what a 
 | Claude Code Pro or higher | This is what the tool runs on |
 | Zotero (free) | The library connection is skipped and everything else carries on |
 | Python 3.10+ — **optional** | Only `paper-wiki` (the citation wiki), statistics and charts, and `hwpx-plugin` (an optional Hangul tool) are lost. **Literature work, folder creation, the Zotero connection and the three-pass citation check all run without Python** |
+| Python 3.9+ — DOCX review | Skip direct DOCX reading if unavailable. |
 
 The Zotero bridge (`zotero-mcp-server`) is installed with `uv`, and `uv` downloads a Python of its own when the system has none. Python 3.10+ is only for the optional tools above; when it is missing, the wizard marks those rows `skipped` and continues with the rest.
 
@@ -105,12 +118,12 @@ Open Claude Code and paste this in.
 
 ```
 Copy the paper-setup folder from this repository to ~/.claude/skills/paper-setup, then read SKILL.md and set up my paper environment.
-https://github.com/hungryangel/claude-paper-setup
+https://github.com/hungryangel/claude-paper-setup/tree/v2.2.0
 ```
 
 ### Method B — download it yourself
 
-1. Grab `paper-setup-v2.1.0.zip` from the [latest release](https://github.com/hungryangel/claude-paper-setup/releases/latest).
+1. Download [paper-setup-v2.2.0.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.2.0/paper-setup-v2.2.0.zip). The [release notes](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.2.0) include the SHA-256 checksum.
 2. Unzip it and put the `paper-setup` folder here.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
@@ -190,7 +203,7 @@ To run the code on your own machine, open the Claude desktop app → Settings �
 
 Running inside Claude Code, Codex or Cursor does not mean this session can call Claude Science; that is a different question from whether you can open the page. It is offered once when confirmed, and when it is not, the work proceeds with local Python/R and is not offered again. Claude Science is not HIPAA eligible, so clinical and protected material is not attached to it.
 
-## Read a public paper in v2.1.0
+## Read a public paper
 
 Try `Read this public PDF and show me a one-page note with page references.` The `paper-read` workflow skips setup and aims to preview six fields in five minutes. To save the note, check the proposed path and approve it in a follow-up message.
 
@@ -226,7 +239,7 @@ Try `Read this public PDF and show me a one-page note with page references.` The
 Yes. In an initialized project, check the notice and choose what to share. Ask `Write my response to the reviewers`. Using the material you approved, the agent prepares a response table, manuscript locations, a draft letter, a revision map and a resubmission checklist.
 
 **Do I need Python?**
-No. Literature work, the paper folder, the Zotero connection and the three-pass citation check run without it. Python 3.10+ is only for the optional tools — `paper-wiki`, statistics and charts, `hwpx-plugin` — and when it is missing those rows say `skipped` while everything else continues.
+Reading DOCX requires Python 3.9+. Literature work, the paper folder, the Zotero connection and the three-pass citation check run without it. Python 3.10+ is only for the optional tools — `paper-wiki`, statistics and charts, `hwpx-plugin` — and when it is missing those rows say `skipped` while everything else continues.
 
 **Do I need to know how to code?**
 No. The wizard shows one command at a time and reads the result back to you; you copy and paste.
@@ -243,7 +256,7 @@ The skill is MIT and free. You need a Claude Code Pro subscription or higher, an
 ## Repository layout
 
 ```
-paper-setup/          the skill itself (SKILL.md + 8 references)
+paper-setup/          the skill itself (SKILL.md + 9 references)
 assets/               flow diagram images
 legacy/               the v1 wizard (for reference)
 CHANGELOG.md          what changed in each version

@@ -19,6 +19,10 @@ names above are the tools it works with.
    declarations, anonymisation, cover letter), point-by-point reviewer responses with a revision map,
    and a three-pass citation check against DOI registries and the PDFs on disk.
 
+## Check a manuscript in v2.2.0
+
+Ask the agent to compare numbers in the abstract with the results table. Review the quoted passages, edit the file yourself, then ask for a fresh check. The [review workflow](references/word-review.md) leaves the original unchanged. DOCX requires Python 3.9 or later. HWP and HWPX require both text and table readers from `hwp-mcp@0.3.0` connected to your session. Check complex layouts in the original application.
+
 ## Before using private material
 
 > [!WARNING]
@@ -42,7 +46,7 @@ approved metadata only or no sharing before any file inspection.
 | Review | Decision-letter parsing, point-by-point table, R-A-C responses in four languages, revision map, editor letter |
 | Verification | Three-pass citation check: presence, DOI and metadata, quote and page — plus a retraction sweep |
 
-## The rules it will not break
+## Review guidelines
 
 - **It helps you draft, and refuses to ghostwrite.** Drafting help is real: rewriting a section from
   your own notes and sources, building a table from your results, turning a reviewer's point into a
@@ -120,6 +124,7 @@ paper-setup/
     ├── journal-formatting.md         venue profile, style map, declarations, files
     ├── response-to-reviewers.md      point-by-point table, R-A-C, disagreement scripts
     ├── zotero-usage.md                put one in, find it again, export refs.bib
+    ├── word-review.md               read-only DOCX and Hangul checks with before/after evidence
     ├── paper-read.md                one PDF into a one-page note (five-minute target), no wizard
     └── citation-verification.md      three-pass verification and reporting
 ```

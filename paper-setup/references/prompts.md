@@ -241,9 +241,15 @@ Show a diff. Apply only the sentences I approve.
 **5-3. Mock review**
 
 ```text
-You are a reviewer for <journal>. Read this manuscript and write a review in three parts:
-(A) fatal flaws (reasons for rejection) (B) fixable flaws (C) minor points.
-For each, cite the section and sentence it refers to.
+Simulate a review for <journal>. Label it a simulation. Use only the permitted manuscript.
+For DOCX/HWP/HWPX, apply the word-review.md gate and reader first. Give its document check
+once, in the final answer only. Never repeat it in progress, the table or the closing summary.
+Use three lenses (methods, statistics, logic), at most one supported finding per lens.
+Skip unsupported criticisms. No other agents, acceptance predictions or invented experiments.
+Return one table with lens, severity (A) fatal flaws / (B) fixable flaws / (C) minor points,
+location and short quote, evidence, Before/After and status. Default 미반영 (proposed).
+Use 원문 확인 필요 for uncertain evidence. Only a fresh word-review.md recheck can establish
+반영 확인. Never write files or turn simulated criticism into an actual response letter.
 End with: "In one sentence, what did this paper do?" — so I can see whether the storyline survives
 an abstract-only read.
 ```
@@ -264,7 +270,7 @@ Do not include anything untrue. Mark what I must confirm as [needs check].
 Read the institutional form in 03_draft/forms/ and tell me:
 1) the fields to fill (name, department, title, abstract…) and the placeholder text currently in them
 2) the formatting rules (font, line spacing, margins, length)
-3) make a copy at 03_draft/submission_copy.hwpx first — never edit the original
+3) propose 03_draft/submission_copy.hwpx and stop. Only after later approval create a new copy. Never overwrite.
 Then move the manuscript into the form and show a table of which paragraph went where.
 Mark any sentence shortened to fit as [shortened]; compare numbers and tables against the original.
 ```

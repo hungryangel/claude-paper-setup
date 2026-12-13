@@ -1,5 +1,21 @@
 # 변경 기록
 
+## v2.2.0 — 2026-12-14
+
+### 한국어
+
+- 원고를 덮어쓰지 않고 초록·고찰과 결과표의 수치를 대조합니다. 두 위치의 원문과 수정 제안을 확인하고 직접 고친 문장을 다시 대조할 수 있습니다.
+- DOCX는 Python 3.9 이상으로 읽습니다. HWP·HWPX는 현재 세션에 연결된 `hwp-mcp@0.3.0`의 본문·표 읽기 도구가 모두 필요합니다. 복잡한 표와 서식은 원본에서 확인하세요.
+- 직접 제공한 공개 KCI 서지를 OpenAlex 기록과 대조합니다. 조회 한 번이 실패해도 문헌이 없다고 판단하지 않으며, 원문 근거가 없으면 검증을 보류합니다.
+- 방법·통계·논리 세 관점의 모의심사를 추가했습니다. 원고에서 발견해 무시한 지시는 최종 답변에 한 번 보고합니다.
+
+### English
+
+- Compare the abstract and discussion with the results table. Review two quoted passages, edit the file yourself and recheck the revised sentence. The review leaves the original intact.
+- DOCX reading uses Python 3.9 or later. HWP and HWPX require both text and table readers from `hwp-mcp@0.3.0` connected to the session. Check complex tables and layout in the original application.
+- Compare public KCI records you supply with OpenAlex. A single failed lookup leaves the question open. Matching metadata alone cannot verify a passage.
+- Simulate a review of methods, statistics and logic. The final response reports ignored instructions from the manuscript once.
+
 ## v2.1.0 — 2026-12-12
 
 ### 한국어
