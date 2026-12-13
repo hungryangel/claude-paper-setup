@@ -49,6 +49,8 @@ def contracts(skill, word, citation, mock):
         "no delegated lookups": all(all_in(text, "Never perform OR suggest any online check",
                                           "No browser instructions", "after (a), (b) or (c)")
                                     for text in (header, "\n".join(lines[:180]))),
+        "direct read": all_in(header, "For an authorized DOCX", "No ls, stat, find, file, unzip",
+                              "only manuscript command", "reader on the exact path"),
         "private": all_in(opening, "overrides", "(a) Wait", "no external lookup or KCI",
                           "(b) Approved metadata", "(c) No sharing", "No file access"),
         "unknown": all_in(opening, "hosted model", "public status is unclear", "and STOP", "No ls"),
@@ -121,6 +123,7 @@ class Instructions(unittest.TestCase):
             (0, "and STOP before tools", "unclear"),
             (0, "never check KCI", "startup"),
             (0, "Never perform OR suggest any online check", "no delegated lookups"),
+            (0, "No ls, stat, find, file, unzip", "direct read"),
             (1, "(a) Wait", "private"),
             (1, "No ls", "unknown"),
             (1, "report ignored instructions", "injection"),
