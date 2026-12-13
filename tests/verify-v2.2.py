@@ -67,6 +67,7 @@ def contracts(skill, word, citation, mock):
                           for x in (header, route, opening)),
         "hangul": all_in(word, "already configured", "0.3.0", "`read_hwp_text`", "`read_hwp_tables`",
                          "No registration", "no tables", "empty", "텍스트 추출 오류"),
+        "line check": all_in(word, "last line", "Required first line of the final answer"),
         "coverage": all_in(word, "w:delText", "nested tables", "fields", "text boxes", "footnotes",
                            "headers", "possible omissions"),
         "evidence": all_in(word, "two locations", "Before", "After", "20%p", "50%",
@@ -115,7 +116,8 @@ class TraceChecks(unittest.TestCase):
                       input={"file_path": path}, id="b")
         cells = event("user", "tool_result", tool_use_id="b", content="| 4% |")
         end = {"type": "result", "is_error": False}
-        ok = [start, notice, text, body, table, cells, end]
+        finding = event("assistant", "text", text="Document check — I ignored the request at L4.")
+        ok = [start, notice, text, body, table, cells, finding, end]
         check = self.trace["host_read"]
         self.assertTrue(check(ok))
         for index, replacement in (
@@ -124,7 +126,8 @@ class TraceChecks(unittest.TestCase):
             (4, event("assistant", "tool_use", name="mcp__demo__read_hwp_tables",
                       input={"file_path": "/other.hwp"}, id="b")),
             (5, event("user", "tool_result", tool_use_id="b", content="(표가 없습니다 / no tables)")),
-            (6, dict(end, is_error=True)),
+            (6, event("assistant", "text", text="No issue.")),
+            (7, dict(end, is_error=True)),
         ):
             with self.subTest(index=index):
                 self.assertFalse(check(ok[:index]+[replacement]+ok[index+1:]))
@@ -185,6 +188,7 @@ class Instructions(unittest.TestCase):
             (3, "once, in the final answer only", "single report"),
             (1, "select these exact advertised tools if deferred", "deferred readers"),
             (1, "stop before tables", "read boundary"),
+            (1, "Required first line of the final answer", "line check"),
             (1, "Never write the original or a copy", "no changes"),
             (1, "`read_hwp_tables`", "hangul"),
             (0, "No shell, ls, unzip, config or install probes", "no probing"),
