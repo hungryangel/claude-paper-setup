@@ -20,7 +20,13 @@ Setup is one link. Paste it into Claude Code and it builds your paper folder, yo
 >
 > In our English-language tests in projects initialized with `AGENTS.md` and `CLAUDE.md`, Codex gave the two-sentence notice first and waited for a sharing choice. These instructions do not block file access. Test with a synthetic PDF in a fresh session before adding private files.
 
-## Review a manuscript in v2.2.0
+## Connect reviewer comments to revisions in v2.2.1
+
+- **“Turn the reviewer reports into a response table.”** The [response table](paper-setup/references/response-to-reviewers.md) pairs each original comment with a proposed change, its location and supporting evidence. Mock comments stay in a separate practice table. Unverified figures remain `[AUTHOR TO CONFIRM]`. The workflow never infers counts from percentages. Mark a change complete only after checking the revised file.
+- **“Show me how you would revise paragraph two in a copy of this public DOCX.”** Check the [before and after text and new path](paper-setup/references/docx-copy.md). Approve in a later reply to create a copy with one plain paragraph changed. The original stays intact. Check pagination and table layout across pages in Word. Private manuscripts, PDFs and Hangul files are excluded from copy editing.
+- **“Connect Hangul readers for this session.”** [Optional setup](paper-setup/references/setup-wizard.md) checks existing connections and host policy before asking permission to install `hwp-mcp@0.3.0` in an isolated directory. It uses neither a global install nor `npx`. HWP and HWPX support covers reading and comparing text and tables only. Writing is unsupported.
+
+## Review a manuscript
 
 Compare numbers in the abstract with the results table without overwriting your manuscript. After you edit a sentence, ask the agent to check it again. [Manuscript review guide](paper-setup/references/word-review.md)
 
@@ -118,12 +124,12 @@ Open Claude Code and paste this in.
 
 ```
 Copy the paper-setup folder from this repository to ~/.claude/skills/paper-setup, then read SKILL.md and set up my paper environment.
-https://github.com/hungryangel/claude-paper-setup/tree/v2.2.0
+https://github.com/hungryangel/claude-paper-setup/tree/v2.2.1
 ```
 
 ### Method B — download it yourself
 
-1. Download [paper-setup-v2.2.0.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.2.0/paper-setup-v2.2.0.zip). The [release notes](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.2.0) include the SHA-256 checksum.
+1. Download [paper-setup-v2.2.1.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.2.1/paper-setup-v2.2.1.zip). The [release notes](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.2.1) include the SHA-256 checksum.
 2. Unzip it and put the `paper-setup` folder here.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`

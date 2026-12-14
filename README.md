@@ -20,7 +20,13 @@
 >
 > 마법사가 `AGENTS.md`와 `CLAUDE.md`를 만든 프로젝트의 영어 요청 시험에서는 두 문장 고지가 먼저 나오고 공유 선택을 기다렸습니다. 이 규칙은 파일 접근을 기술적으로 차단하지 않습니다. 원고를 넣기 전에 새 세션에서 합성 PDF로 확인하세요.
 
-## v2.2.0에서 원고 대조하기
+## v2.2.1에서 심사평과 수정본 연결하기
+
+- **“심사평을 답변서 표로 정리해 줘.”** [답변서 표](paper-setup/references/response-to-reviewers.md)에 지적 원문, 수정 요약, 원고 위치와 근거를 연결합니다. 모의심사 지적은 연습용 표에 따로 둡니다. 미확인 수치는 `[AUTHOR TO CONFIRM]`으로 남기고 백분율로 인원수를 역산하지 않습니다. 지정한 수정본에서 확인한 변경만 완료로 표시합니다.
+- **“공개 DOCX의 두 번째 문단을 사본에서 어떻게 고칠지 보여 줘.”** [수정 전후와 새 경로](paper-setup/references/docx-copy.md)를 확인하고 다음 답변에서 승인하면 일반 문단 한 곳만 바꾼 사본을 만듭니다. 원본은 그대로 둡니다. 여러 쪽에 걸친 문단과 표 배치는 Word에서 직접 확인하세요. 기밀 원고와 한글·PDF는 사본 수정 대상에서 제외합니다.
+- **“이번 세션에서 한글 문서를 읽을 수 있게 연결해 줘.”** [선택 설치](paper-setup/references/setup-wizard.md)는 기존 연결과 호스트 정책을 확인하고 별도 동의를 받아 격리 폴더에 `hwp-mcp@0.3.0`을 설치합니다. 전역 설치와 `npx`를 사용하지 않습니다. HWP·HWPX는 본문과 표의 읽기 대조만 지원하며 파일에 쓰지 않습니다.
+
+## 원고 대조하기
 
 원고를 덮어쓰지 않고 초록과 결과표의 수치 차이를 확인한 뒤, 직접 고친 문장을 다시 대조할 수 있습니다. [원고 대조 안내](paper-setup/references/word-review.md)
 
@@ -116,12 +122,12 @@ Claude Code를 열고 아래 한 줄을 붙여넣으세요.
 
 ```
 이 저장소의 paper-setup 폴더를 ~/.claude/skills/paper-setup 으로 복사하고, SKILL.md를 읽고 내 논문 작성 환경을 세팅해 줘
-https://github.com/hungryangel/claude-paper-setup/tree/v2.2.0
+https://github.com/hungryangel/claude-paper-setup/tree/v2.2.1
 ```
 
 ### 방법 B — 직접 내려받기
 
-1. [paper-setup-v2.2.0.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.2.0/paper-setup-v2.2.0.zip)을 내려받습니다. [릴리스 노트](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.2.0)에서 SHA-256을 확인할 수 있습니다.
+1. [paper-setup-v2.2.1.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.2.1/paper-setup-v2.2.1.zip)을 내려받습니다. [릴리스 노트](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.2.1)에서 SHA-256을 확인할 수 있습니다.
 2. 압축을 풀어 `paper-setup` 폴더를 아래 위치에 넣습니다.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`

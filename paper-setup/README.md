@@ -19,7 +19,7 @@ names above are the tools it works with.
    declarations, anonymisation, cover letter), point-by-point reviewer responses with a revision map,
    and a three-pass citation check against DOI registries and the PDFs on disk.
 
-## Check a manuscript in v2.2.0
+## Check a manuscript in v2.2.1
 
 Ask the agent to compare numbers in the abstract with the results table. Review the quoted passages, edit the file yourself, then ask for a fresh check. The [review workflow](references/word-review.md) leaves the original unchanged. DOCX requires Python 3.9 or later. HWP and HWPX require both text and table readers from `hwp-mcp@0.3.0` connected to your session. Check complex layouts in the original application.
 
@@ -45,6 +45,12 @@ approved metadata only or no sharing before any file inspection.
 | Submission | Venue profile, reference style mapping, abstract rebuild, declarations, anonymisation, cover letter, pre-submission checklist |
 | Review | Decision-letter parsing, point-by-point table, R-A-C responses in four languages, revision map, editor letter |
 | Verification | Three-pass citation check: presence, DOI and metadata, quote and page — plus a retraction sweep |
+
+## From a review to a revised copy
+
+- Keep mock comments in a separate practice table. In the [response table](references/response-to-reviewers.md), link each real comment to the proposed change, passage and evidence. Leave unverified values as `[AUTHOR TO CONFIRM]` and never infer counts from percentages.
+- For a public DOCX, preview a change to one plain paragraph and the new path. Approve in a later reply to create a [separate copy](references/docx-copy.md). The original stays unchanged. Check pagination and tables across pages in Word.
+- [Optional Hangul setup](references/setup-wizard.md) requires a compatible host and separate consent. It installs `hwp-mcp@0.3.0` in an isolated directory for a session-only connection without a global install or `npx`. HWP and HWPX support is limited to reading and comparing text and tables. Writing is unsupported.
 
 ## Review guidelines
 
@@ -124,6 +130,7 @@ paper-setup/
     ├── journal-formatting.md         venue profile, style map, declarations, files
     ├── response-to-reviewers.md      point-by-point table, R-A-C, disagreement scripts
     ├── zotero-usage.md                put one in, find it again, export refs.bib
+    ├── docx-copy.md                 preview and approve one public paragraph in a new file
     ├── word-review.md               read-only DOCX and Hangul checks with before/after evidence
     ├── paper-read.md                one PDF into a one-page note (five-minute target), no wizard
     └── citation-verification.md      three-pass verification and reporting

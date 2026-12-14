@@ -137,33 +137,54 @@ three seconds; on a timeout, wait a minute and narrow the query instead of retry
 
 ## 4. Hangul documents (.hwp / .hwpx)
 
-For an explicitly requested setup only. A manuscript review never enters this installation path.
-Respect host restrictions. Offer one option and apply §0-1 first. Explain registration, package
-downloads, local cache and code execution. Get approval before any change. Keep the exact
-`hwp-mcp@0.3.0` pin and never substitute `@latest`.
+### Explicit setup only
 
-```bash
-# Option A — hwp-mcp (read, edit text, fill templates; no Hangul Office needed)
-# Node 20+
-claude mcp add hwp-mcp -- npx -y hwp-mcp@0.3.0
+A manuscript review never enters this installation path. A request to open a file, a file path or a wizard default grants no installation permission. If the request mixes setup with private material, stop at the private gate. Run setup separately with no manuscript. Example: “한글 읽기 도구를 이번 세션에만 연결하고 싶어요. 먼저 필요한 변경을 알려 주세요.”
 
-# Option B — hwpx-plugin (Markdown ↔ HWPX, label-based form filling, format checks)
-# Python 3.10+, uv
-claude plugin add hwpx-plugin
+1. Start with the host's advertised tools and known policy. If both readers are connected to the same approved version, reuse them with no install. If an existing entry is partial, unknown, conflicts, or cannot be inspected safely, leave it alone and stop. Ask the user to check the host's MCP panel. Never read credentials, start configured servers to enumerate them, remove or replace settings. No global installs, npx, persistent registration or background server.
+2. Check whether scoped npm packages and one foreground stdio session are permitted. Use host-provided capabilities first. Ask before running version probes if policy requires it. For the recipe below require a trusted POSIX environment, Node 22.13+ with `--permission`, npm and a host able to limit exposed tools and session lifetime. Otherwise skip with one manual check: compare the same population and unit in the abstract and result cell in Hangul. Do not install prerequisites automatically.
+3. Apply §0-1. Show the exact unused private directory outside the manuscript project, version `hwp-mcp@0.3.0`, registry and dependency downloads, local cache, package execution, no global changes, how to stop and what remains. Ask whether to proceed and **STOP for a later explicit yes**. A refusal, silence, a policy block or an uncertain answer means no install or connection. Existing trusted package available? Skip installation and ask specifically about the temporary connection. Never infer permission to send a document.
+
+### Install after approval
+
+Use the approved absolute directory with a trusted parent. Do not reuse a failed installation. Execute from a clean directory without project settings. Run the following block only after approval, in a subshell. Do not interpolate manuscript data into shell commands. A failure stops setup. Report the directory and failure without retrying or deleting anything.
+
+```sh
+(
+  set -eu
+  umask 077
+  case "$root" in /*) ;; *) exit 1 ;; esac
+  mkdir "$root"
+  cd "$root"
+  npm install --prefix "$root" --cache "$root/cache" --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund --no-bin-links --save-exact hwp-mcp@0.3.0
+  node -e '
+    const fs = require("node:fs")
+    const lock = JSON.parse(fs.readFileSync("package-lock.json"))
+    const dep = lock.packages["node_modules/hwp-mcp"]
+    const pkg = JSON.parse(fs.readFileSync("node_modules/hwp-mcp/package.json"))
+    if (pkg.name !== "hwp-mcp" || pkg.version !== "0.3.0" || dep.version !== pkg.version ||
+        dep.integrity !== "sha512-+CYrAT5cKOpf6GCHyXRvw4SY/Z5GqBxO+Za92PyHCwseU8C6T3A3AR2bVv6hNQbG4SL6GJsgyfeaKjmpMut/Fw==" ||
+        !fs.statSync("node_modules/hwp-mcp/dist/server.js").isFile()) process.exit(1)
+    console.log("Installed hwp-mcp@0.3.0. Connection untested.")
+  '
+)
 ```
 
-On a host that prohibits npx, skip that command. If policy permits an already installed
-`hwp-mcp@0.3.0` package, use a session-only stdio connection with the absolute Node executable
-and the package's `dist/server.js` as its argument. Restrict access to the sample and the
-two readers. Do not edit a persistent config or start a background server. End the session
-and verify that the child process exited. Otherwise use the manual check.
+The check covers the package pin and lock integrity entry. Dependencies can change. Keep the generated lock. Do not execute untrusted packages or treat Node permissions as a security sandbox. The 0.3.0 archive reports 0.2.0 in its server handshake. Disclose the discrepancy and check the package and its provenance independently. An unknown install is not validated by that greeting.
 
-Verify A with `read_hwp_text` and `read_hwp_tables` on an authorized public sample after the
-model notice. Compare a known sentence and cell. A registered server or a text error is no proof
-of success. Verify B separately with its format checker. Never create a file for this smoke test.
+### One session, two readers
 
-Rules for forms: copy the blank template into `03_draft/forms/` first, edit only the copy, and open
-the result once in Hangul Office before submission to check page breaks and table overflow.
+After the user chooses an approved **public sample** and agrees to the host session, give the model-transfer notice before inspecting the file. Use a trusted, canonical regular file path, no wildcards, symlinks or directories. Pass the config as in-memory JSON, substituting absolute paths as data. Do not write it into a project. Never inherit secret environment variables. The host must expose only `read_hwp_text` and `read_hwp_tables` from this server. If the tool filter cannot be enforced, skip.
+
+```json
+{"mcpServers":{"hangul":{"command":"<node>","args":["--permission","--allow-fs-read=<root>/node_modules","--allow-fs-read=<sample>","<root>/node_modules/hwp-mcp/dist/server.js"]}}}
+```
+
+With Claude Code use a separate foreground session, `--strict-mcp-config` and `--mcp-config` with the JSON argument. Restrict built-ins to skill instructions, reader discovery and reference reads. Explicitly disable every other server tool with `--disallowedTools` using exact prefixed names. Allowing two names alone is insufficient. Verify the advertised set before reading. Do not silently launch a nested agent. For a different host use equivalent isolated controls or stop.
+
+Verify the two readers in order on the same authorized public sample after the notice. Follow `word-review.md` including the failed-read stop. Compare a known sentence and cell. Report installed, connected and verified separately. After use, close the session and verify that its child terminated. Reconnection requires a new session approval, not another installation. Report the remaining directory. Never remove files automatically.
+
+For unrelated blank forms the separate optional `hwpx-plugin` needs Python 3.10+, uv and its own §0-1 approval. Never invoke it to edit a manuscript. Keep blank templates unchanged and check page breaks and table overflow in Hangul Office.
 
 ## 5. Optional extras
 
@@ -348,7 +369,7 @@ What each line answers, and what a passing answer looks like:
 | --- | --- | --- |
 | `python3 --version` / `py -3 --version` | interpreter version | `Python 3.10.0` or higher |
 | `git --version` | git present | `git version 2.x` |
-| `node --version` | Node, for hwp-mcp | `v20.` or higher, or `node: missing` |
+| `node --version` | Node, for the session-only hwp-mcp recipe | 22.13+ with `--permission`, or `node: missing` |
 | `claude --version`, `claude mcp list` | the agent and the servers registered in its config | one line per server added in §2–§5 |
 | `zotero-cli --json get recent --limit 1` | read access to the Zotero library | `"ok": true`; 0 items is `connected (empty library)`, not a failure |
 | Zotero version read | the app is installed | a version such as `7.0.11` |

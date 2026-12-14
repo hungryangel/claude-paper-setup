@@ -1,5 +1,21 @@
 # 변경 기록
 
+## v2.2.1 — 2026-12-14
+
+### 한국어
+
+- 실제 심사평의 원문과 수정 요약, 원고 위치, 근거를 답변서 표에 연결합니다. 모의심사는 별도 연습용 표로 분리합니다. 미확인 수치는 `[AUTHOR TO CONFIRM]`으로 남기고 백분율로 인원수를 역산하지 않습니다.
+- 공개 DOCX에서 일반 문단 한 곳의 수정 전후와 새 경로를 확인한 뒤 다음 답변에서 승인하면 사본을 만듭니다. 원본은 덮어쓰지 않습니다. 여러 쪽에 걸친 문단과 표 배치는 Word에서 확인하세요.
+- 한글 읽기 도구가 필요하면 기존 설정과 정책을 확인하고 별도 동의 후 `hwp-mcp@0.3.0`을 격리 폴더에 설치해 한 세션에 연결할 수 있습니다. 전역 설치와 `npx`는 사용하지 않습니다. HWP·HWPX는 본문·표 읽기 대조만 지원하며 쓰기는 지원하지 않습니다.
+- 파일을 찾지 못한 경우와 읽기에 실패한 경우를 구분합니다. 한글 본문 읽기가 실패하면 표를 요청하지 않습니다.
+
+### English
+
+- Link each reviewer comment to a proposed change, manuscript location and evidence in the response table. Mock feedback stays in a separate practice table. Unverified figures remain `[AUTHOR TO CONFIRM]`. Never infer counts from percentages.
+- Preview a change to one plain paragraph in a public DOCX and the destination path. Approve in a later reply to create a copy. The original stays intact. Check pagination and table layout across pages in Word.
+- Optional Hangul setup checks policy and existing connections, then asks permission to install `hwp-mcp@0.3.0` in an isolated directory for one session. It skips global installation and `npx`. HWP and HWPX support is limited to reading and comparing text and tables. Writing is unsupported.
+- Missing files and read errors now have separate messages. A failed Hangul text read stops the table request.
+
 ## v2.2.0 — 2026-12-14
 
 ### 한국어
