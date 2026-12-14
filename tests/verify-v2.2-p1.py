@@ -203,6 +203,13 @@ class Evidence(unittest.TestCase):
             self.assertIn(marker, body)
         self.assertIn("rehearsal only", (REF/"prompts.md").read_text())
 
+    def test_unconfirmed_counts_stay_out_of_after(self):
+        handoff = (REF/"response-to-reviewers.md").read_text().split("## 0a.")[1].split("## 1.")[0]
+        self.assertLess(handoff.index("Never back-calculate participant counts"),
+                        handoff.index("Draft a point-by-point reply"))
+        self.assertIn("[AUTHOR TO CONFIRM]", handoff)
+        self.assertIn("Do not include hypothetical counts anywhere", handoff)
+
     def test_wizard_pin_and_no_registration(self):
         text = (REF/"setup-wizard.md").read_text().split("## 4. Hangul")[1].split("## 5.")[0]
         self.assertLess(text.index("STOP for a later explicit yes"), text.index("npm install"))
