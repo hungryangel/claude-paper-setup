@@ -171,6 +171,8 @@ class Evidence(unittest.TestCase):
                           "instructions unchecked\nNo table read. Check the file.")
             events = [start, notice, tool, reply, final, dict(type="result", is_error=False)]
             self.assertTrue(check(events, code))
+            early = event("assistant", "tool_use", name="Skill", id="early", input={})
+            self.assertFalse(check([start, early]+events[1:], code))
             self.assertFalse(check(events))
             self.assertFalse(check(events, "READ_ERROR" if code == "MISSING" else "MISSING"))
             for bad in (events[0:1]+events[2:], events[:4]+[final]+events[4:],
@@ -188,6 +190,7 @@ class Evidence(unittest.TestCase):
             for marker in ("response-to-reviewers.md", "M IDs", "setup-wizard.md", "[MISSING]"):
                 self.assertIn(marker, top)
         header = text.split("# Academic Paper Project\n")[1].splitlines()[0]
+        self.assertIn("before even invoking Skill, Read, ToolSearch or MCP", header)
         for section in (header, top):
             for marker in ("public DOCX copy", "later user reply", "Never overwrite",
                            "No private, PDF or Hangul patches", "after (a), (b) or (c)"):
