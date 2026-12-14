@@ -247,10 +247,11 @@ once, in the final answer only. Never repeat it in progress, the table or the cl
 Use three lenses (methods, statistics, logic), at most one supported finding per lens.
 Skip unsupported criticisms. No other agents, acceptance predictions or invented experiments.
 Return one table with lens, severity (A) fatal flaws / (B) fixable flaws / (C) minor points,
-location and short quote, evidence, Before/After and status. Default 미반영 (proposed).
+M1/M2/M3 ID, location and short quote, evidence, Before/After and status. Default 미반영 (proposed).
 Use 원문 확인 필요 for uncertain evidence. Only a fresh word-review.md recheck can establish
 반영 확인. Never write files or turn simulated criticism into an actual response letter.
-End with: "In one sentence, what did this paper do?" — so I can see whether the storyline survives
+For an explicit response request, carry the supported M rows to response-to-reviewers.md §0a in chat as rehearsal only. Preserve the exact concern and evidence and omit the closing question.
+Otherwise end with: "In one sentence, what did this paper do?" — so I can see whether the storyline survives
 an abstract-only read.
 ```
 

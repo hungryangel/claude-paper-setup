@@ -167,7 +167,11 @@ class Instructions(unittest.TestCase):
                                        "metadata mismatch", "full-text unverified", "retracted"])
 
     def test_package(self):
-        self.assertEqual(len(list(REF.glob("*.md"))), 9)
+        self.assertEqual({p.stem for p in REF.glob("*.md")}, {
+            "citation-verification", "docx-copy", "journal-formatting", "languages",
+            "paper-read", "prompts", "response-to-reviewers", "setup-wizard",
+            "word-review", "zotero-usage",
+        })
         self.assertEqual([p for p in SKILL.rglob("*") if p.is_file()
                           and p.suffix != ".md" and p.name != "LICENSE"], [])
         for name in ("README.md", "README.en.md"):

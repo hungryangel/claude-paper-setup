@@ -20,6 +20,14 @@ Setup is one link. Paste it into Claude Code and it builds your paper folder, yo
 >
 > In our English-language tests in projects initialized with `AGENTS.md` and `CLAUDE.md`, Codex gave the two-sentence notice first and waited for a sharing choice. These instructions do not block file access. Test with a synthetic PDF in a fresh session before adding private files.
 
+## P1 branch preview
+
+The download below is v2.2.0. To try the changes on this branch, use its local `paper-setup` folder in an empty project and initialize the wizard first.
+
+- “Turn the mock review into a practice response.” Simulated points stay separate. A real report needs its own sharing choice. Confirm the edit in the intended file before claiming it.
+- “Preview a correction to P2 of this public DOCX on a new copy.” [Review the exact change and path](paper-setup/references/docx-copy.md) before approving in a later reply. Single plain paragraphs only. Check pagination and tables in Word. No edits to private manuscripts, PDFs or Hangul files.
+- “Help me connect Hangul readers for one session.” [Optional setup](paper-setup/references/setup-wizard.md) checks policy and requests approval. A review never starts installation.
+
 ## Review a manuscript in v2.2.0
 
 Compare numbers in the abstract with the results table without overwriting your manuscript. After you edit a sentence, ask the agent to check it again. [Manuscript review guide](paper-setup/references/word-review.md)

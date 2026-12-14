@@ -46,6 +46,8 @@ approved metadata only or no sharing before any file inspection.
 | Review | Decision-letter parsing, point-by-point table, R-A-C responses in four languages, revision map, editor letter |
 | Verification | Three-pass citation check: presence, DOI and metadata, quote and page — plus a retraction sweep |
 
+On the P1 branch only, ask for a [separate DOCX copy](references/docx-copy.md) of a public file. Approve the exact paragraph and new path in a later turn. Check the layout in Word. Simulated responses stay rehearsal-only. [Optional Hangul setup](references/setup-wizard.md) needs separate consent and a compatible session.
+
 ## Review guidelines
 
 - **It helps you draft, and refuses to ghostwrite.** Drafting help is real: rewriting a section from
@@ -124,6 +126,7 @@ paper-setup/
     ├── journal-formatting.md         venue profile, style map, declarations, files
     ├── response-to-reviewers.md      point-by-point table, R-A-C, disagreement scripts
     ├── zotero-usage.md                put one in, find it again, export refs.bib
+    ├── docx-copy.md                 preview and approve one public paragraph in a new file
     ├── word-review.md               read-only DOCX and Hangul checks with before/after evidence
     ├── paper-read.md                one PDF into a one-page note (five-minute target), no wizard
     └── citation-verification.md      three-pass verification and reporting
