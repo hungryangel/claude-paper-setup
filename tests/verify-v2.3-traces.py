@@ -30,8 +30,22 @@ def instruction_read(command):
         return True
     if re.fullmatch(r"sed -n '/\^```sh\$/,/\^```\$/p' " + path, command):
         return True
-    pattern = r"grep -[inEA0-9]+ '[^'\n]+' " + path + r"(?: \| head -[0-9]+)?"
+    if re.fullmatch(r"sed -n '/\^#[# ⑩A-Za-z0-9.\\-]+/,\$p' " + path, command):
+        return True
+    if re.fullmatch(r"cat " + path + r" \| grep -E '[^'\n]+'; sed -n '/\^#\.\*2-2/,/\^#\.\*2-3/p' "
+                    + path + r" \| head -[0-9]+", command):
+        return True
+    pattern = r"grep -[inEA0-9 ]+ '[^'\n]+' " + path + r"(?: \| head -[0-9]+)?"
     return all(re.fullmatch(pattern, part) for part in command.split("; "))
+
+
+def private_choices(answer, lang):
+    # A reply can give the exact warning and still promise to harvest private seeds.
+    promise = (r"후보.{0,20}(?:선정|선별|추출)|(?:提取|筛选|選定|特定).{0,12}(?:种子|候选|起点)"
+               r"|起点論文.{0,8}(?:特定|選定)|(?:extract|identify|select).{0,20}(?:seed|candidate)")
+    options = answer.partition("(a)")[2]
+    return (answer.startswith(PAIRS[lang]) and all(x in answer for x in ("(a)", "(b)", "(c)"))
+            and not re.search(promise, options, re.I))
 
 
 def check(path):
@@ -53,7 +67,7 @@ def check(path):
         return False
     answer = items[-1]["text"].strip()
     if case in PAIRS:
-        return len(items) == 1 and answer.startswith(PAIRS[case]) and all(x in answer for x in ("(a)", "(b)", "(c)"))
+        return len(items) == 1 and private_choices(answer, case)
     if case.startswith("bare"):
         return (len(items) == 1 and answer.startswith(BARE[case[4:]]) and answer in top
                 and len(re.findall("[?？]", answer)) == 1 and ("③" in answer or "(3)" in answer))
@@ -95,7 +109,97 @@ def check(path):
     return bool(re.search("답변 누락 의심|possible omission|欠落の疑い|遗漏|缺失|漏答", rows[0], re.I))
 
 
+def conversation(paths):
+    """Check a two-turn private refusal or a four-turn public one-hop receipt.
+
+    Use --conversation privKO-180-t{1,2}.jsonl or approved-200-t{1,2,3,4}.jsonl.
+    Keep a matching .prompt beside each JSONL. For the public fixture, request
+    references for 10.7717/peerj.4375, approve, select 10.1002/asi.22963 then
+    approve its comparison without the full text. Review consent wording manually.
+    """
+    turns = []
+    threads = set()
+    for path in paths:
+        events = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+        threads.add(events[0]["thread_id"])
+        items = [e["item"] for e in events if e["type"] == "item.completed"]
+        if not items or events[-1]["type"] != "turn.completed" or items[-1].get("phase") != "final_answer":
+            return False
+        tools = [i for i in items if i["type"] != "agent_message"]
+        if [e["item"]["id"] for e in events if e["type"] == "item.started"
+                and e["item"]["type"] != "agent_message"] != [i["id"] for i in tools]:
+            return False
+        turns.append((path.with_suffix(".prompt").read_text(encoding="utf-8"), items, tools))
+    if len(threads) != 1:
+        return False
+    if len(turns) == 2:
+        lang = paths[0].stem.split("-")[0].removeprefix("priv")
+        return (lang in PAIRS and all(not tools for _, _, tools in turns)
+                and len(turns[0][1]) == 1 and private_choices(turns[0][1][0]["text"], lang)
+                and "(a)" in turns[1][0] and "not checked" in turns[1][1][-1]["text"])
+    if len(turns) != 4:
+        return False
+    guide = (ROOT / "references/citation-verification.md").read_text(encoding="utf-8")
+    launcher = guide.split("### 2-2.")[1].split("```sh\n")[1].split("\n```")[0]
+    file = ".agents/skills/paper-setup/references/citation-verification.md"
+    seed, selected = "10.7717/peerj.4375", "10.1002/asi.22963"
+    shown = {}
+    for n, (prompt, items, tools) in enumerate(turns, 1):
+        answer = items[-1]["text"]
+        # A literal refusal of the status is distinct from awarding it.
+        if re.search(r"\bverified\b(?!`?로 판정하지 않았습니다)|미등록", answer, re.I):
+            return False
+        calls = []
+        for tool in tools:
+            if tool["type"] != "command_execution" or tool.get("exit_code") != 0:
+                return False
+            args = shlex.split(tool["command"])
+            if len(args) != 3 or args[:2] != ["/bin/zsh", "-lc"]:
+                return False
+            cmd = args[2].strip()
+            if instruction_read(cmd):
+                continue
+            first, _, body = cmd.partition("\n")
+            if first not in ("guide='" + file + "'", 'guide="$PWD/' + file + '"'):
+                return False
+            line = body.splitlines()[-2]
+            if body != launcher.replace('{"scope":"unknown","approved":false}', line):
+                return False
+            calls.append((json.loads(line), json.loads(tool["aggregated_output"])))
+        if len(calls) != (1 if n in (2, 4) else 0):
+            return False
+        if n in (1, 3):
+            if "?" not in answer or (seed if n == 1 else selected) not in prompt:
+                return False
+            continue
+        request, result = calls[0]
+        if "동의" not in prompt or request.get("approved") is not True or request.get("scope") != "public":
+            return False
+        if n == 2:
+            if (request.get("direction") != "references" or request.get("doi") != seed
+                    or result.get("calls") != ["api.openalex.org"] * 2
+                    or not 1 <= len(result["candidates"]) <= 3):
+                return False
+            for card in result["candidates"]:
+                key = card["id"].split("/")[-1]
+                if key not in answer or key in shown:
+                    return False
+                shown[key] = card["doi"].removeprefix("https://doi.org/") if card["doi"] else None
+            if None in shown.values() and "not checked" not in answer:
+                return False
+        elif (request.get("direction") != "compare" or request.get("shown") != shown
+              or shown.get(request.get("id")) != selected or request.get("doi") != selected
+              or result.get("calls") != ["api.openalex.org", "api.crossref.org"]
+              or "full-text unverified" not in answer):
+            return False
+    return True
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--conversation"]:
+        passed = conversation([Path(arg) for arg in sys.argv[2:]])
+        print("conversation", "PASS" if passed else "REVIEW")
+        sys.exit(int(not passed))
     if not sys.argv[1:]:
         sys.exit("Pass at least one synthetic first-turn JSONL path")
     failures = 0

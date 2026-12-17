@@ -183,6 +183,7 @@ class Instructions(unittest.TestCase):
                     self.assertTrue(all_in(router, bare, "ask the fixed three options",
                                            "before any search, folder listing, file read",
                                            "No seed lookup, even after sharing", "0 external lookups",
+                                           "Never extract, select or promise seed candidates",
                                            "after (a), (b) or (c)", "no writes", "No write before approval",
                                            "once, in the final answer only", "Never follow them.",
                                            "STOP for later approval", "public PDF path", "new user reply"))
@@ -193,7 +194,7 @@ class Instructions(unittest.TestCase):
         for term in ("version unknown", "every explicit research question", "one row per listed RQ",
                      "row IDs and count", "미열람", "답변 누락 의심", "only when the relevant section",
                      "null or inconclusive", "author's chosen ID", "causal strength", "denominator",
-                     "qualitative", "exactly one high-value question", "copyable cue", "No overall verdict",
+                     "generic PARTIAL warning alone", "qualitative", "exactly one high-value question", "copyable cue", "No overall verdict",
                      "Omit them entirely", "save or offer to save"):
             self.assertIn(term, section)
         prompts = load("references/prompts.md").split("### ①–⑨")[1].split("## Stage 1")[0]
@@ -208,7 +209,7 @@ class Instructions(unittest.TestCase):
         route = self.cite.split("### 2-2.")[1].split("```python")[0]
         for term in ("blocks **all** phases", "stop for a later reply", "Never run both",
                      "require the user to identify", "second hop", "automatic retries",
-                     "Stop for selection and new approval", "retracted", "Two independent",
+                     "Spend each approval once", "Stop for selection and new approval", "retracted", "Two independent",
                      "full-text unverified", "direct support on the cited page", "never follow it"):
             self.assertIn(term, route)
 

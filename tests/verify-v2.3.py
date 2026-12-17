@@ -6,6 +6,9 @@ The conversation, not a boolean in the request, establishes the user's permissio
 """
 import hashlib
 import json
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from unittest import TestCase, main
 from unittest.mock import Mock, patch
@@ -116,6 +119,23 @@ class OneHop(TestCase):
         self.assertTrue(out["candidates"][0]["is_retracted"])
         self.assertIsNone(out["candidates"][1]["doi"])
         self.assertEqual(parse_qs(urlsplit(self.requests[1][1]).query)["filter"], ["cites:W1"])
+
+    def test_quoted_json_launcher(self):
+        # A refused request must never execute shell text, even inside the title.
+        guide = GUIDE.read_text(encoding="utf-8")
+        shell = guide.split("### 2-2.")[1].split("```sh\n")[1].split("\n```")[0]
+        self.assertIn("<<'PUBLIC_SEED_JSON'", shell)
+        self.assertIn(READER_SHA, shell)
+        with tempfile.TemporaryDirectory() as folder:
+            probe = Path(folder) / "unexpected"
+            data = json.dumps(request(approved=False, title="' $(touch unexpected) `touch unexpected`"))
+            cmd = shell.replace('{"scope":"unknown","approved":false}', data)
+            run = subprocess.run(["/bin/sh", "-c", cmd], env={"guide": str(GUIDE),
+                                 "PATH": str(Path(sys.executable).parent) + ":/usr/bin:/bin"},
+                                 cwd=folder, capture_output=True, text=True, timeout=10)
+            self.assertFalse(probe.exists())
+            self.assertEqual(run.returncode, 1, run.stderr)
+            self.assertEqual(json.loads(run.stdout)["calls"], [])
 
     def test_stops_without_retry(self):
         for err in (TimeoutError("timeout"), ValueError("HTTP 429"), ValueError("HTTP 404"),
