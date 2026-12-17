@@ -20,6 +20,12 @@ Setup is one link. Paste it into Claude Code and it builds your paper folder, yo
 >
 > In our English-language tests in projects initialized with `AGENTS.md` and `CLAUDE.md`, Codex gave the two-sentence notice first and waited for a sharing choice. These instructions do not block file access. Test with a synthetic PDF in a fresh session before adding private files.
 
+## In the v2.3 development branch
+
+- **“Start the thesis questions for my research plan.”** The [interview](paper-setup/references/prompts.md) starts with one research question. Results and contributions wait for the author's evidence.
+- **“Give me a one-page submission checklist.”** The [checklist](paper-setup/references/word-review.md) maps each question to the introduction, methods, results and conclusion. It distinguishes unread material from possible omissions and checks one claim in depth. Copy the recheck cue from chat to use it later.
+- **“Find studies citing this public seed paper.”** Start with a published DOI, title or public PDF. Approve the exact scope for [one OpenAlex search](paper-setup/references/citation-verification.md) in one direction, references or citing works. Choose one of up to three candidates and approve its metadata check separately. Verification requires the original passage, context and page. Private, unpublished and under-review work blocks external requests.
+
 ## Connect reviewer comments to revisions in v2.2.1
 
 - **“Turn the reviewer reports into a response table.”** The [response table](paper-setup/references/response-to-reviewers.md) pairs each original comment with a proposed change, its location and supporting evidence. Mock comments stay in a separate practice table. Unverified figures remain `[AUTHOR TO CONFIRM]`. The workflow never infers counts from percentages. Mark a change complete only after checking the revised file.

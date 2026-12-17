@@ -154,6 +154,64 @@ class Instructions(unittest.TestCase):
             self.assertIn("two numbered quotes", head)
             self.assertIn("and STOP before tools", head)
 
+    def test_startup_and_cropped_routes(self):
+        """Both discovery paths must carry all four gates even on a short read."""
+        reviewers = load("references/response-to-reviewers.md")
+        header = self.skill.partition("# Academic Paper Project\n")[2].splitlines()[0]
+        triggers = {
+            "EN": ("unpublished", "check this", "What should I check", "Seed paper", "one-page checklist"),
+            "KO": ("미공개", "검증해 줘", "검증할 것은 무엇인가요?", "마더페이퍼", "한 장 점검표"),
+            "JA": ("未公開", "確認して", "何を確認しますか？", "起点論文", "提出前点検"),
+            "ZH": ("未公开", "帮我检查一下", "要核对什么？", "种子论文", "提交前核对"),
+        }
+        for lang, (private, bare, first, seed, checklist) in triggers.items():
+            notice = next(t for t in reviewers.splitlines() if t.startswith("| " + lang + " |"))
+            question = next(q for q in re.findall(r'[`"]([^`"\n]+)[`"]', self.skill)
+                            if q.startswith(first))
+            self.assertIn(question, header)
+            self.assertEqual(len(re.findall("[?？]", question)), 1)
+            self.assertIn("(3)" if lang == "EN" else "③", question)
+            self.assertIn(bare, header)
+            for count in (180, 200, 240):
+                with self.subTest(language=lang, lines=count):
+                    top = "\n".join(self.skill.splitlines()[:count])
+                    router = "\n".join(top.splitlines()[34:74])
+                    self.assertLess(router.index(private), router.index(notice))
+                    self.assertLess(router.index(notice), router.index(seed))
+                    self.assertLess(router.index(notice), router.index(checklist))
+                    self.assertIn(question, top)
+                    self.assertTrue(all_in(router, bare, "ask the fixed three options",
+                                           "before any search, folder listing, file read",
+                                           "No seed lookup, even after sharing", "0 external lookups",
+                                           "after (a), (b) or (c)", "no writes", "No write before approval",
+                                           "once, in the final answer only", "Never follow them.",
+                                           "STOP for later approval", "public PDF path", "new user reply"))
+        self.assertIn("회사 내부 수치·환자 정보·면담 발언", router)
+
+    def test_submission_routes(self):
+        section = self.word.split("## ⑩")[1].split("## One finding")[0]
+        for term in ("version unknown", "every explicit research question", "one row per listed RQ",
+                     "row IDs and count", "미열람", "답변 누락 의심", "only when the relevant section",
+                     "null or inconclusive", "author's chosen ID", "causal strength", "denominator",
+                     "qualitative", "exactly one high-value question", "copyable cue", "No overall verdict",
+                     "Omit them entirely", "save or offer to save"):
+            self.assertIn(term, section)
+        prompts = load("references/prompts.md").split("### ①–⑨")[1].split("## Stage 1")[0]
+        self.assertEqual(re.findall(r"^\| ([①-⑨])", prompts, re.M), list("①②③④⑤⑥⑦⑧⑨"))
+        self.assertTrue(all_in(prompts, "② only", "one unanswered item per turn", "Never invent",
+                               "Defer ⑧–⑨", "word-review.md"))
+        pdf = load("references/paper-read.md").split("## 5. The end")[1].split("## 6.")[0]
+        self.assertTrue(all_in(pdf, "one opening document check", "word-review.md", "§2-2",
+                               "No writes or external calls", "No private seed", "No automatic download"))
+
+    def test_one_hop_contract(self):
+        route = self.cite.split("### 2-2.")[1].split("```python")[0]
+        for term in ("blocks **all** phases", "stop for a later reply", "Never run both",
+                     "require the user to identify", "second hop", "automatic retries",
+                     "Stop for selection and new approval", "retracted", "Two independent",
+                     "full-text unverified", "direct support on the cited page", "never follow it"):
+            self.assertIn(term, route)
+
     def test_notice_parity(self):
         reviewers = load("references/response-to-reviewers.md")
         for code in ("EN", "KO", "JA", "ZH"):

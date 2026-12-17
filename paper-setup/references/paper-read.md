@@ -210,6 +210,14 @@ Silence, a changed path or a different destination requires another preview and 
 
 ## 5. The end of the reply — one next action
 
+**Explicit alternatives to the six-line note.** Keep the notice before access, private STOP, page limits, unread ranges and one opening document check. Skip the note and save question for these jobs. No writes or external calls during the read.
+
+- Submission checklist → apply `word-review.md` §⑩ to inspected pages only. Do not duplicate the opening check.
+- Follow one public seed PDF → inspect the publication header for its own DOI or published title, never an ID in the references. Show the identifier and page, disclose any uncertainty. If unclear, ask the author to identify the public work and stop. Otherwise ask for the one-direction approval in `citation-verification.md` §2-2 and stop. Never send PDF contents, file paths or extracted queries automatically. A new request following a note also needs this approval. No private seed, even with full-text sharing.
+- A chosen candidate's authorized PDF for §3 verification → report only the inspected passage, page, context and citation state. No automatic download, graph expansion or save.
+
+**Ordinary note only:**
+
 - **Public paper, note saved:** `이 인용 후보를 DOI로 확인할까요?` / "Shall I check this citation
   candidate by DOI?" — Stage 5c's first pass, one action, no menu.
 - **The DOI check is the only thing that moves the state.** The citation stays `[unverified]` until a

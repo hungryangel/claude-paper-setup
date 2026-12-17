@@ -4,6 +4,24 @@ Copy-paste prompts. Replace only what is inside `<...>`. Each prompt assumes the
 SKILL.md and a `CLAUDE.md` with the citation rules in place. Korean originals are given for the
 prompts where wording matters; the English is equivalent, not a translation exercise.
 
+### ①–⑨ Thesis questions · 박사논문 10문답
+
+Open only on request. Respect the privacy gate first. This is an author interview, never a requirement for setup, reading or submission. At planning time ask **② only** on the first turn, in the user's language. Wait. Then choose one unanswered item per turn or stop when asked. The author may skip items. If the author requests the blank sheet explicitly, show the labels together without a barrage of questions.
+
+| Item | Ask one, using the author's words |
+| --- | --- |
+| ① 연구주제 · topic | What phenomenon and setting are you studying? |
+| ② 연구문제 · research question | 이번 연구에서 답하려는 질문 한 가지는 무엇인가요? / What one question will your study answer? / 研究で答えたい問いを一つ挙げると何ですか？ / 这项研究要回答的一个问题是什么？ |
+| ③ 필요성 · need | Whose decision depends on the answer? |
+| ④ 선행연구 · prior work | Which passage in a source you read bears on the question? |
+| ⑤ 연구의 틈 · gap | What remains unanswered within those sources? |
+| ⑥ 이론적 틀 · framework | Which concept shapes your interpretation? |
+| ⑦ 연구방법 · method | What evidence could answer ②? |
+| ⑧ 연구결과 · results | Where does your analysis answer ②? |
+| ⑨ 기여와 시사점 · contribution | What can you defend from ⑧, within its limits? |
+
+Reflect back only what the author supplied, with its source or “pending”. Never invent a research gap, draft results or write a contribution. Defer ⑧–⑨ until evidence exists. Do not initiate searches. ⑩ is a separate on-request check of an existing manuscript in `word-review.md` §⑩, after the file and sharing gates. Stop here for the interview. The other prompts below are separate tasks.
+
 ## Stage 1 — Question
 
 **1-1. Find a research gap**

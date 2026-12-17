@@ -19,6 +19,12 @@ names above are the tools it works with.
    declarations, anonymisation, cover letter), point-by-point reviewer responses with a revision map,
    and a three-pass citation check against DOI registries and the PDFs on disk.
 
+## In the v2.3 development branch
+
+- **“Start the thesis questions for my research plan.”** The [interview](references/prompts.md) starts with one research question. Results and contributions wait for the author's evidence.
+- **“Give me a one-page submission checklist.”** The [checklist](references/word-review.md) maps each question to the introduction, methods, results and conclusion. It distinguishes unread material from possible omissions and checks one claim in depth. Copy the recheck cue from chat to use it later.
+- **“Find studies citing this public seed paper.”** Start with a published DOI, title or public PDF. Approve the exact scope for [one OpenAlex search](references/citation-verification.md) in one direction, references or citing works. Choose one of up to three candidates and approve its metadata check separately. Verification requires the original passage, context and page. Private, unpublished and under-review work blocks external requests.
+
 ## Check a manuscript in v2.2.1
 
 Ask the agent to compare numbers in the abstract with the results table. Review the quoted passages, edit the file yourself, then ask for a fresh check. The [review workflow](references/word-review.md) leaves the original unchanged. DOCX requires Python 3.9 or later. HWP and HWPX require both text and table readers from `hwp-mcp@0.3.0` connected to your session. Check complex layouts in the original application.
