@@ -20,13 +20,13 @@
 >
 > 마법사가 `AGENTS.md`와 `CLAUDE.md`를 만든 프로젝트의 영어 요청 시험에서는 두 문장 고지가 먼저 나오고 공유 선택을 기다렸습니다. 이 규칙은 파일 접근을 기술적으로 차단하지 않습니다. 원고를 넣기 전에 새 세션에서 합성 PDF로 확인하세요.
 
-## v2.3 개발판에서만 사용할 수 있는 점검
+## v2.3.0에서 연구질문부터 제출 전 점검까지
 
 - **“연구계획 단계야. 박사논문 10문답으로 시작해 줘.”** [질문지](paper-setup/references/prompts.md)는 연구문제 하나부터 묻습니다. 결과와 기여는 저자가 근거를 제시할 때까지 비워 둡니다.
 - **“제출 전 한 장 점검표를 만들어 줘.”** [점검표](paper-setup/references/word-review.md)는 각 연구질문의 서론·방법·결과·결론 위치를 연결합니다. 읽지 못한 곳과 답변이 빠진 듯한 곳을 구분하고, 한 가지 근거를 깊게 대조합니다. 재점검 단서는 대화에서 직접 복사할 수 있습니다.
 - **“이 공개 논문을 인용한 후속 연구를 찾아 줘.”** [마더페이퍼 탐색](paper-setup/references/citation-verification.md)은 공개 DOI·출판 제목·공개 PDF 한 편에서 시작합니다. 전송 범위를 승인하면 OpenAlex에서 참고문헌 또는 후속 인용 한 방향으로 최대 세 편을 찾습니다. 선택한 한 편의 서지는 다시 승인받아 대조합니다. 원문 문맥과 쪽수까지 확인해야 인용을 검증할 수 있습니다. 기밀·미공개·심사 중 원고에서는 외부 조회를 중단합니다.
 
-## v2.2.1에서 심사평과 수정본 연결하기
+## 심사평과 수정본 연결하기
 
 - **“심사평을 답변서 표로 정리해 줘.”** [답변서 표](paper-setup/references/response-to-reviewers.md)에 지적 원문, 수정 요약, 원고 위치와 근거를 연결합니다. 모의심사 지적은 연습용 표에 따로 둡니다. 미확인 수치는 `[AUTHOR TO CONFIRM]`으로 남기고 백분율로 인원수를 역산하지 않습니다. 지정한 수정본에서 확인한 변경만 완료로 표시합니다.
 - **“공개 DOCX의 두 번째 문단을 사본에서 어떻게 고칠지 보여 줘.”** [수정 전후와 새 경로](paper-setup/references/docx-copy.md)를 확인하고 다음 답변에서 승인하면 일반 문단 한 곳만 바꾼 사본을 만듭니다. 원본은 그대로 둡니다. 여러 쪽에 걸친 문단과 표 배치는 Word에서 직접 확인하세요. 기밀 원고와 한글·PDF는 사본 수정 대상에서 제외합니다.
@@ -118,7 +118,7 @@
 | Claude Code Pro 이상 | 이 도구의 전제입니다 |
 | Zotero (무료) | 서재 연결만 건너뛰고 나머지는 그대로 진행합니다 |
 | Python 3.10+ — **선택** | `paper-wiki`(인용 위키), 통계·차트, `hwpx-plugin`(한글 문서 선택 도구)만 못 씁니다. **문헌 정리·폴더 생성·Zotero 연결·인용 3단 검증만 쓸 때는 Python 없이도 핵심 기능이 그대로 동작합니다** |
-| Python 3.9+ — DOCX 원고 대조 | 없으면 DOCX를 직접 읽는 단계를 건너뜁니다. |
+| Python 3.9+ — DOCX 원고 대조·마더페이퍼 자동 조회 | 없으면 두 단계를 건너뜁니다. 자동 조회에는 POSIX 호환 셸도 필요합니다. |
 
 Zotero 연결 도구(`zotero-mcp-server`)는 `uv`로 설치하고, `uv`는 시스템에 Python이 없으면 필요한 버전을 스스로 받아 옵니다. Python 3.10+가 필요한 것은 위에 적은 선택 도구들이고, 없으면 마법사가 그 항목만 `건너뜀`으로 적고 나머지를 계속합니다.
 
@@ -128,12 +128,12 @@ Claude Code를 열고 아래 한 줄을 붙여넣으세요.
 
 ```
 이 저장소의 paper-setup 폴더를 ~/.claude/skills/paper-setup 으로 복사하고, SKILL.md를 읽고 내 논문 작성 환경을 세팅해 줘
-https://github.com/hungryangel/claude-paper-setup/tree/v2.2.1
+https://github.com/hungryangel/claude-paper-setup/tree/v2.3.0
 ```
 
 ### 방법 B — 직접 내려받기
 
-1. [paper-setup-v2.2.1.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.2.1/paper-setup-v2.2.1.zip)을 내려받습니다. [릴리스 노트](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.2.1)에서 SHA-256을 확인할 수 있습니다.
+1. [paper-setup-v2.3.0.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.3.0/paper-setup-v2.3.0.zip)을 내려받습니다. [릴리스 노트](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.3.0)에서 SHA-256을 확인할 수 있습니다.
 2. 압축을 풀어 `paper-setup` 폴더를 아래 위치에 넣습니다.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
@@ -249,7 +249,7 @@ Claude Code·Codex·Cursor에서 돌고 있을 때 지금 세션의 Claude Scien
 네. 초기화한 프로젝트에서 기밀 고지를 확인하고 공유 범위를 정한 뒤 `심사위원 답변 써 줘`라고 요청하세요. 공유를 승인한 자료를 바탕으로 코멘트별 대응표, 수정 위치, 답변서, 리비전 맵과 재투고 체크리스트를 준비합니다.
 
 **Python이 꼭 필요한가요?**
-DOCX를 읽으려면 Python 3.9 이상이 필요합니다. 문헌 정리·폴더 생성·Zotero 연결·인용 3단 검증은 Python 없이 동작합니다. Python 3.10+는 `paper-wiki`(인용 위키), 통계·차트, `hwpx-plugin` 같은 선택 도구에만 필요하고, 없으면 그 항목만 `건너뜀`으로 남고 나머지는 그대로 진행합니다.
+DOCX 읽기와 마더페이퍼 자동 조회에는 Python 3.9 이상이 필요합니다. 자동 조회에는 POSIX 호환 셸도 필요합니다. 문헌 정리·폴더 생성·Zotero 연결·인용 3단 검증은 Python 없이 동작합니다. Python 3.10+는 `paper-wiki`(인용 위키), 통계·차트, `hwpx-plugin` 같은 선택 도구에만 필요하고, 없으면 그 항목만 `건너뜀`으로 남고 나머지는 그대로 진행합니다.
 
 **코딩을 몰라도 되나요?**
 네. 마법사가 명령을 하나씩 보여 주고 결과를 읽어서 알려 줍니다. 복사해 붙여넣기만 하시면 됩니다.

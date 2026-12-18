@@ -24,8 +24,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-EXPECTED_VERSION = "2.3.0-dev"
-STABLE_ZIP = "paper-setup-v2.2.1.zip"
+EXPECTED_VERSION = "2.3.0"
+STABLE_ZIP = "paper-setup-v2.3.0.zip"
 SKILL = "paper-setup/SKILL.md"
 PAPER_READ = "paper-setup/references/paper-read.md"
 LANGUAGES = "paper-setup/references/languages.md"

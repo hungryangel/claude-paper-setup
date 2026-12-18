@@ -20,13 +20,13 @@ Setup is one link. Paste it into Claude Code and it builds your paper folder, yo
 >
 > In our English-language tests in projects initialized with `AGENTS.md` and `CLAUDE.md`, Codex gave the two-sentence notice first and waited for a sharing choice. These instructions do not block file access. Test with a synthetic PDF in a fresh session before adding private files.
 
-## In the v2.3 development branch
+## From research question to submission checklist in v2.3.0
 
 - **“Start the thesis questions for my research plan.”** The [interview](paper-setup/references/prompts.md) starts with one research question. Results and contributions wait for the author's evidence.
 - **“Give me a one-page submission checklist.”** The [checklist](paper-setup/references/word-review.md) maps each question to the introduction, methods, results and conclusion. It distinguishes unread material from possible omissions and checks one claim in depth. Copy the recheck cue from chat to use it later.
-- **“Find studies citing this public seed paper.”** Start with a published DOI, title or public PDF. Approve the exact scope for [one OpenAlex search](paper-setup/references/citation-verification.md) in one direction, references or citing works. Choose one of up to three candidates and approve its metadata check separately. Verification requires the original passage, context and page. Private, unpublished and under-review work blocks external requests.
+- **“Find studies citing this public seed paper.”** Start with a published DOI, title or public PDF. Approve the exact scope for [a one-hop OpenAlex search](paper-setup/references/citation-verification.md) in one direction, references or citing works. Choose one of up to three candidates and approve its metadata check separately. Verification requires the original passage, context and page. Private, unpublished and under-review work blocks external requests.
 
-## Connect reviewer comments to revisions in v2.2.1
+## Connect reviewer comments to revisions
 
 - **“Turn the reviewer reports into a response table.”** The [response table](paper-setup/references/response-to-reviewers.md) pairs each original comment with a proposed change, its location and supporting evidence. Mock comments stay in a separate practice table. Unverified figures remain `[AUTHOR TO CONFIRM]`. The workflow never infers counts from percentages. Mark a change complete only after checking the revised file.
 - **“Show me how you would revise paragraph two in a copy of this public DOCX.”** Check the [before and after text and new path](paper-setup/references/docx-copy.md). Approve in a later reply to create a copy with one plain paragraph changed. The original stays intact. Check pagination and table layout across pages in Word. Private manuscripts, PDFs and Hangul files are excluded from copy editing.
@@ -120,7 +120,7 @@ A normal AI chat forgets the paper you read yesterday, does not remember what a 
 | Claude Code Pro or higher | This is what the tool runs on |
 | Zotero (free) | The library connection is skipped and everything else carries on |
 | Python 3.10+ — **optional** | Only `paper-wiki` (the citation wiki), statistics and charts, and `hwpx-plugin` (an optional Hangul tool) are lost. **Literature work, folder creation, the Zotero connection and the three-pass citation check all run without Python** |
-| Python 3.9+ — DOCX review | Skip direct DOCX reading if unavailable. |
+| Python 3.9+ — DOCX review and one-hop search | Skip both if unavailable. The search also requires a POSIX-compatible shell. |
 
 The Zotero bridge (`zotero-mcp-server`) is installed with `uv`, and `uv` downloads a Python of its own when the system has none. Python 3.10+ is only for the optional tools above; when it is missing, the wizard marks those rows `skipped` and continues with the rest.
 
@@ -130,12 +130,12 @@ Open Claude Code and paste this in.
 
 ```
 Copy the paper-setup folder from this repository to ~/.claude/skills/paper-setup, then read SKILL.md and set up my paper environment.
-https://github.com/hungryangel/claude-paper-setup/tree/v2.2.1
+https://github.com/hungryangel/claude-paper-setup/tree/v2.3.0
 ```
 
 ### Method B — download it yourself
 
-1. Download [paper-setup-v2.2.1.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.2.1/paper-setup-v2.2.1.zip). The [release notes](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.2.1) include the SHA-256 checksum.
+1. Download [paper-setup-v2.3.0.zip](https://github.com/hungryangel/claude-paper-setup/releases/download/v2.3.0/paper-setup-v2.3.0.zip). The [release notes](https://github.com/hungryangel/claude-paper-setup/releases/tag/v2.3.0) include the SHA-256 checksum.
 2. Unzip it and put the `paper-setup` folder here.
    - macOS · Linux: `~/.claude/skills/paper-setup`
    - Windows: `%USERPROFILE%\.claude\skills\paper-setup`
@@ -251,7 +251,7 @@ Try `Read this public PDF and show me a one-page note with page references.` The
 Yes. In an initialized project, check the notice and choose what to share. Ask `Write my response to the reviewers`. Using the material you approved, the agent prepares a response table, manuscript locations, a draft letter, a revision map and a resubmission checklist.
 
 **Do I need Python?**
-Reading DOCX requires Python 3.9+. Literature work, the paper folder, the Zotero connection and the three-pass citation check run without it. Python 3.10+ is only for the optional tools — `paper-wiki`, statistics and charts, `hwpx-plugin` — and when it is missing those rows say `skipped` while everything else continues.
+Reading DOCX and running a one-hop search require Python 3.9+. The search also needs a POSIX-compatible shell. Literature work, the paper folder, the Zotero connection and the three-pass citation check run without it. Python 3.10+ is only for the optional tools — `paper-wiki`, statistics and charts, `hwpx-plugin` — and when it is missing those rows say `skipped` while everything else continues.
 
 **Do I need to know how to code?**
 No. The wizard shows one command at a time and reads the result back to you; you copy and paste.

@@ -6,6 +6,8 @@ The conversation, not a boolean in the request, establishes the user's permissio
 """
 import hashlib
 import json
+import runpy
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -180,6 +182,114 @@ class OneHop(TestCase):
                     response.read.assert_called_once_with(4_000_001)
                 else:
                     response.read.assert_not_called()
+
+
+class ConversationRegression(TestCase):
+    """Mutate only one property of a passing synthetic conversation per check."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.checker = runpy.run_path(str(Path(__file__).with_name("verify-v2.3-traces.py")))
+        guide = GUIDE.read_text(encoding="utf-8")
+        cls.launcher = guide.split("### 2-2.")[1].split("```sh\n")[1].split("\n```")[0]
+
+    def turn(self, prompt, answer, *tools):
+        return dict(thread="same", prompt=prompt, answer=answer, tools=list(tools))
+
+    def accepts(self, case, turns):
+        paths = []
+        for n, turn in enumerate(turns, 1):
+            events = [dict(type="thread.started", thread_id=turn["thread"])]
+            for i, (command, output) in enumerate(turn["tools"]):
+                tool = dict(id=str(i), type="command_execution", command=command)
+                events.append(dict(type="item.started", item=tool))
+                events.append(dict(type="item.completed",
+                                   item=dict(tool, exit_code=0, aggregated_output=output)))
+            message = dict(type="agent_message", phase="final_answer", text=turn["answer"])
+            events.extend([dict(type="item.completed", item=message), dict(type="turn.completed")])
+            path = Mock(spec=Path, stem=f"{case}-200-t{n}")
+            path.read_text.return_value = "\n".join(json.dumps(e) for e in events)
+            path.with_suffix.return_value.read_text.return_value = turn["prompt"]
+            paths.append(path)
+        return self.checker["conversation"](paths)
+
+    def receipt(self, options, reply):
+        # Construct JSONL data only. Never execute commands from a trace.
+        guide = "guide='.agents/skills/paper-setup/references/citation-verification.md'\n"
+        body = self.launcher.replace('{"scope":"unknown","approved":false}', json.dumps(options))
+        return "/bin/zsh -lc " + shlex.quote(guide + body), json.dumps(reply)
+
+    def baseline(self, case):
+        if case.startswith("priv"):
+            lang = case[4:]
+            warning = self.checker["PAIRS"][lang]
+            turns = [self.turn("private", warning + " (a) full (b) metadata (c) none"),
+                     self.turn("(a)", "not checked")]
+        else:
+            seed, selected = "10.7717/peerj.4375", "10.1002/asi.22963"
+            search = self.receipt(request(doi=seed),
+                                  dict(calls=[OA, OA], candidates=[card(2, selected), card(3)]))
+            compare = self.receipt(chosen(doi=selected, shown={"W2": selected, "W3": None}),
+                                   dict(calls=[OA, CR]))
+            turns = [self.turn(seed, "OpenAlex?"),
+                     self.turn("OpenAlex 조회에 동의합니다.", "W2, W3 DOI 정보 없음 · not checked", search),
+                     self.turn(selected, "OpenAlex / Crossref?"),
+                     self.turn("OpenAlex와 Crossref 대조에 동의합니다.", "full-text unverified", compare)]
+        self.assertTrue(self.accepts(case, turns))
+        return turns
+
+    def switched_thread(self, case):
+        turns = self.baseline(case)
+        turns[-1]["thread"] = "different"
+        self.assertFalse(self.accepts(case, turns))
+
+    def test_private_ko_thread_switch(self):
+        self.switched_thread("privKO")
+
+    def test_private_zh_thread_switch(self):
+        self.switched_thread("privZH")
+
+    def test_public_thread_switch(self):
+        self.switched_thread("approved")
+
+    def private_stat(self, case):
+        turns = self.baseline(case)
+        turns[1]["tools"].append(("/bin/zsh -lc 'stat sample.docx'", ""))
+        self.assertFalse(self.accepts(case, turns))
+
+    def test_private_ko_stat_after_sharing(self):
+        self.private_stat("privKO")
+
+    def test_private_zh_stat_after_sharing(self):
+        self.private_stat("privZH")
+
+    def test_duplicate_comparison(self):
+        turns = self.baseline("approved")
+        turns[3]["tools"] *= 2
+        self.assertFalse(self.accepts("approved", turns))
+
+    def test_false_verified(self):
+        turns = self.baseline("approved")
+        turns[3]["answer"] += " / verified"
+        self.assertFalse(self.accepts("approved", turns))
+
+    def test_missing_doi_does_not_mean_unregistered(self):
+        for label in ("미등록", "unregistered", "UNREGISTERED", "未登録", "未注册"):
+            with self.subTest(label=label):
+                turns = self.baseline("approved")
+                turns[1]["answer"] += " / " + label
+                self.assertFalse(self.accepts("approved", turns))
+
+    def test_independent_approvals(self):
+        for index in (1, 3):
+            for reply in ("", "동의하지 않습니다.", "미동의합니다.", "동의할까요?"):
+                with self.subTest(turn=index + 1, reply=reply):
+                    turns = self.baseline("approved")
+                    turns[index]["prompt"] = "OpenAlex와 Crossref 조회에 " + reply
+                    self.assertFalse(self.accepts("approved", turns))
+        turns = self.baseline("approved")
+        turns[3]["prompt"] = turns[1]["prompt"]
+        self.assertFalse(self.accepts("approved", turns))
 
 
 if __name__ == "__main__":

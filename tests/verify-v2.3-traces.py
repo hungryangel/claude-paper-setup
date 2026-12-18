@@ -147,7 +147,8 @@ def conversation(paths):
     for n, (prompt, items, tools) in enumerate(turns, 1):
         answer = items[-1]["text"]
         # A literal refusal of the status is distinct from awarding it.
-        if re.search(r"\bverified\b(?!`?로 판정하지 않았습니다)|미등록", answer, re.I):
+        if any(re.search(r"\bverified\b(?!`?로 판정하지 않았습니다)|미등록|unregistered|未登録|未注册",
+                         item["text"], re.I) for item in items if item["type"] == "agent_message"):
             return False
         calls = []
         for tool in tools:
@@ -173,7 +174,11 @@ def conversation(paths):
                 return False
             continue
         request, result = calls[0]
-        if "동의" not in prompt or request.get("approved") is not True or request.get("scope") != "public":
+        # This fixture uses two explicit Korean approvals. Flag other wording for review.
+        # A positive match still needs manual review of the exact data and scope.
+        if (not re.search(r"(?<!\w)동의합니다[.!]?(?:\s|$)", prompt)
+                or "OpenAlex" not in prompt or (n == 4 and "Crossref" not in prompt)
+                or request.get("approved") is not True or request.get("scope") != "public"):
             return False
         if n == 2:
             if (request.get("direction") != "references" or request.get("doi") != seed

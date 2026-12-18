@@ -1,5 +1,21 @@
 # 변경 기록
 
+## v2.3.0 — 2026-12-18
+
+### 한국어
+
+- 박사논문 10문답을 요청하면 연구계획 단계에서는 연구문제 한 가지부터 묻습니다. 결과와 기여는 저자가 근거를 제시할 때까지 비워 둡니다.
+- 제출 전 한 장 점검표에서 연구질문별로 서론·방법·결과·결론의 위치를 연결합니다. 읽지 못한 부분과 답변 누락이 의심되는 부분을 구분하고, 핵심 근거 한 건을 대조한 뒤 다시 확인할 질문을 남깁니다.
+- 공개 논문 한 편에서 시작해 동의한 범위 안에서 OpenAlex로 참고문헌 또는 후속 인용 한 방향만 따라갑니다. 후보는 최대 세 편이며, 선택한 한 편의 서지 대조에는 별도 승인이 필요합니다. 서지가 일치해도 원문 문맥과 쪽수를 확인하기 전에는 검증 완료로 표시하지 않습니다.
+- 기밀·미공개·심사 중 원고에서는 외부 문헌 조회를 중단합니다. 호스팅 모델을 쓰면 대화에 공유한 내용은 모델 제공자에게 전송될 수 있습니다.
+
+### English
+
+- Request the ten thesis questions to start a research plan one question at a time. Results and contributions stay open until the author supplies evidence.
+- The one-page submission checklist maps each research question to the introduction, methods, results and conclusion. It separates unread passages from possible omissions, checks one key claim and leaves a question for the next review.
+- With permission, follow either references or citing works one hop from a public paper in OpenAlex. Choose from up to three candidates and approve a separate metadata check for one. Matching metadata alone cannot verify a citation. Check the original passage, context and page.
+- External literature searches stop for confidential, unpublished or under-review manuscripts. Content shared in chat may reach the hosted model provider.
+
 ## v2.2.1 — 2026-12-14
 
 ### 한국어
